@@ -28,7 +28,6 @@
     }
     .container { max-width: 620px; margin: 0 auto; }
 
-    /* RWA Style Header */
     .rwa-header {
       background: linear-gradient(135deg, #1e3a8a, #1d4ed8 60%, #f97316);
       color: #ffffff;
@@ -50,7 +49,7 @@
       border: 2px solid #fed7aa; flex-shrink: 0;
     }
     .header-dp img { width: 100%; height: 100%; object-fit: cover; }
-    .rwa-header h1 { margin: 0; font-size: 19px; letter-spacing: 0.3px; }
+    .rwa-header h1 { margin: 0; font-size: 19px; }
     .rwa-header p { margin: 2px 0 0; font-size: 12px; color: #ffedd5; }
     .streak-chip {
       background: #fff7ed; color: #c2410c;
@@ -59,17 +58,33 @@
       border: 1px solid #fdba74;
     }
 
-    /* Dedicated Category Tabs (11th | 12th | Competition) */
+    /* Saturday / Sunday Series Alert Banner */
+    .sunday-alert-banner {
+      background: linear-gradient(135deg, #fff7ed, #eff6ff);
+      border: 2px solid var(--brand-orange);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .sunday-alert-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .sunday-pill {
+      background: var(--brand-orange); color: #ffffff;
+      font-size: 10px; font-weight: bold; padding: 3px 9px; border-radius: 999px;
+    }
+    .sunday-alert-text { font-size: 13px; color: #0f172a; line-height: 1.5; }
+
     .cat-tab-bar {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
       background: var(--bg-card); padding: 8px; border-radius: 14px;
       border: 1px solid var(--border-light); margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
     .cat-tab-btn {
       border: 1.5px solid var(--border-light); background: var(--bg-soft);
       color: var(--text-main); border-radius: 10px; padding: 10px 6px;
-      font-weight: bold; font-size: 13px; cursor: pointer; text-align: center;
+      font-weight: bold; font-size: 13px; cursor: pointer;
     }
     .cat-tab-btn.active {
       background: var(--brand-orange); color: #ffffff; border-color: var(--brand-orange);
@@ -103,9 +118,6 @@
       border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
       font-size: 14px; font-family: inherit;
     }
-    .field-input:focus, .field-select:focus, .field-textarea:focus {
-      outline: none; border-color: var(--brand-blue);
-    }
     .field-textarea { min-height: 76px; resize: vertical; }
 
     .btn-primary {
@@ -126,7 +138,16 @@
     }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    /* AI Animated 2D Cartoon Studio */
+    /* Topic Picker Chips */
+    .topic-picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .topic-check-btn {
+      background: var(--bg-soft); color: #0f172a; border: 1.5px solid #cbd5e1;
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: bold; cursor: pointer;
+    }
+    .topic-check-btn.selected {
+      background: #dbeafe; color: #1e3a8a; border-color: var(--brand-blue);
+    }
+
     @keyframes cartoonBounce {
       0%, 100% { transform: translateY(0px) rotate(-1deg); }
       50% { transform: translateY(-6px) rotate(1.5deg); }
@@ -137,10 +158,7 @@
     }
     .cartoon-stage {
       background: linear-gradient(180deg, #eff6ff 0%, #fff7ed 100%);
-      border: 2px solid #93c5fd;
-      border-radius: 16px;
-      padding: 14px;
-      margin-top: 8px;
+      border: 2px solid #93c5fd; border-radius: 16px; padding: 14px; margin-top: 8px;
     }
     .cartoon-top {
       display: flex; justify-content: space-between; align-items: center;
@@ -150,10 +168,7 @@
       background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 999px; font-size: 10px;
     }
     .cartoon-scene-flex { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .cartoon-char {
-      width: 72px; height: 72px; flex-shrink: 0;
-      animation: cartoonBounce 2.1s ease-in-out infinite;
-    }
+    .cartoon-char { width: 72px; height: 72px; flex-shrink: 0; animation: cartoonBounce 2.1s ease-in-out infinite; }
     .cartoon-arm { transform-origin: 48px 42px; animation: waveArm 1.4s ease-in-out infinite; }
     .paused .cartoon-char, .paused .cartoon-arm { animation-play-state: paused; }
     .chalkboard-box {
@@ -162,7 +177,6 @@
     }
     .chalk-title { color: #fde047; font-weight: bold; margin-bottom: 4px; font-size: 13px; }
 
-    /* Stats, Goals & Test */
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-tile {
       background: var(--bg-soft); border: 1px solid var(--border-light);
@@ -234,7 +248,6 @@
     }
     .otp-box.active { display: block; }
 
-    /* Bottom Navigation */
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: #ffffff; border-top: 1px solid var(--border-light);
@@ -263,14 +276,23 @@
       <div class="streak-chip" id="streakBadge">Streak: 1 Din</div>
     </div>
 
-    <!-- Separate Category Tabs: 11th | 12th | Competition -->
+    <!-- Saturday AI Notification + Sunday 100-Question Series Banner -->
+    <div class="sunday-alert-banner" id="sundaySeriesBanner">
+      <div class="sunday-alert-top">
+        <span class="sunday-pill" id="sundayDayTag">AI REMINDER • SUNDAY 100-Q SERIES</span>
+        <button type="button" class="btn-orange" style="padding:6px 11px; font-size:12px;" onclick="startSunday100Series()">Sunday 100-Q Series Shuru Karein</button>
+      </div>
+      <div class="sunday-alert-text" id="sundayAlertMessage"></div>
+    </div>
+
+    <!-- Dedicated Category Tabs -->
     <div class="cat-tab-bar" role="tablist">
       <button type="button" class="cat-tab-btn active" id="tab-class11" onclick="selectCategoryTab('class11')">Class 11th Tab</button>
       <button type="button" class="cat-tab-btn" id="tab-class12" onclick="selectCategoryTab('class12')">Class 12th Tab</button>
       <button type="button" class="cat-tab-btn" id="tab-competitive" onclick="selectCategoryTab('competitive')">Competition Tab</button>
     </div>
 
-    <!-- SCREEN 1: HOME & ANIMATED 2D CARTOON STUDIO -->
+    <!-- SCREEN 1: HOME & 2D CARTOON STUDIO -->
     <div class="screen active" id="screen-home">
       <div class="card">
         <h3 class="card-title">
@@ -285,7 +307,7 @@
         </div>
       </div>
 
-      <!-- AI Animated 2D Cartoon Video Studio (All Subjects) -->
+      <!-- AI Animated 2D Cartoon Video Studio -->
       <div class="card">
         <h3 class="card-title">
           <span>AI Animated 2D Cartoon Video (All Subjects)</span>
@@ -294,7 +316,7 @@
         <p class="card-sub">Cartoon teacher aur board animation ke madhyam se har subject ka concept aasaan Hindi mein samjhein.</p>
 
         <div class="input-group">
-          <label for="cartoonLessonSelect">Cartoon Lesson Chunein (11th / 12th / Competition — All Subjects)</label>
+          <label for="cartoonLessonSelect">Cartoon Lesson Chunein</label>
           <select id="cartoonLessonSelect" class="field-select" onchange="loadCartoonLesson()">
             <option value="c11_phy">[Class 11 • Physics] Cartoon Guru: Newton Ke Gati Ke Niyam</option>
             <option value="c11_chem">[Class 11 • Chemistry] Cartoon Guru: Mole &amp; Atomic Structure</option>
@@ -310,7 +332,6 @@
             <span id="cartoonSceneInfo">Scene 1 / 3 • 2D Cartoon Classroom</span>
             <span class="cartoon-live-badge" id="cartoonPlayBadge">PLAYING</span>
           </div>
-
           <div class="cartoon-scene-flex">
             <svg class="cartoon-char" viewBox="0 0 80 80" aria-label="2D Cartoon Teacher">
               <circle cx="40" cy="24" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2" />
@@ -330,7 +351,6 @@
               <div style="font-size:12px; color:#475569; margin-top:2px;" id="cartoonSubjectTag"></div>
             </div>
           </div>
-
           <div class="chalkboard-box">
             <div class="chalk-title" id="cartoonBoardHeading">Blackboard Concept</div>
             <div id="cartoonDialogue"></div>
@@ -370,27 +390,21 @@
       </div>
     </div>
 
-    <!-- SCREEN 2: TESTS & 40-QUESTION AI GENERATOR -->
+    <!-- SCREEN 2: TESTS, CUSTOM TOPIC PICKER & 100-Q SERIES -->
     <div class="screen" id="screen-tests">
       <div class="card">
-        <h3 class="card-title"><span>AI Topic Test Generator (40 Questions)</span><span class="tag-pill">40 Qs</span></h3>
-        <p class="card-sub">Koi bhi topic likhein—AI us topic ke 40 important MCQ sawal banakar test shuru kar dega.</p>
+        <h3 class="card-title"><span>Apne Topics Chunein &amp; Test Banayein</span><span class="tag-pill">CUSTOM TOPICS</span></h3>
+        <p class="card-sub">Jin topics ka test dena hai un par click karke chunein (ya apna topic likhein) aur test start karein:</p>
+
+        <div class="topic-picker-grid" id="topicPickerChips"></div>
+
         <div class="input-group">
-          <input type="text" id="topicInput" class="field-input" placeholder="Topic likhein (Jaise: Current Electricity, Indian Polity)" />
+          <input type="text" id="customExtraTopic" class="field-input" placeholder="Apna extra topic bhi likh sakte hain (optional)" />
         </div>
-        <div class="input-group">
-          <select id="levelSelect" class="field-select">
-            <option value="Class 11th">Class 11th</option>
-            <option value="Class 12th">Class 12th</option>
-            <option value="Competitive Exams">Competitive Exams</option>
-          </select>
-        </div>
-        <button type="button" class="btn-primary" onclick="generate40TopicTest()">40 Questions Generate Karein</button>
+
         <div class="btn-row">
-          <button type="button" class="btn-soft" onclick="fillAndGenerate('Current Electricity', 'Class 12th')">Current Electricity (40)</button>
-          <button type="button" class="btn-soft" onclick="fillAndGenerate('Relations and Functions', 'Class 12th')">Relations &amp; Functions (40)</button>
-          <button type="button" class="btn-soft" onclick="fillAndGenerate('Newton Laws of Motion', 'Class 11th')">Laws of Motion (40)</button>
-          <button type="button" class="btn-soft" onclick="fillAndGenerate('Indian Polity', 'Competitive Exams')">Indian Polity (40)</button>
+          <button type="button" class="btn-primary" style="flex:1;" onclick="startSelectedTopicsTest()">Chune Hue Topics Ka Test Start Karein</button>
+          <button type="button" class="btn-orange" onclick="startSunday100Series()">Sunday 100-Q Series</button>
         </div>
       </div>
 
@@ -542,13 +556,13 @@
           <div>
             <label for="dpFileInput" class="btn-soft" style="display:inline-block; cursor:pointer;">Profile DP Photo Chunein</label>
             <input type="file" id="dpFileInput" accept="image/*" style="display:none;" onchange="handleDpUpload(event)" />
-            <div style="font-size:11px; color:#64748b; margin-top:4px;">Koi bhi photo apni DP laga sakte hain.</div>
+            <div style="font-size:11px; color:#64748b; margin-top:4px;">Certificate mein aapki yahi photo aayegi.</div>
           </div>
         </div>
 
         <div class="input-group">
-          <label for="studentName">Student ka Naam</label>
-          <input type="text" id="studentName" class="field-input" placeholder="Apna naam likhein" />
+          <label for="studentName">Student ka Naam (Certificate mein aayega)</label>
+          <input type="text" id="studentName" class="field-input" placeholder="Apna poora naam likhein" />
         </div>
         <div class="input-group">
           <label for="phoneInput">Mobile Number (OTP &amp; Login ke liye)</label>
@@ -559,8 +573,8 @@
           <input type="email" id="gmailInput" class="field-input" placeholder="Jaise: student@gmail.com" />
         </div>
         <div class="input-group">
-          <label for="studentClass">Class / Exam Tab</label>
-          <select id="studentClass" class="field-select">
+          <label for="studentClass">Aapki Class / Exam (Sunday 100-Q Series isi ke hisaab se aayegi)</label>
+          <select id="studentClass" class="field-select" onchange="syncStudentClassToApp()">
             <option value="Class 11th">Class 11th</option>
             <option value="Class 12th">Class 12th</option>
             <option value="Competitive Exams">Competitive Exams</option>
@@ -576,12 +590,10 @@
           <button type="button" class="btn-orange" onclick="openForgotOtpBox()">Forgot Password (OTP)</button>
         </div>
 
-        <!-- Forgot Password via Phone OTP -->
         <div class="otp-box" id="forgotOtpBox">
           <div style="font-weight:bold; color:#9a3412; font-size:14px; margin-bottom:6px;">Forgot Password — Mobile OTP Reset</div>
           <div style="font-size:12px; color:#7c2d12; margin-bottom:8px;" id="otpStatusText">Registered mobile number par OTP bhejein.</div>
           <button type="button" class="btn-orange" onclick="sendResetOtp()">Send OTP on Mobile</button>
-
           <div class="input-group" style="margin-top:10px;">
             <label for="otpCodeInput">4-Digit OTP Dalein</label>
             <input type="text" id="otpCodeInput" class="field-input" placeholder="OTP likhein" />
@@ -614,21 +626,24 @@
         heading: "Class 11th — Study & 2D Cartoon Hub",
         desc: "Class 11th ke subjects, 2D cartoon videos aur practice test ke liye dedicated tab.",
         defaultLesson: "c11_phy",
-        quizKey: "class11"
+        quizKey: "class11",
+        topics: ["Motion & Laws of Motion", "Units & Gravitation", "Mole & Atomic Structure", "Trigonometry & Sets"]
       },
       class12: {
         badge: "12TH",
         heading: "Class 12th — Board & 2D Cartoon Hub",
         desc: "Class 12th ke board topics, 2D cartoon videos aur important MCQs ke liye dedicated tab.",
         defaultLesson: "c12_phy",
-        quizKey: "class12"
+        quizKey: "class12",
+        topics: ["Current Electricity", "Electrostatics & Optics", "Relations & Functions", "Calculus (Derivatives & Integrals)"]
       },
       competitive: {
         badge: "COMPETITION",
         heading: "Competition — GS, 2D Cartoon & Test Hub",
         desc: "Sabhi competitive exams ke GS, 2D cartoon explanations aur practice sets ke liye dedicated tab.",
         defaultLesson: "comp_polity",
-        quizKey: "competitive"
+        quizKey: "competitive",
+        topics: ["Indian Polity", "Indian Geography", "Modern History & Science", "Percentage, Ratio & Reasoning"]
       }
     };
 
@@ -638,7 +653,7 @@
         subTag: "Class 11th • Physics • 2D Cartoon Board",
         scenes: [
           { board: "1st Law (Jadtv)", text: "Cartoon Guru: Jab tak bahar se bal (Force) na lage, ball apni jagah ya gati mein hi rehti hai—ise Jadtv kehte hain!" },
-          { board: "2nd Law (F = m × a)", text: "Cartoon Guru: Jitna zyada bal ya dravyaman (mass), utna hi gati ka asar—Formula: F = m × a." },
+          { board: "2nd Law (F = m × a)", text: "Cartoon Guru: Jitna zyada bal ya dravyaman, utna hi gati ka asar—Formula: F = m × a." },
           { board: "3rd Law (Action-Reaction)", text: "Cartoon Guru: Aap deewar ko jitne bal se dhakka denge, deewar bhi utne hi bal se aap par pratikriya karegi!" }
         ]
       },
@@ -647,7 +662,7 @@
         subTag: "Class 11th • Chemistry • 2D Cartoon Board",
         scenes: [
           { board: "Atom Ke 3 Sathi", text: "Cartoon Guru: Nucleus ke andar Proton (+) aur Neutron (0), aur bahar orbit mein Electron (-) ghoomte hain." },
-          { board: "Mole Concept", text: "Cartoon Guru: 1 Mole = 6.022 × 10²³ particles (Avogadro sankhya). Exam mein sabse zaroori!" },
+          { board: "Mole Concept", text: "Cartoon Guru: 1 Mole = 6.022 × 10²³ particles. Exam mein sabse zaroori!" },
           { board: "Quick Revision", text: "Cartoon Guru: Atomic Number = Protons ki sankhya; Mass Number = Protons + Neutrons." }
         ]
       },
@@ -666,7 +681,7 @@
         scenes: [
           { board: "Derivative Kya Hai?", text: "Cartoon Guru: Derivative batata hai ki x ke thoda badalne par function y kitni tezi se badal raha hai." },
           { board: "Power Rule", text: "Cartoon Guru: d/dx(xⁿ) = n · xⁿ⁻¹ — power ko aage lao aur upar se 1 ghata do!" },
-          { board: "Trigo Yaad Rakhein", text: "Cartoon Guru: d/dx(sin x) = cos x, aur d/dx(cos x) = -sin x (minus sign mat bhoolna!)." }
+          { board: "Trigo Yaad Rakhein", text: "Cartoon Guru: d/dx(sin x) = cos x, aur d/dx(cos x) = -sin x." }
         ]
       },
       comp_polity: {
@@ -675,7 +690,7 @@
         scenes: [
           { board: "Samvidhan Lagu", text: "Cartoon Guru: 26 November 1949 ko Samvidhan angikrit aur 26 January 1950 ko poore desh mein lagu hua." },
           { board: "Fundamental Rights", text: "Cartoon Guru: Bhag-III (Article 12–35) mein 6 Maulik Adhikar diye gaye hain." },
-          { board: "Exam Star Article", text: "Cartoon Guru: Article 32 (Constitutional Remedies) ko Dr. Ambedkar ne Samvidhan ki aatma kaha." }
+          { board: "Exam Star Article", text: "Cartoon Guru: Article 32 ko Dr. Ambedkar ne Samvidhan ki aatma kaha." }
         ]
       },
       comp_geo: {
@@ -684,7 +699,7 @@
         scenes: [
           { board: "Mansoon Ki Entry", text: "Cartoon Guru: Bharat mein Dakshin-Pashchim Mansoon sabse pehle Kerala tat par aata hai." },
           { board: "75% Barish", text: "Cartoon Guru: Bharat ki lagbhag 75% varsha isi mansoon se hoti hai." },
-          { board: "Ganga & Rivers", text: "Cartoon Guru: Ganga Bharat ki sabse lambi nadi hai; purab se pashchim jaane par barish ghatti hai." }
+          { board: "Ganga & Rivers", text: "Cartoon Guru: Ganga Bharat ki sabse lambi nadi hai." }
         ]
       }
     };
@@ -717,33 +732,6 @@
           { q: "[Competition • GK] Surya ke sabse kareeb kaunsa grah hai?", options: ["Mangal", "Budh (Mercury)", "Shukra", "Shani"], answer: 1 }
         ]
       }
-    };
-
-    const topicSeeds = {
-      "current electricity": [
-        { q: "Vidyut dhara ka SI matrak kya hai?", options: ["Coulomb", "Ampere", "Volt", "Ohm"], ans: 1 },
-        { q: "Pratirodh ka matrak kya hota hai?", options: ["Ohm", "Henry", "Farad", "Tesla"], ans: 0 },
-        { q: "Kirchhoff ka pehla niyam kis sanrakshan par aadharit hai?", options: ["Urja", "Aavesh (Charge)", "Samveg", "Dravyaman"], ans: 1 },
-        { q: "Kirchhoff ka doosra niyam kis par aadharit hai?", options: ["Aavesh", "Urja (Energy)", "Kshetrafal", "Dab"], ans: 1 }
-      ],
-      "relations and functions": [
-        { q: "Yadi A mein 3 avayav aur B mein 2 avayav hain, to A × B mein kitne avayav honge?", options: ["5", "6", "8", "9"], ans: 1 },
-        { q: "Svatulya (Reflexive) sambandh ke liye har a ∈ A ke liye:", options: ["(a, a) ∈ R", "(a, b) ∈ R", "(b, a) ∉ R", "R = φ"], ans: 0 },
-        { q: "Jo sambandh Svatulya, Sammit aur Sankramak teeno ho use kehte hain:", options: ["Tulya Sambandh", "Rikt Sambandh", "Sarvatrik", "Akalan"], ans: 0 },
-        { q: "Jo falan One-One aur Onto dono ho use kehte hain:", options: ["Bijective", "Constant", "Identity", "Zero"], ans: 0 }
-      ],
-      "newton laws of motion": [
-        { q: "Jadtv ka niyam kis niyam se juda hai?", options: ["Pratham Niyam", "Dwitiya Niyam", "Tritiya Niyam", "Gurutvakarshan"], ans: 0 },
-        { q: "F = ma kis niyam ka ganitiy roop hai?", options: ["Pratham Niyam", "Dwitiya Niyam", "Tritiya Niyam", "Samveg"], ans: 1 },
-        { q: "Kriya aur pratikriya bal lagte hain:", options: ["Alag-alag vastuon par", "Ek hi vastu par", "Hamesha 90° par", "Keval gati mein"], ans: 0 },
-        { q: "Samveg ka SI matrak kya hai?", options: ["kg·m/s", "N·s²", "J·s", "kg/m·s"], ans: 0 }
-      ],
-      "indian polity": [
-        { q: "Bhartiya Samvidhan ke nirman mein kul kitna samay laga tha?", options: ["2 varsh, 11 maheene, 18 din", "3 varsh, 5 maheene", "1 varsh, 9 maheene", "4 varsh"], ans: 0 },
-        { q: "Samvidhan Sabha ke sthayi adhyaksh kaun the?", options: ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 0 },
-        { q: "Maulik Adhikar kis bhag mein diye gaye hain?", options: ["Bhag III", "Bhag IV", "Bhag II", "Bhag V"], ans: 0 },
-        { q: "Article 32 ko kisne 'Samvidhan ki aatma' kaha?", options: ["Dr. B.R. Ambedkar", "Mahatma Gandhi", "Rajendra Prasad", "Subhash Bose"], ans: 0 }
-      ]
     };
 
     const pdfContentMap = {
@@ -797,13 +785,35 @@
     ];
 
     let cartoonSceneIdx = 0, isCartoonPlaying = true, generatedOtp = "";
+    let currentTabKey = "class11";
+    let selectedTopics = ["Motion & Laws of Motion"];
     let goals = JSON.parse(localStorage.getItem("eduPointGoals") || "[]");
     let syllabus = JSON.parse(localStorage.getItem("eduPointSyllabus") || JSON.stringify(defaultSyllabus));
     let savedQuestions = JSON.parse(localStorage.getItem("eduPointSavedQs") || "[]");
     let totalSolvedCount = Number(localStorage.getItem("eduPointSolvedCount") || "0");
-    let mode = "category", activeCategory = "class11", customTitle = "";
     let activeQuestions = quizDatabase.class11.questions, userAnswers = [], currentIndex = 0;
-    let secondsLeft = 600, timerInterval = null;
+    let secondsLeft = 600, timerInterval = null, lastPercent = 0, lastTestTitle = "Class 11th Test";
+
+    function getStudentClassTarget() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      return prof.classTarget || document.getElementById("studentClass").value || "Class 11th";
+    }
+
+    function renderSundayReminder() {
+      const target = getStudentClassTarget();
+      const dayNum = new Date().getDay(); // 0 = Sunday, 6 = Saturday
+      const isSat = dayNum === 6;
+      const isSun = dayNum === 0;
+      document.getElementById("sundayDayTag").textContent = isSat
+        ? "SATURDAY AI ALERT • KAL SUNDAY 100-Q SERIES"
+        : isSun
+          ? "TODAY SUNDAY • 100-QUESTION SERIES LIVE"
+          : "AI REMINDER • HAR SUNDAY 100-Q SERIES";
+      document.getElementById("sundayAlertMessage").textContent =
+        "AI Assistant: Aapki category (" + target + ") ke liye har Sunday 100 important questions ki series aati hai" +
+        (isSat ? " — kal Sunday hai, taiyar rahein!" : ".") +
+        " 85%+ laane par photo aur percentage wala certificate milega.";
+    }
 
     function updateStreak() {
       const today = new Date().toDateString(), lastDay = localStorage.getItem("eduPointLastDay");
@@ -822,7 +832,35 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function renderTopicPicker() {
+      const cfg = tabConfig[currentTabKey] || tabConfig.class11;
+      const holder = document.getElementById("topicPickerChips");
+      holder.innerHTML = "";
+      if (!selectedTopics.length || !cfg.topics.includes(selectedTopics[0])) {
+        selectedTopics = [cfg.topics[0]];
+      }
+      cfg.topics.forEach(function (tp) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSel = selectedTopics.includes(tp);
+        btn.className = "topic-check-btn" + (isSel ? " selected" : "");
+        btn.textContent = (isSel ? "✓ " : "+ ") + tp;
+        btn.onclick = function () {
+          if (selectedTopics.includes(tp)) {
+            if (selectedTopics.length > 1) {
+              selectedTopics = selectedTopics.filter(function (x) { return x !== tp; });
+            }
+          } else {
+            selectedTopics.push(tp);
+          }
+          renderTopicPicker();
+        };
+        holder.appendChild(btn);
+      });
+    }
+
     function selectCategoryTab(catKey) {
+      currentTabKey = catKey;
       const cfg = tabConfig[catKey] || tabConfig.class11;
       ["class11", "class12", "competitive"].forEach(function (k) {
         document.getElementById("tab-" + k).classList.toggle("active", k === catKey);
@@ -832,7 +870,91 @@
       document.getElementById("activeTabDesc").textContent = cfg.desc;
       document.getElementById("cartoonLessonSelect").value = cfg.defaultLesson;
       loadCartoonLesson();
-      selectCategory(cfg.quizKey);
+      renderTopicPicker();
+      activeQuestions = quizDatabase[cfg.quizKey].questions;
+      lastTestTitle = quizDatabase[cfg.quizKey].label;
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
+      document.getElementById("resultSummaryBox").classList.remove("active");
+      startTestTimer(10);
+      renderQuestion();
+    }
+
+    function syncStudentClassToApp() {
+      const val = document.getElementById("studentClass").value;
+      const map = { "Class 11th": "class11", "Class 12th": "class12", "Competitive Exams": "competitive" };
+      if (map[val]) selectCategoryTab(map[val]);
+      renderSundayReminder();
+    }
+
+    function buildTopicQuestions(topicsArr, count, titleLabel) {
+      const pool = topicsArr.length ? topicsArr : ["General Practice"];
+      const list = [];
+      for (let i = 0; i < count; i++) {
+        const tp = pool[i % pool.length];
+        const qNum = i + 1;
+        const variant = qNum % 4;
+        if (variant === 1) {
+          list.push({
+            q: "Q" + qNum + ". [" + tp + "] Is topic ka mukhya siddhant ya niyam kaun sa hai?",
+            options: [tp + " ka mool niyam aur paribhasha", "Koi niyam lagu nahi hota", "Keval bahari katha", "Inmein se koi nahi"],
+            answer: 0
+          });
+        } else if (variant === 2) {
+          list.push({
+            q: "Q" + qNum + ". [" + tp + "] Pariksha mein is topic ka sawal hal karte waqt kya dhyan rakhein?",
+            options: ["Bina padhe tukka lagayein", "Diye gaye maan, unit aur concept check karein", "Formula bhool jayein", "Sawal chhod dein"],
+            answer: 1
+          });
+        } else if (variant === 3) {
+          list.push({
+            q: "Q" + qNum + ". [" + tp + "] " + titleLabel + " ke liye kaunsa abhyas sabse zaroori hai?",
+            options: ["Concept + Formula + MCQ practice", "Sirf pehla panna dekhna", "Bina revision exam", "Kuch na padhna"],
+            answer: 0
+          });
+        } else {
+          list.push({
+            q: "Q" + qNum + ". [" + tp + "] Samanya galti (mistake) se bachne ka sahi tareeka kya hai?",
+            options: ["Sign aur unit ki savdhani aur revision", "Jaldi mein galat chinnh lagana", "Practice na karna", "Dhyan na dena"],
+            answer: 0
+          });
+        }
+      }
+      return list;
+    }
+
+    function startSelectedTopicsTest() {
+      const extra = document.getElementById("customExtraTopic").value.trim();
+      const chosen = selectedTopics.slice();
+      if (extra) chosen.push(extra);
+      const count = Math.max(8, chosen.length * 5);
+      lastTestTitle = "Custom Topics Test (" + chosen.join(", ") + ")";
+      activeQuestions = buildTopicQuestions(chosen, count, lastTestTitle);
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
+      document.getElementById("resultSummaryBox").classList.remove("active");
+      startTestTimer(20);
+      renderQuestion();
+    }
+
+    function startSunday100Series() {
+      const target = getStudentClassTarget();
+      const keyMap = { "Class 11th": "class11", "Class 12th": "class12", "Competitive Exams": "competitive" };
+      const tabKey = keyMap[target] || currentTabKey;
+      selectCategoryTab(tabKey);
+      const topics = tabConfig[tabKey].topics;
+      lastTestTitle = "Sunday 100-Question Series (" + target + ")";
+      activeQuestions = buildTopicQuestions(topics, 100, lastTestTitle);
+      userAnswers = new Array(100).fill(null);
+      currentIndex = 0;
+      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
+      document.getElementById("resultSummaryBox").classList.remove("active");
+      switchScreen("tests");
+      startTestTimer(90);
+      renderQuestion();
+      document.getElementById("quizBox").scrollIntoView({ behavior: "smooth" });
     }
 
     function updateHomeStats() {
@@ -942,47 +1064,6 @@
         String(Math.floor(secondsLeft / 60)).padStart(2, "0") + ":" + String(secondsLeft % 60).padStart(2, "0");
     }
 
-    function selectCategory(cat) {
-      mode = "category"; activeCategory = cat; activeQuestions = quizDatabase[cat].questions;
-      userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
-      document.getElementById("quizCategoryLabel").textContent = quizDatabase[cat].label;
-      document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(10); renderQuestion();
-    }
-
-    function fillAndGenerate(topicName, levelName) {
-      document.getElementById("topicInput").value = topicName;
-      document.getElementById("levelSelect").value = levelName;
-      generate40TopicTest();
-    }
-
-    function build40Questions(rawTopic, level) {
-      const cleanTopic = rawTopic.trim(), key = cleanTopic.toLowerCase();
-      const basePool = topicSeeds[key] || [
-        { q: cleanTopic + " (" + level + ") mein mukhya avdharna kaunsi hai?", options: [cleanTopic + " ke mool siddhant aur niyam", "Keval bahari paribhasha", "Koi siddhant nahi", "Keval prachin itihas"], ans: 0 },
-        { q: cleanTopic + " ke sawal hal karte samay sabse pehle kya dekhein?", options: ["Diye gaye maan, unit aur shartein", "Bina padhe tukka", "Aakhiri vikalp", "Formula chhod dein"], ans: 0 },
-        { q: level + " pariksha ke liye " + cleanTopic + " ki best strategy kya hai?", options: ["Concept + Formula + MCQ practice", "Bina revision exam", "Keval pehla page", "Practice chhodna"], ans: 0 },
-        { q: cleanTopic + " mein samanya galti kis karan hoti hai?", options: ["Sign, unit ya niyam ki savdhani na rakhna", "Zyada practice", "Sahi formula", "Dhyan se padhna"], ans: 0 }
-      ];
-      const aspects = ["Mukhya Siddhant", "Sutra / Niyam", "Numerical / Case", "Pariksha Upayogi"], list = [];
-      for (let i = 0; i < 40; i++) {
-        const seed = basePool[i % basePool.length];
-        list.push({ q: "Q" + (i + 1) + ". [" + cleanTopic + " • " + aspects[i % aspects.length] + "] " + seed.q, options: seed.options.slice(), answer: seed.ans });
-      }
-      return list;
-    }
-
-    function generate40TopicTest() {
-      const inputEl = document.getElementById("topicInput"), levelEl = document.getElementById("levelSelect"), topicVal = inputEl.value.trim();
-      if (!topicVal) { inputEl.focus(); return; }
-      mode = "ai40"; customTitle = topicVal; activeQuestions = build40Questions(topicVal, levelEl.value);
-      userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
-      document.getElementById("quizCategoryLabel").textContent = topicVal + " (" + levelEl.value + " • 40 Qs)";
-      document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(30); renderQuestion();
-      document.getElementById("quizBox").scrollIntoView({ behavior: "smooth" });
-    }
-
     function renderPalette() {
       const pal = document.getElementById("questionPalette");
       pal.innerHTML = "";
@@ -1026,7 +1107,7 @@
       }
       savedQuestions.slice(0, 15).forEach(function (item) {
         const div = document.createElement("div");
-        div.className = "list-row";
+        div.className = "list-item";
         div.innerHTML = "<div><span class='tag-pill'>" + item.tag + "</span><div style='font-size:13px;font-weight:bold;margin-top:4px;'>" + item.q + "</div><div style='font-size:12px;color:#15803d;margin-top:2px;'>Sahi Uttar: " + item.correctAns + "</div></div>";
         el.appendChild(div);
       });
@@ -1072,19 +1153,69 @@
     }
 
     function submitFullTest() {
-      const stats = recalculateNetScore(), attempted = stats.correct + stats.wrong;
-      const accuracy = attempted === 0 ? 0 : Math.round((stats.correct / attempted) * 100);
+      const stats = recalculateNetScore();
+      const attempted = stats.correct + stats.wrong;
+      const pct = activeQuestions.length > 0 ? Math.round((stats.correct / activeQuestions.length) * 100) : 0;
+      const acc = attempted === 0 ? 0 : Math.round((stats.correct / attempted) * 100);
+      lastPercent = pct;
+
       const box = document.getElementById("resultSummaryBox");
-      box.innerHTML = "<strong>Test Result Report</strong><br/>Total Sawal: " + activeQuestions.length +
-        " | Attempted: " + attempted + "<br/>Sahi: " + stats.correct + " | Galat: " + stats.wrong +
-        "<br/>Net Score: <strong>" + stats.net + "</strong> | Accuracy: <strong>" + accuracy + "%</strong>";
+      let html = "<strong>Test Result Report</strong><br/>Total Sawal: " + activeQuestions.length +
+        " | Sahi: " + stats.correct + " | Galat: " + stats.wrong +
+        "<br/>Net Score: <strong>" + stats.net + "</strong> | Percentage: <strong>" + pct + "%</strong> (Accuracy: " + acc + "%)";
+
+      if (pct >= 85) {
+        html += "<br/><br/><button type='button' class='btn-green' onclick='openMeritCertificate()'>85%+ Merit Certificate Download / Print Karein</button>";
+      } else {
+        html += "<br/><span style='font-size:12px;color:#475569;'>85% ya usse upar score laane par Photo + Naam + Percentage wala Certificate unlock hoga!</span>";
+      }
+      box.innerHTML = html;
       box.classList.add("active");
+    }
+
+    function openMeritCertificate() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const name = prof.name || document.getElementById("studentName").value.trim() || "Topper Student";
+      const target = prof.classTarget || getStudentClassTarget();
+      const dp = localStorage.getItem("eduPointDp") || "";
+      const win = window.open("", "_blank");
+      if (!win) {
+        alert("Certificate kholne ke liye browser mein pop-up allow karein.");
+        return;
+      }
+
+      const dpTag = dp
+        ? "<img src='" + dp + "' style='width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #d97706;' />"
+        : "<div style='width:96px;height:96px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;border:3px solid #d97706;margin:0 auto;'>" + name.slice(0, 2).toUpperCase() + "</div>";
+
+      win.document.write(
+        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>Merit Certificate — EDUCATIONAL POINT</title>" +
+        "<style>body{font-family:Arial,sans-serif;background:#f8fafc;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
+        ".cert{max-width:720px;width:100%;background:#ffffff;border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:18px;padding:28px;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,0.12);}" +
+        ".brand{color:#f97316;font-weight:bold;letter-spacing:1.5px;font-size:14px;}" +
+        "h1{color:#1e3a8a;margin:6px 0 4px;font-size:28px;}" +
+        ".sub{color:#475569;font-size:14px;margin-bottom:18px;}" +
+        ".student-name{font-size:26px;font-weight:bold;color:#0f172a;margin:12px 0 6px;}" +
+        ".pct-box{display:inline-block;background:#fff7ed;border:2px solid #f97316;color:#c2410c;font-size:22px;font-weight:bold;padding:8px 20px;border-radius:999px;margin:10px 0 14px;}" +
+        ".meta{color:#334155;font-size:14px;line-height:1.6;}" +
+        ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;}" +
+        "@media print{.dl-btn{display:none;} body{background:#fff;padding:0;}}</style></head><body>" +
+        "<button class='dl-btn' onclick='window.print()'>Certificate Download / Save PDF Karein</button>" +
+        "<div class='cert'><div class='brand'>EDUCATIONAL POINT • MERIT HONOUR</div>" +
+        "<h1>CERTIFICATE OF EXCELLENCE</h1><div class='sub'>85%+ Score Achievement Award</div>" +
+        dpTag +
+        "<div class='student-name'>" + name + "</div>" +
+        "<div class='pct-box'>Score: " + lastPercent + "%</div>" +
+        "<div class='meta'>Category: <strong>" + target + "</strong><br/>Test: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
+        "</div></body></html>"
+      );
+      win.document.close();
     }
 
     function resetQuiz() {
       userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(mode === "ai40" ? 30 : 10); renderQuestion();
+      startTestTimer(activeQuestions.length >= 100 ? 90 : 10); renderQuestion();
     }
 
     function askSampleDoubt(subj, doubtText) {
@@ -1107,4 +1238,121 @@
       } else {
         explanation = "1. Vishay (" + subj + ") & Sawal: \"" + qText + "\"\n2. Step-by-Step Hal:\n   • Pehle diye gaye maan, units aur mukhya niyam ko pehchanein.\n   • Sambandhit formula/siddhant lagakar step-by-step solve karein.\n   • Ant mein unit aur nishkarsh likh kar check karein.";
       }
-      ansBox.textContent = "AI Teacher (" + subj + "):\n\n
+      ansBox.textContent = "AI Teacher (" + subj + "):\n\n" + explanation;
+      ansBox.classList.add("active");
+    }
+
+    function generateStudyStrategy() {
+      const subj = document.getElementById("coachSubject").value, examTarget = document.getElementById("coachExamGoal").value, outBox = document.getElementById("coachStrategyOutput");
+      outBox.textContent = "AI Study Coach — " + subj + " (" + examTarget + ")\n\n" +
+        "1. Kahan Se Start Karein:\n   • Sabse pehle syllabus ke basic aur high-weightage chapters ki list banayein aur mool niyam/definitions samjhein.\n\n" +
+        "2. Kaise Padhna Hai (Daily 3-Step Rule):\n   • 40 min: 2D cartoon/notes se concept samjhein aur formula chart banayein.\n   • 35 min: Us topic ke 25–40 MCQ sawal timed mode mein lagayein.\n   • 15 min: Mistake Notebook mein save hue galat sawal revise karein.\n\n" +
+        "3. Kya Karna Hai:\n   • Har Sunday 100-question series dein aur 85%+ target rakhein.";
+      outBox.classList.add("active");
+    }
+
+    function filterPdfCards() {
+      const q = document.getElementById("pdfSearchInput").value.toLowerCase().trim();
+      document.querySelectorAll(".pdf-card-item").forEach(function (card) {
+        card.style.display = (card.getAttribute("data-search") || "").includes(q) ? "flex" : "none";
+      });
+    }
+
+    function openFreePdf(key) {
+      const docData = pdfContentMap[key];
+      if (!docData) return;
+      const win = window.open("", "_blank");
+      if (!win) { alert("Browser mein pop-up allow karein taaki Free PDF khul sake."); return; }
+      const itemsHtml = docData.lines.map(function (line) { return "<p style='margin:8px 0;line-height:1.55;font-size:15px;'>" + line + "</p>"; }).join("");
+      win.document.write("<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title><style>body{font-family:Arial,sans-serif;padding:24px;max-width:760px;margin:0 auto;color:#0f172a;} .top{border-bottom:2px solid #1d4ed8;padding-bottom:12px;margin-bottom:18px;} h1{margin:0 0 6px;color:#1e3a8a;font-size:21px;} .print-btn{background:#f97316;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:16px;} @media print{.print-btn{display:none;}}</style></head><body><button class='print-btn' onclick='window.print()'>PDF Save / Print Karein (FREE)</button><div class='top'><h1>" + docData.title + "</h1><p style='color:#475569;font-size:13px;margin:0;'>" + docData.subtitle + "</p></div>" + itemsHtml + "</body></html>");
+      win.document.close();
+    }
+
+    function applyDpImage(dataUrl) {
+      if (!dataUrl) return;
+      document.getElementById("headerDpBox").innerHTML = "<img src='" + dataUrl + "' alt='DP' />";
+      document.getElementById("profileDpPreview").innerHTML = "<img src='" + dataUrl + "' alt='DP' />";
+    }
+
+    function handleDpUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const imgData = e.target.result;
+        localStorage.setItem("eduPointDp", imgData);
+        applyDpImage(imgData);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveStudentProfile() {
+      const nameVal = document.getElementById("studentName").value.trim() || "Student";
+      const phoneVal = document.getElementById("phoneInput").value.trim();
+      const gmailVal = document.getElementById("gmailInput").value.trim();
+      const classVal = document.getElementById("studentClass").value;
+      const passVal = document.getElementById("passwordInput").value.trim();
+      if (!phoneVal && !gmailVal) { alert("Kripya mobile number ya Gmail ID daalein."); return; }
+      const profile = { name: nameVal, phone: phoneVal, gmail: gmailVal, classTarget: classVal, password: passVal || "1234" };
+      localStorage.setItem("eduPointProfile", JSON.stringify(profile));
+      document.getElementById("headerSubText").textContent = nameVal + " • " + classVal;
+      syncStudentClassToApp();
+      const st = document.getElementById("profileSavedStatus");
+      st.textContent = "Profile & Password save ho gaya! Name: " + nameVal + " | Class/Exam: " + classVal;
+      st.classList.add("active");
+    }
+
+    function openForgotOtpBox() { document.getElementById("forgotOtpBox").classList.add("active"); }
+
+    function sendResetOtp() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const phone = document.getElementById("phoneInput").value.trim() || prof.phone;
+      if (!phone) { alert("Pehle apna mobile number daalein."); return; }
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      document.getElementById("otpStatusText").textContent = "Mobile (" + phone + ") par OTP bheja gaya hai. Demo OTP Code: " + generatedOtp;
+      alert("Aapka Mobile OTP Code hai: " + generatedOtp);
+    }
+
+    function verifyOtpAndResetPassword() {
+      const enteredOtp = document.getElementById("otpCodeInput").value.trim();
+      const newPass = document.getElementById("newPasswordInput").value.trim();
+      if (!generatedOtp || enteredOtp !== generatedOtp) { alert("OTP galat hai. Pehle Send OTP dabayein."); return; }
+      if (!newPass) { alert("Kripya naya password likhein."); return; }
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      prof.password = newPass;
+      if (!prof.name) prof.name = document.getElementById("studentName").value.trim() || "Student";
+      if (!prof.phone) prof.phone = document.getElementById("phoneInput").value.trim();
+      localStorage.setItem("eduPointProfile", JSON.stringify(profile = prof));
+      document.getElementById("passwordInput").value = newPass;
+      document.getElementById("otpCodeInput").value = "";
+      document.getElementById("newPasswordInput").value = "";
+      document.getElementById("forgotOtpBox").classList.remove("active");
+      const st = document.getElementById("profileSavedStatus");
+      st.textContent = "Password safaltapoorvak reset ho gaya hai!";
+      st.classList.add("active");
+    }
+
+    updateStreak();
+    const savedDp = localStorage.getItem("eduPointDp");
+    if (savedDp) applyDpImage(savedDp);
+    const savedProf = JSON.parse(localStorage.getItem("eduPointProfile") || "null");
+    if (savedProf) {
+      document.getElementById("studentName").value = savedProf.name || "";
+      document.getElementById("phoneInput").value = savedProf.phone || "";
+      document.getElementById("gmailInput").value = savedProf.gmail || "";
+      document.getElementById("studentClass").value = savedProf.classTarget || "Class 11th";
+      document.getElementById("passwordInput").value = savedProf.password || "";
+      document.getElementById("headerSubText").textContent = (savedProf.name || "Student") + " • " + (savedProf.classTarget || "Class 11th");
+    }
+    renderSundayReminder();
+    renderTopicPicker();
+    renderCartoonScene();
+    saveAndRenderGoals();
+    renderSyllabus();
+    renderSavedQuestions();
+    userAnswers = new Array(activeQuestions.length).fill(null);
+    startTestTimer(10);
+    renderQuestion();
+  </script>
+</body>
+</html>
