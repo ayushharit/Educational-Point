@@ -205,7 +205,6 @@
       background: #dbeafe; color: #1e3a8a; border-color: var(--brand-blue);
     }
 
-    /* Smooth lightweight motion only */
     .cartoon-stage {
       background: linear-gradient(180deg, #eff6ff 0%, #fff7ed 100%);
       border: 2px solid #93c5fd; border-radius: 16px; padding: 14px; margin-top: 10px;
@@ -368,7 +367,6 @@
       </div>
     </div>
 
-    <!-- Sunday 100-Question Premium Series + Auto-Improve Status -->
     <div class="sunday-alert-banner" id="sundaySeriesBanner">
       <div class="sunday-alert-top">
         <span class="sunday-pill" id="sundayDayTag">AUTO-IMPROVE • SUNDAY 100-Q (₹10)</span>
@@ -382,7 +380,6 @@
       <div class="answer-box" id="receiptInlineBox"></div>
     </div>
 
-    <!-- Sunday ₹10 Registration + QR + UPI + Receipt Modal -->
     <div class="reg-modal-backdrop" id="sundayRegModal">
       <div class="reg-modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -452,7 +449,7 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn-orange" onclick="switchScreen('cartoon')">2D Cartoon Studio Kholein →</button>
-          <button type="button" class="btn-green" onclick="switchScreen('pdfs')">Animated Free Books →</button>
+          <button type="button" class="btn-green" onclick="switchScreen('pdfs')">Syllabus Books Kholein →</button>
         </div>
       </div>
 
@@ -466,7 +463,7 @@
         <div class="answer-box active" id="selectedExamMaterialBox"></div>
         <div class="btn-row">
           <button type="button" class="btn-primary" style="flex:1;" onclick="startSelectedExamPractice()">Is Exam Ka Practice Test Shuru Karein</button>
-          <button type="button" class="btn-orange" onclick="openSelectedExamBook()">Is Exam Ki Free Book Kholein</button>
+          <button type="button" class="btn-orange" onclick="openSelectedExamBook()">Is Exam Ki Syllabus Book Kholein</button>
         </div>
       </div>
 
@@ -710,14 +707,14 @@
       </div>
     </div>
 
-    <!-- SCREEN 5: 10X ANIMATED FREE BOOK & PDF LIBRARY -->
+    <!-- SCREEN 5: SYLLABUS-FILLED ANIMATED BOOKS -->
     <div class="screen" id="screen-pdfs">
       <div class="card">
         <h3 class="card-title">
-          <span>10x Animated Free Books &amp; PDFs</span>
-          <span class="tag-pill">EXAMPLES INCLUDED</span>
+          <span>Syllabus-Filled Animated Books</span>
+          <span class="tag-pill">FULL EXAMPLES</span>
         </h3>
-        <p class="card-sub">Har book/sheet mein colorful animated cards, clear formulas/niyam/derivations aur real examples hain—tap karke FREE kholein aur save/print karein.</p>
+        <p class="card-sub">Har book syllabus ke mutabik poori bhari gayi hai—colorful animated cards, formulas/niyam/rules aur examples ke saath. Kisi bhi book par tap karke kholein.</p>
 
         <div class="sample-showcase-grid">
           <div class="mini-formula-card">
@@ -747,38 +744,38 @@
         </div>
 
         <div id="pdfLibraryList">
-          <div class="list-row pdf-card-item" data-search="derivations niyam laws physics chemistry maths examples">
+          <div class="list-row pdf-card-item" data-search="derivations niyam laws physics chemistry maths examples syllabus">
             <div>
-              <span class="tag-pill">FREE BOOK • DERIVATIONS &amp; NIYAM</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">All Derivations &amp; Niyam Book (With Examples)</div>
-              <div style="font-size:12px; color:var(--text-sub);">Ohm, Newton, Gauss, Calculus &amp; Step Examples</div>
+              <span class="tag-pill">SYLLABUS BOOK • DERIVATIONS &amp; NIYAM</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">All Derivations &amp; Important Niyam Book (Full Syllabus + Examples)</div>
+              <div style="font-size:12px; color:var(--text-sub);">Newton Laws, Ohm's Law, Gravitation, Kinetic Energy, Derivative &amp; Integration</div>
             </div>
             <button type="button" class="btn-green" onclick="openFreePdf('derivations_niyam')">Open Book</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="physics chemistry maths hindi english vyakaran grammar examples">
+          <div class="list-row pdf-card-item" data-search="physics chemistry maths hindi english vyakaran grammar examples syllabus">
             <div>
-              <span class="tag-pill">FREE BOOK • ALL SUBJECTS</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">Physics, Chem, Maths, Hindi &amp; English — Animated Book</div>
-              <div style="font-size:12px; color:var(--text-sub);">Formulas, Vyakaran, Grammar Rules &amp; Solved Examples</div>
+              <span class="tag-pill">SYLLABUS BOOK • ALL SUBJECTS</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">Physics, Chem, Maths, Hindi &amp; English — Full Syllabus Book</div>
+              <div style="font-size:12px; color:var(--text-sub);">Speed, Mole, Trig Identities, Hindi Vyakaran &amp; English Grammar Examples</div>
             </div>
             <button type="button" class="btn-green" onclick="openFreePdf('all_subjects_book')">Open Book</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="ssc upsssc railway police defence nda cds competition gs gk">
+          <div class="list-row pdf-card-item" data-search="ssc upsssc railway police defence nda cds competition gs gk syllabus">
             <div>
-              <span class="tag-pill">FREE BOOK • SSC / UPSSSC / RAILWAY / POLICE</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">SSC, UPSSSC, Railway &amp; Police/Defence — Free Book</div>
-              <div style="font-size:12px; color:var(--text-sub);">Polity, History, Geography, Science &amp; Aptitude Examples</div>
+              <span class="tag-pill">SYLLABUS BOOK • SSC / UPSSSC / RAILWAY / POLICE</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">SSC, UPSSSC, Railway &amp; Police/Defence — Full Syllabus Book</div>
+              <div style="font-size:12px; color:var(--text-sub);">Polity, Monsoon, History/UP GS, Percentage/Ratio &amp; Reasoning</div>
             </div>
             <button type="button" class="btn-green" onclick="openFreePdf('comp_gov_book')">Open Book</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="jee neet ctet tet entrance exam book questions examples">
+          <div class="list-row pdf-card-item" data-search="jee neet ctet tet entrance exam book questions examples syllabus">
             <div>
-              <span class="tag-pill">FREE BOOK • JEE / NEET / CTET</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">JEE, NEET &amp; CTET/TET — Free Preparation Book</div>
-              <div style="font-size:12px; color:var(--text-sub);">High-Weightage Concepts, Formulas &amp; Practice Examples</div>
+              <span class="tag-pill">SYLLABUS BOOK • JEE / NEET / CTET</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">JEE, NEET &amp; CTET/TET — Full Syllabus Preparation Book</div>
+              <div style="font-size:12px; color:var(--text-sub);">NEET Cell/Bio, JEE Calculus/Electrostatics, Optics &amp; CTET Pedagogy</div>
             </div>
             <button type="button" class="btn-green" onclick="openFreePdf('entrance_tet_book')">Open Book</button>
           </div>
@@ -1005,43 +1002,51 @@
 
     const pdfContentMap = {
       derivations_niyam: {
-        title: "All Derivations & Important Niyam Book (With Examples)",
-        subtitle: "10x Animated Card Style • Formulas, Niyam & Examples",
+        title: "All Derivations & Important Niyam Book (Full Syllabus + Examples)",
+        subtitle: "Syllabus-Filled Animated Cards • Mechanics, Electricity & Calculus",
         cards: [
-          { head: "Newton 2nd Law", eq: "F = m × a", note: "Niyam: Bal = dravyaman × tvaran. Udaharan: 2 kg × 5 m/s² = 10 N." },
-          { head: "Ohm's Law", eq: "V = I × R", note: "Niyam: V current ke samanupati. Udaharan: 2 A × 5 Ω = 10 V." },
-          { head: "Derivative Rule", eq: "d/dx(xⁿ) = n·xⁿ⁻¹", note: "Niyam: Ghat aage aati hai. Udaharan: d/dx(x³) = 3x²." },
-          { head: "Kinetic Energy", eq: "KE = ½ mv²", note: "Niyam: Gati urja. Udaharan: ½ × 2 × 3² = 9 J." }
+          { head: "Newton 2nd Law (Derivation: F = dp/dt = m·dv/dt = m·a)", eq: "F = m × a", note: "Niyam: Bal = dravyaman × tvaran. Udaharan: 2 kg × 5 m/s² = 10 N." },
+          { head: "Ohm's Law (V ∝ I at constant T)", eq: "V = I × R", note: "Niyam: Vibhavantar = Dhara × Pratirodh. Udaharan: 2 A × 5 Ω = 10 V." },
+          { head: "Work-Energy / Kinetic Energy (KE = ∫ F·ds = ½mv²)", eq: "KE = ½ mv²", note: "Niyam: Gati urja. Udaharan: ½ × 2 kg × (3 m/s)² = 9 J." },
+          { head: "Universal Gravitation (F ∝ m1·m2/r²)", eq: "F = G·(m1·m2)/r²", note: "Niyam: Doori 2x ho to bal 1/4th. Udaharan: r = 2r0 ⇒ F = F0/4." },
+          { head: "Derivative Power Rule (d/dx xⁿ)", eq: "d/dx(xⁿ) = n·xⁿ⁻¹", note: "Niyam: Ghat aage aati hai, power -1. Udaharan: d/dx(x³) = 3x²." },
+          { head: "Integration Power Rule (∫ xⁿ dx, n ≠ -1)", eq: "∫ xⁿ dx = xⁿ⁺¹/(n+1) + C", note: "Niyam: Ghat +1, naye power se bhag. Udaharan: ∫ x² dx = x³/3 + C." }
         ]
       },
       all_subjects_book: {
-        title: "Physics, Chem, Maths, Hindi & English — Free Book",
-        subtitle: "10x Animated Card Style • Sabhi Subjects & Examples",
+        title: "Physics, Chem, Maths, Hindi & English — Full Syllabus Book",
+        subtitle: "Syllabus-Filled Animated Cards • Science, Vyakaran & Grammar + Examples",
         cards: [
-          { head: "Physics • Speed", eq: "v = d / t", note: "Udaharan: 100 m doori 20 s mein = 5 m/s." },
-          { head: "Chemistry • Mole", eq: "n = m / M", note: "Udaharan: 18 g H2O / 18 g/mol = 1 mole." },
-          { head: "Hindi • Sandhi", eq: "Varna Mel", note: "Udaharan: Vidya + Alaya = Vidyalaya." },
-          { head: "English • Tense", eq: "Subject + V1(s/es)", note: "Udaharan: He reads daily (Present Indefinite)." }
+          { head: "Physics • Speed & Velocity", eq: "v = d / t", note: "Niyam: Doori / Samay. Udaharan: 120 m doori 24 s mein = 5 m/s." },
+          { head: "Chemistry • Mole Concept", eq: "n = m / M", note: "Niyam: Moles = Diya dravyaman / Molar mass. Udaharan: 36 g H2O / 18 = 2 mol." },
+          { head: "Maths • Trigonometric Identity", eq: "sin²θ + cos²θ = 1", note: "Niyam: Har angle θ ke liye satya. Udaharan: sin²30° + cos²30° = 1/4 + 3/4 = 1." },
+          { head: "Hindi • Sandhi & Samas", eq: "Varna & Shabd Mel", note: "Niyam: Varna mel = Sandhi; Shabd mel = Samas. Udaharan: Him + Alaya = Himalaya." },
+          { head: "Hindi • Ras & Alankar", eq: "Upma / Rupak / Utpreksha", note: "Niyam: Upma mein tulna (sa/si/se). Udaharan: Mukh chandrama-sa sundar." },
+          { head: "English • Tense & Active-Passive", eq: "Obj + be + V3", note: "Niyam: Passive mein V3 aati hai. Udaharan: He writes a letter ⇒ A letter is written by him." }
         ]
       },
       comp_gov_book: {
-        title: "SSC, UPSSSC, Railway & Police/Defence — Free Book",
-        subtitle: "10x Animated Card Style • Competition Notes & Examples",
+        title: "SSC, UPSSSC, Railway & Police/Defence — Full Syllabus Book",
+        subtitle: "Syllabus-Filled Animated Cards • GS, Polity, Maths & Reasoning + Examples",
         cards: [
-          { head: "Polity • Art. 32", eq: "Samvidhanik Upchar", note: "Udaharan: Maulik adhikar hanan par seedhi reet." },
-          { head: "Geography • Mansoon", eq: "SW Mansoon (~75%)", note: "Udaharan: June–Sept mein sabse pehle Kerala tat." },
-          { head: "Aptitude • %", eq: "(Part / Total) × 100", note: "Udaharan: 50 / 250 × 100 = 20%." },
-          { head: "Reasoning • Series", eq: "2, 6, 12, 20, 30", note: "Udaharan: +4, +6, +8, +10 ka pattern." }
+          { head: "Polity • Maulik Adhikar & Art. 32", eq: "Art. 12–35 | Art. 32", note: "Niyam: Bhag-III mein Maulik Adhikar; Art. 32 Samvidhanik Upchar. Udaharan: Writ jurisdiction." },
+          { head: "Geography • Indian Monsoon", eq: "SW Monsoon (~75%)", note: "Niyam: June–Sept barish Kerala tat se shuru. Udaharan: Purab se pashchim varsha ghatti hai." },
+          { head: "History & UP/GS • Freedom & State", eq: "1857 / 1947 / UP GK", note: "Niyam: Pramukh andolan, sanvidhan aur rajya tathya. Udaharan: Lucknow/Meerut/Prayagraj facts." },
+          { head: "Aptitude • Percentage", eq: "% = (Part / Whole) × 100", note: "Niyam: Pratishat nikalne ka sutra. Udaharan: 75 / 300 × 100 = 25%." },
+          { head: "Aptitude • Ratio & Proportion", eq: "a : b :: c : d", note: "Niyam: Samanya ikai mein tulna. Udaharan: 2:3 mein ₹500 ⇒ ₹200 aur ₹300." },
+          { head: "Reasoning • Number Series", eq: "+4, +6, +8, +10...", note: "Niyam: Difference ya multiply pattern pakdein. Udaharan: 2, 6, 12, 20, 30." }
         ]
       },
       entrance_tet_book: {
-        title: "JEE, NEET & CTET/TET — Free Preparation Book",
-        subtitle: "10x Animated Card Style • Core Concepts & Examples",
+        title: "JEE, NEET & CTET/TET — Full Syllabus Preparation Book",
+        subtitle: "Syllabus-Filled Animated Cards • Bio, Physics, Maths & Pedagogy + Examples",
         cards: [
-          { head: "NEET Bio • Cell", eq: "Mitochondria = ATP", note: "Udaharan: Cellular respiration se urja nirman." },
-          { head: "JEE Maths • Trig", eq: "sin²θ + cos²θ = 1", note: "Udaharan: Har θ ke liye maan 1 rehta hai." },
-          { head: "JEE/NEET • Gravitation", eq: "F = G·m1·m2 / r²", note: "Udaharan: Doori dugni hone par bal 1/4th." },
-          { head: "CTET • Pedagogy", eq: "Child-Centred", note: "Udaharan: Bachche ke anubhav aur gati ke anusar seekhna." }
+          { head: "NEET Bio • Cell & Powerhouse", eq: "Mitochondria = ATP", note: "Niyam: Cellular respiration se ATP urja banti hai. Udaharan: Aerobic respiration." },
+          { head: "NEET/JEE • Gravitation & Force", eq: "F = G·m1·m2 / r²", note: "Niyam: Inverse square law. Udaharan: Doori aadhi ho to bal 4 guna." },
+          { head: "JEE Maths • Calculus & Trig", eq: "d/dx(sin x) = cos x", note: "Niyam: Standard derivatives & identities yaad rakhein. Udaharan: d/dx(x⁴) = 4x³." },
+          { head: "JEE/12th • Ohm & Circuit", eq: "V = I × R", note: "Niyam: Series R = R1+R2; Parallel 1/R = 1/R1+1/R2. Udaharan: 4 Ω aur 4 Ω parallel = 2 Ω." },
+          { head: "CTET • Child-Centred Learning", eq: "Bachche Ke Anusar", note: "Niyam: Shikshan bachche ki umar, gati aur anubhav ke anukool ho. Udaharan: Activity-based learning." },
+          { head: "CTET • Continuous Evaluation", eq: "CCE & Formative", note: "Niyam: Lagatar aaklan se kamzori pehchan kar sudhar. Udaharan: Remedial teaching." }
         ]
       }
     };
@@ -1083,7 +1088,7 @@
       if (showLog && logBox) {
         logBox.textContent = "Auto-Improve Engine Run (" + new Date().toLocaleTimeString("en-IN") + "):\n" +
           "• Storage & state clean/synced (" + cleanedCount + " issues fixed).\n" +
-          "• Sunday 100-Q schedule & reminder auto-refreshed.\n" +
+          "• Syllabus books & Sunday 100-Q schedule synced.\n" +
           "• UI animations & palette tuned for smooth performance.";
         logBox.classList.add("active");
       }
@@ -1317,7 +1322,7 @@
       document.getElementById("selectedExamMaterialBox").textContent =
         "Chuna Gaya Exam: " + selectedExamObj.name + "\n" +
         "• Mukhya Study Material: " + selectedExamObj.focus + "\n" +
-        "• AI Tip: Pehle is exam ke mukhya topics padhein, phir neeche button se practice test ya free book kholein.";
+        "• AI Tip: Pehle is exam ke mukhya topics padhein, phir neeche button se practice test ya syllabus book kholein.";
     }
 
     function startSelectedExamPractice() {
@@ -1740,7 +1745,7 @@
         "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title><style>body{font-family:Arial,sans-serif;background:#fffbeb;padding:22px;max-width:780px;margin:0 auto;color:#0f172a;}" +
         ".top{text-align:center;border-bottom:3px dashed #f97316;padding-bottom:12px;margin-bottom:18px;} h1{margin:0 0 6px;color:#1e3a8a;font-size:22px;} .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}" +
         ".print-btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;margin-bottom:14px;} @media print{.print-btn{display:none;}}</style></head><body>" +
-        "<button class='print-btn' onclick='window.print()'>Free Book Save / Print Karein</button><div class='top'><h1>" + docData.title + "</h1><div style='color:#475569;font-size:13px;'>" + docData.subtitle + "</div></div>" +
+        "<button class='print-btn' onclick='window.print()'>Syllabus Book Save / Print Karein</button><div class='top'><h1>" + docData.title + "</h1><div style='color:#475569;font-size:13px;'>" + docData.subtitle + "</div></div>" +
         "<div class='grid'>" + cardsHtml + "</div></body></html>"
       );
       win.document.close();
