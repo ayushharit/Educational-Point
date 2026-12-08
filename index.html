@@ -10,33 +10,33 @@
     }
     body {
       margin: 0;
-      font-family: Arial, sans-serif;
+      font-family: "Noto Sans Devanagari", Arial, sans-serif;
       background: #0f172a;
       color: #ffffff;
-      padding: 18px;
+      padding: 16px;
       min-height: 100vh;
     }
     .container {
-      max-width: 580px;
+      max-width: 600px;
       margin: 0 auto;
     }
     .header-card {
-      background: linear-gradient(135deg, #1e293b, #0f172a);
-      border: 1px solid #334155;
+      background: linear-gradient(135deg, #1e293b, #0c4a6e);
+      border: 1px solid #38bdf8;
       padding: 22px;
-      border-radius: 16px;
+      border-radius: 18px;
       text-align: center;
       margin-bottom: 16px;
     }
     h1 {
       margin: 0 0 6px;
-      color: #38bdf8;
+      color: #7dd3fc;
       font-size: 26px;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
     }
     .subtitle {
       margin: 0;
-      color: #cbd5e1;
+      color: #e2e8f0;
       line-height: 1.5;
       font-size: 14px;
     }
@@ -59,7 +59,7 @@
       margin: 0 0 12px;
       color: #cbd5e1;
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.5;
     }
     .auth-tabs {
       display: flex;
@@ -99,7 +99,7 @@
       background: #0f172a;
       color: #ffffff;
       font-size: 14px;
-      font-family: Arial, sans-serif;
+      font-family: inherit;
     }
     .field-textarea {
       min-height: 82px;
@@ -210,7 +210,166 @@
       padding-left: 18px;
       color: #e2e8f0;
       font-size: 14px;
+      line-height: 1.65;
+    }
+    /* Animated Video Stage */
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.05); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(56, 189, 248, 0); }
+    }
+    @keyframes slideWave {
+      0% { transform: translateX(-12px); opacity: 0.5; }
+      50% { transform: translateX(0px); opacity: 1; }
+      100% { transform: translateX(12px); opacity: 0.5; }
+    }
+    .video-stage {
+      background: linear-gradient(145deg, #090d16, #172554);
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .video-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+    }
+    .live-pill {
+      background: #ef4444;
+      color: #ffffff;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 11px;
+    }
+    .anim-scene-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .avatar-orb {
+      width: 60px;
+      height: 60px;
+      min-width: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-weight: bold;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBot 2s ease-in-out infinite, pulseGlow 2.4s infinite;
+    }
+    .video-caption-box {
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
       line-height: 1.6;
+      color: #f8fafc;
+      min-height: 76px;
+      animation: slideWave 3s ease-in-out infinite;
+    }
+    .paused .avatar-orb,
+    .paused .video-caption-box {
+      animation-play-state: paused;
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    /* Goal Tracker */
+    .goal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .goal-item.done {
+      border-color: #22c55e;
+      background: #052e16;
+    }
+    .goal-title {
+      font-size: 14px;
+      font-weight: bold;
+      color: #f8fafc;
+    }
+    .goal-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 3px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+      border: 1px solid #334155;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.3s ease;
+    }
+    /* Free PDF Cards */
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pdf-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pdf-badge {
+      display: inline-block;
+      background: #14532d;
+      color: #4ade80;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+    .pdf-btn {
+      background: #22c55e;
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-weight: bold;
+      font-size: 13px;
+      cursor: pointer;
     }
     .quick-chips {
       display: flex;
@@ -236,44 +395,11 @@
       margin-top: 14px;
       color: #e2e8f0;
       font-size: 14px;
-      line-height: 1.6;
+      line-height: 1.65;
       white-space: pre-line;
     }
     .answer-box.active {
       display: block;
-    }
-    @keyframes floatBot {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-6px) scale(1.04); }
-    }
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
-      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
-    }
-    .anim-stage {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: linear-gradient(135deg, #0f172a, #172554);
-      border: 1px solid #38bdf8;
-      border-radius: 14px;
-      padding: 14px;
-      margin: 12px 0;
-      animation: pulseGlow 2.4s infinite;
-    }
-    .avatar-orb {
-      width: 54px;
-      height: 54px;
-      min-width: 54px;
-      border-radius: 50%;
-      background: #38bdf8;
-      color: #0f172a;
-      font-weight: bold;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      animation: floatBot 2.2s ease-in-out infinite;
     }
     .step-list {
       margin: 10px 0 0;
@@ -357,238 +483,3 @@
     .back-btn {
       background: #38bdf8;
       color: #0f172a;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div class="header-card">
-      <h1>EDUCATIONAL POINT</h1>
-      <p class="subtitle">Login, Hindi AI Teacher, Subject Roadmap &amp; 40-Question Test Platform</p>
-    </div>
-
-    <!-- 1. Phone / Gmail Login Card -->
-    <div class="box-card highlight" id="loginCard">
-      <h3>Student Login (Mobile Number / Gmail)</h3>
-      <p class="box-note">Apna Mobile Number ya Gmail ID daal kar login karein taaki aapka profile aur test progress save rahe.</p>
-
-      <div class="auth-tabs">
-        <button type="button" class="auth-tab active" id="tabPhone" onclick="switchAuthTab('phone')">Mobile Number</button>
-        <button type="button" class="auth-tab" id="tabGmail" onclick="switchAuthTab('gmail')">Gmail ID</button>
-      </div>
-
-      <div id="authFormArea">
-        <div class="input-group">
-          <label for="studentName">Student ka Naam</label>
-          <input type="text" id="studentName" class="field-input" placeholder="Apna naam likhein" />
-        </div>
-
-        <div class="input-group" id="phoneInputGroup">
-          <label for="phoneInput">Mobile Number (10 digit)</label>
-          <input type="tel" id="phoneInput" class="field-input" placeholder="Jaise: 9876543210" />
-        </div>
-
-        <div class="input-group" id="gmailInputGroup" style="display:none;">
-          <label for="gmailInput">Gmail Address</label>
-          <input type="email" id="gmailInput" class="field-input" placeholder="Jaise: student@gmail.com" />
-        </div>
-
-        <div class="input-group">
-          <label for="studentClass">Class / Exam Target</label>
-          <select id="studentClass" class="field-select">
-            <option value="Class 11th">Class 11th</option>
-            <option value="Class 12th">Class 12th</option>
-            <option value="Competitive Exams">Competitive Exams</option>
-          </select>
-        </div>
-
-        <button type="button" class="primary-btn" onclick="loginStudent()">Login &amp; Profile Save Karein</button>
-      </div>
-
-      <div class="user-banner" id="userBanner">
-        <div class="user-name" id="bannerName"></div>
-        <div class="user-detail" id="bannerContact"></div>
-        <div class="user-detail" id="bannerStats"></div>
-        <button type="button" class="secondary-btn" onclick="logoutStudent()">Logout / Account Badlein</button>
-      </div>
-    </div>
-
-    <!-- 2. Class-wise Menu -->
-    <div class="grid" id="mainMenu">
-      <button class="menu-card active-card" id="card-class11" onclick="selectCategory('class11')">
-        <h2>Class 11th <span class="badge">Live Test</span></h2>
-        <p>Physics, Chemistry &amp; Maths — Notes aur MCQ Test</p>
-      </button>
-
-      <button class="menu-card" id="card-class12" onclick="selectCategory('class12')">
-        <h2>Class 12th <span class="badge">Board Special</span></h2>
-        <p>UP Board / NCERT Important Topics aur MCQ Practice</p>
-      </button>
-
-      <button class="menu-card" id="card-competitive" onclick="selectCategory('competitive')">
-        <h2>Competitive Exams <span class="badge">GK &amp; Math</span></h2>
-        <p>GK, Reasoning, Quantitative Aptitude aur Mock Sets</p>
-      </button>
-    </div>
-
-    <div class="section-box active" id="info-class11">
-      <h3>Class 11th Study Zone</h3>
-      <ul>
-        <li>Units &amp; Measurement, Motion, Laws of Motion Notes</li>
-        <li>Basic Concepts of Chemistry &amp; Atomic Structure</li>
-        <li>Sets, Relations &amp; Trigonometry Practice</li>
-      </ul>
-    </div>
-
-    <div class="section-box" id="info-class12">
-      <h3>Class 12th Board Exam Zone</h3>
-      <ul>
-        <li>Electrostatics, Current Electricity &amp; Optics Formulas</li>
-        <li>Relations &amp; Functions, Matrices, Calculus MCQs</li>
-        <li>Board Exam High-Weightage Revision Notes</li>
-      </ul>
-    </div>
-
-    <div class="section-box" id="info-competitive">
-      <h3>Competitive Exams Zone</h3>
-      <ul>
-        <li>Indian History, Geography &amp; General Science GK</li>
-        <li>Number System, Percentage &amp; Ratio Aptitude</li>
-        <li>SSC, UPSSSC &amp; Railway Practice Sets</li>
-      </ul>
-    </div>
-
-    <!-- 3. Hindi AI Teacher (Any Subject Question Solver) -->
-    <div class="box-card highlight" id="aiTeacherCard">
-      <h3>Hindi AI Teacher (Kisi Bhi Subject Ka Sawal Solve Karein)</h3>
-      <p class="box-note">Koi bhi sawal—Physics, Chemistry, Maths, Biology, GK, Polity, History ya kisi bhi subject ka—Hindi mein likhein aur step-by-step samjhein.</p>
-
-      <div class="input-group">
-        <label for="teacherSubject">Subject Chunein</label>
-        <select id="teacherSubject" class="field-select">
-          <option value="Physics">Physics</option>
-          <option value="Chemistry">Chemistry</option>
-          <option value="Mathematics">Mathematics</option>
-          <option value="Biology">Biology</option>
-          <option value="GK & Polity">GK &amp; Polity</option>
-          <option value="History & Reasoning">History &amp; Reasoning</option>
-        </select>
-      </div>
-
-      <div class="input-group">
-        <label for="doubtInput">Apna Sawal Likhein</label>
-        <textarea
-          id="doubtInput"
-          class="field-textarea"
-          placeholder="Jaise: Om ka niyam kya hai aur V=IR kaise kaam karta hai? ya Derivative kya hota hai?"
-        ></textarea>
-      </div>
-
-      <button type="button" class="primary-btn" onclick="solveWithAITeacher()">AI Teacher Se Hindi Mein Samjhein</button>
-
-      <div class="quick-chips">
-        <button type="button" class="chip-btn" onclick="askSampleDoubt('Physics', 'Om ka niyam (Ohm Law) aur pratirodh samjhaiye')">Ohm's Law</button>
-        <button type="button" class="chip-btn" onclick="askSampleDoubt('Mathematics', 'Avkalan (Derivative) aur samakalan (Integration) mein kya antar hai?')">Calculus Basics</button>
-        <button type="button" class="chip-btn" onclick="askSampleDoubt('GK & Polity', 'Maulik Adhikar (Fundamental Rights) kaunse article mein hain?')">Fundamental Rights</button>
-      </div>
-
-      <div class="answer-box" id="aiTeacherAnswer"></div>
-    </div>
-
-    <!-- 4. Animated Subject Study Roadmap (Kaise Padhna Hai, Kya Karna Hai, Kahan Se Start Karein) -->
-    <div class="box-card highlight" id="studyGuideCard">
-      <h3>Animated Study Roadmap (Kaise Padhein &amp; Kahan Se Start Karein)</h3>
-      <p class="box-note">Kisi bhi subject ko zero se kaise padhna hai, pehle kya karna hai aur kahan se shuruat karni hai—animated step-by-step guide dekhein.</p>
-
-      <div class="input-group">
-        <label for="guideSubjectSelect">Subject / Taiyari Chunein</label>
-        <select id="guideSubjectSelect" class="field-select" onchange="renderAnimatedGuide()">
-          <option value="Physics">Physics (Class 11 &amp; 12)</option>
-          <option value="Mathematics">Mathematics (Class 11 &amp; 12)</option>
-          <option value="Chemistry">Chemistry (Class 11 &amp; 12)</option>
-          <option value="Biology">Biology (NCERT &amp; Board)</option>
-          <option value="Competitive GK & Math">Competitive Exams (GK, Aptitude &amp; Reasoning)</option>
-        </select>
-      </div>
-
-      <div class="anim-stage">
-        <div class="avatar-orb" id="guideOrb">AI</div>
-        <div>
-          <div style="font-weight:bold; color:#7dd3fc; font-size:15px;" id="guideHeadline"></div>
-          <div style="color:#cbd5e1; font-size:13px; margin-top:3px;" id="guideStartPoint"></div>
-        </div>
-      </div>
-
-      <ol class="step-list" id="guideStepsList"></ol>
-    </div>
-
-    <!-- 5. AI Topic Test Generator (40 Questions) -->
-    <div class="box-card highlight" id="aiGeneratorBox">
-      <h3>AI Topic Test Generator (40 Questions)</h3>
-      <p class="box-note">Koi bhi topic dalein—AI us topic ke 40 important MCQ sawal taiyar karke test shuru kar dega.</p>
-
-      <div class="input-group">
-        <label for="topicInput">Topic ka naam likhein</label>
-        <input
-          type="text"
-          id="topicInput"
-          class="field-input"
-          placeholder="Jaise: Current Electricity, Relations and Functions, Indian Polity"
-        />
-      </div>
-
-      <div class="input-group">
-        <label for="levelSelect">Class / Exam Level chunein</label>
-        <select id="levelSelect" class="field-select">
-          <option value="Class 11th">Class 11th</option>
-          <option value="Class 12th">Class 12th</option>
-          <option value="Competitive Exams">Competitive Exams</option>
-        </select>
-      </div>
-
-      <button type="button" class="primary-btn" onclick="generate40TopicTest()">40 Important Questions Generate Karein</button>
-
-      <div class="quick-chips">
-        <button type="button" class="chip-btn" onclick="fillAndGenerate('Current Electricity', 'Class 12th')">Current Electricity (40)</button>
-        <button type="button" class="chip-btn" onclick="fillAndGenerate('Relations and Functions', 'Class 12th')">Relations &amp; Functions (40)</button>
-        <button type="button" class="chip-btn" onclick="fillAndGenerate('Newton Laws of Motion', 'Class 11th')">Laws of Motion (40)</button>
-        <button type="button" class="chip-btn" onclick="fillAndGenerate('Indian Polity', 'Competitive Exams')">Indian Polity (40)</button>
-      </div>
-    </div>
-
-    <!-- 6. Active Quiz Player -->
-    <div class="box-card" id="quizBox">
-      <div class="quiz-header">
-        <h3>Practice MCQ Test</h3>
-        <span class="cat-tag" id="quizCategoryLabel">Class 11th Test</span>
-      </div>
-      <div class="quiz-meta" id="quizMeta">Sawal 1 / 4</div>
-      <p class="quiz-q" id="quizQuestion"></p>
-      <div id="quizOptions"></div>
-      <div class="score-text" id="quizScore">Score: 0</div>
-      <div class="quiz-actions">
-        <button type="button" class="next-btn" id="nextBtn" onclick="nextQuestion()">Agla Sawal →</button>
-        <button type="button" class="back-btn" onclick="resetQuiz()">Dobara Shuru Karein</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const quizDatabase = {
-      class11: {
-        label: "Class 11th Test",
-        questions: [
-          {
-            q: "[Physics] Bal (Force) ka SI matrak (Unit) kya hota hai?",
-            options: ["Joule", "Newton", "Watt", "Pascal"],
-            answer: 1
-          },
-          {
-            q: "[Chemistry] Jal (H2O) ka aanvik dravyaman (Molecular Mass) kitna hota hai?",
-            options: ["16 u", "18 u", "20 u", "22 u"],
-            answer: 1
