@@ -94,6 +94,27 @@
     }
     .sunday-alert-text { font-size: 13px; color: var(--text-main); line-height: 1.5; }
 
+    .reg-modal-backdrop {
+      display: none; position: fixed; inset: 0; z-index: 1050;
+      background: rgba(15, 23, 42, 0.65); padding: 14px;
+      overflow-y: auto; align-items: center; justify-content: center;
+    }
+    .reg-modal-backdrop.active { display: flex; }
+    .reg-modal-card {
+      width: 100%; max-width: 500px; background: var(--bg-card); color: var(--text-main);
+      border: 2px solid var(--brand-orange); border-radius: 18px; padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .upi-box {
+      background: #fff7ed; color: #0f172a; border: 1.5px dashed #f97316;
+      border-radius: 12px; padding: 12px; margin: 10px 0; font-size: 12px; line-height: 1.5;
+      text-align: center;
+    }
+    .qr-canvas-wrap {
+      display: inline-block; background: #ffffff; padding: 8px;
+      border-radius: 12px; border: 1px solid #fed7aa; margin: 8px 0;
+    }
+
     .cat-tab-bar {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
       background: var(--bg-card); padding: 7px; border-radius: 14px;
@@ -362,12 +383,62 @@
       </div>
     </div>
 
+    <!-- Sunday 100-Question Premium Series Banner -->
     <div class="sunday-alert-banner" id="sundaySeriesBanner">
       <div class="sunday-alert-top">
-        <span class="sunday-pill" id="sundayDayTag">AI REMINDER • SUNDAY 100-Q SERIES</span>
-        <button type="button" class="btn-orange" style="padding:6px 11px; font-size:12px;" onclick="startSunday100Series()">Sunday 100-Q Series Shuru Karein</button>
+        <span class="sunday-pill" id="sundayDayTag">SUNDAY 100-Q SERIES • ₹10 • 2:30 HRS</span>
+        <button type="button" class="btn-orange" id="sundayActionBtn" style="padding:6px 11px; font-size:12px;" onclick="handleSundayBannerAction()">Register / Series (₹10)</button>
       </div>
       <div class="sunday-alert-text" id="sundayAlertMessage"></div>
+      <div class="answer-box" id="receiptInlineBox"></div>
+    </div>
+
+    <!-- Sunday ₹10 Registration + QR + UPI + Receipt Modal -->
+    <div class="reg-modal-backdrop" id="sundayRegModal">
+      <div class="reg-modal-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <strong style="color:var(--brand-orange); font-size:16px;">🧾 Sunday 100-Q Series — ₹10 Registration</strong>
+          <button type="button" class="btn-soft" style="padding:4px 9px;" onclick="closeSundayRegistration()">X</button>
+        </div>
+        <p style="font-size:12px; color:var(--text-sub); margin:0 0 10px;">Saturday registration → Sunday automatic unlock • 100 Questions • 2:30 Hrs • Receipt on App &amp; WhatsApp</p>
+
+        <div class="input-group">
+          <label for="regPhotoInput">Student Photo (Receipt &amp; Certificate mein aayegi)</label>
+          <input type="file" id="regPhotoInput" accept="image/*" class="field-input" onchange="handleRegPhoto(event)" />
+        </div>
+        <div class="input-group">
+          <label for="regNameInput">Student ka Poora Naam</label>
+          <input type="text" id="regNameInput" class="field-input" placeholder="Apna naam likhein" />
+        </div>
+        <div class="input-group">
+          <label for="regPhoneInput">Mobile / WhatsApp Number</label>
+          <input type="tel" id="regPhoneInput" class="field-input" placeholder="Jaise: 9876543210" />
+        </div>
+        <div class="input-group">
+          <label for="regGmailInput">Gmail ID</label>
+          <input type="email" id="regGmailInput" class="field-input" placeholder="Jaise: student@gmail.com" />
+        </div>
+
+        <div class="upi-box">
+          <div><strong>Safe UPI Payment: ₹10</strong></div>
+          <div>UPI ID: <strong>aayushkumar7668@okhdfcbank</strong></div>
+          <div class="qr-canvas-wrap">
+            <canvas id="upiQrCanvas" width="136" height="136" aria-label="UPI QR Code"></canvas>
+          </div>
+          <div style="font-size:11px; color:#475569;">Kisi bhi UPI App (GPay / PhonePe / Paytm) se QR scan karein ya neeche button dabayein</div>
+          <div style="margin-top:8px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn-soft" style="padding:5px 10px;" onclick="copyTargetUpi()">UPI ID Copy</button>
+            <a href="upi://pay?pa=aayushkumar7668@okhdfcbank&pn=EDUCATIONAL%20POINT&am=10&cu=INR" class="btn-orange" style="text-decoration:none; padding:5px 10px; font-size:12px;">UPI App Mein ₹10 Pay Karein</a>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="regUtrInput">UPI Payment UTR / Reference No.</label>
+          <input type="text" id="regUtrInput" class="field-input" placeholder="UTR number likhein" />
+        </div>
+
+        <button type="button" class="btn-green" style="width:100%;" onclick="confirmSundayRegistrationAndReceipt()">Payment Confirm &amp; Receipt (🧾) Banayein</button>
+      </div>
     </div>
 
     <div class="cat-tab-bar" role="tablist">
@@ -468,14 +539,14 @@
       </div>
     </div>
 
-    <!-- SCREEN 2: DEDICATED 2D CARTOON STUDIO (IMPORTANCE METER + DEEP HINDI SCRIPT + AUDIO) -->
+    <!-- SCREEN 2: DEDICATED 2D CARTOON STUDIO -->
     <div class="screen" id="screen-cartoon">
       <div class="card">
         <h3 class="card-title">
           <span>2D Cartoon Studio (Deep Hindi Voice Script)</span>
           <span class="tag-pill">IMPORTANCE + DEEP</span>
         </h3>
-        <p class="card-sub">Har scene mein pehle yeh bataya jata hai ki topic/sawal exam ke liye kitna important hai, aur phir gehrai se samjhaya jata hai. Script copy karke natural voice tool se audio banayein aur yahan play karein.</p>
+        <p class="card-sub">Har scene mein pehle yeh bataya jata hai ki topic/sawal exam ke liye kitna important hai, aur phir gehrai se samjhaya jata hai.</p>
 
         <div class="input-group">
           <label for="customCartoonTopicInput">Koi Bhi Topic Ya Sawal Type Karein</label>
@@ -557,7 +628,7 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn-primary" style="flex:1;" onclick="startSelectedTopicsTest()">Chune Hue Topics Ka Test Start Karein</button>
-          <button type="button" class="btn-orange" onclick="startSunday100Series()">Sunday 100-Q Series</button>
+          <button type="button" class="btn-orange" onclick="openSundayRegistration()">Sunday 100-Q (₹10)</button>
         </div>
       </div>
 
@@ -747,7 +818,7 @@
           <input type="text" id="studentName" class="field-input" placeholder="Apna poora naam likhein" />
         </div>
         <div class="input-group">
-          <label for="phoneInput">Mobile Number (OTP &amp; Login ke liye)</label>
+          <label for="phoneInput">Mobile / WhatsApp Number</label>
           <input type="tel" id="phoneInput" class="field-input" placeholder="Jaise: 9876543210" />
         </div>
         <div class="input-group">
@@ -823,6 +894,8 @@
   </nav>
 
   <script>
+    const TARGET_UPI_ID = "aayushkumar7668@okhdfcbank";
+
     const competitiveExamsList = [
       { id: "ssc", name: "SSC (CGL / CHSL / GD / MTS)", sub: "GS, Reasoning, Quant & English", bookKey: "comp_gov_book", focus: "Polity, History, Geography, Science & Quant" },
       { id: "upsssc", name: "UPSSSC (PET / Lekhpal / JE)", sub: "UP GK, GS, Hindi & Reasoning", bookKey: "comp_gov_book", focus: "UP General Knowledge, Bhartiya Samvidhan & Graph/Table" },
@@ -870,105 +943,45 @@
         title: "Cartoon Guru: Newton Ke Gati Ke Niyam",
         subTag: "Class 11th • Physics • Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Exam Favorite)",
-            board: "Scene 1 • Pehla Niyam (Jadtv)",
-            text: "Yeh topic exam ke liye bahut zyada important hai. Jab tak kisi vastu par bahya bal na lage, woh apni viram ya ek-saman gati ki avastha mein bani rehti hai. Udaharan ke liye bus achanak chale to sawari peeche jhukti hai kyunki shareer jadtv ke karan rukna chahta hai."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Numerical Core)",
-            board: "Scene 2 • Doosra Niyam (Bal aur Tvaran)",
-            text: "Numerical aur concept dono ke liye yeh niyam behad zaroori hai. Kisi vastu par lagne wala bal uske dravyaman aur tvaran ke gunanfal ke barabar hota hai. Isko gehrai se samjhein: jitna zyada dravyaman ya tvaran, utna hi zyada bal."
-          },
-          {
-            imp: "Importance: Medium-High Important",
-            board: "Scene 3 • Teesra Niyam & Sawdhani",
-            text: "Yeh bhi exam mein aksar poochha jata hai. Har kriya ke barabar aur vipreet pratikriya hoti hai. Sabse zaroori baat: kriya aur pratikriya alag-alag vastuon par lagte hain, isliye dono ek-doosre ko khatm nahi karte."
-          }
+          { imp: "Importance: Bahut Zyada Important (Exam Favorite)", board: "Scene 1 • Pehla Niyam (Jadtv)", text: "Yeh topic exam ke liye bahut zyada important hai. Jab tak kisi vastu par bahya bal na lage, woh apni viram ya ek-saman gati ki avastha mein bani rehti hai." },
+          { imp: "Importance: Bahut Zyada Important (Numerical Core)", board: "Scene 2 • Doosra Niyam (Bal aur Tvaran)", text: "Numerical aur concept dono ke liye yeh niyam behad zaroori hai. Kisi vastu par lagne wala bal uske dravyaman aur tvaran ke gunanfal ke barabar hota hai." },
+          { imp: "Importance: Medium-High Important", board: "Scene 3 • Teesra Niyam & Sawdhani", text: "Yeh bhi exam mein aksar poochha jata hai. Har kriya ke barabar aur vipreet pratikriya hoti hai." }
         ]
       },
       c12_phy: {
         title: "Cartoon Guru: Om Ka Niyam & Vidyut Dhara",
         subTag: "Class 12th • Physics • Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Board & Exam)",
-            board: "Scene 1 • Vidyut Dhara (Current)",
-            text: "Board aur competition dono mein iska basic sawal aata hai. Kisi chalak mein aavesh ke behne ki dar ko vidyut dhara kehte hain. Isko aise samjhein jaise pipe mein paani behta hai, waise hi wire mein charge ka flow hota hai."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Most Expected)",
-            board: "Scene 2 • Om Ka Niyam",
-            text: "Yeh niyam sabse zyada important hai. Niyat taapmaan par kisi chalak ke siron ke beech vibhavantar usmein behne wali dhara ke anukramanupati hota hai. Agar resistance sthir ho to voltage badhne par current bhi badhta hai."
-          },
-          {
-            imp: "Importance: Medium-High Important",
-            board: "Scene 3 • Series & Parallel",
-            text: "Circuit ke sawalon ke liye yeh samajhna zaroori hai. Series mein pratirodh seedhe judte hain aur kul pratirodh badh jata hai, jabki parallel mein kul pratirodh kam ho jata hai."
-          }
+          { imp: "Importance: Bahut Zyada Important (Board & Exam)", board: "Scene 1 • Vidyut Dhara (Current)", text: "Board aur competition dono mein iska basic sawal aata hai. Kisi chalak mein aavesh ke behne ki dar ko vidyut dhara kehte hain." },
+          { imp: "Importance: Bahut Zyada Important (Most Expected)", board: "Scene 2 • Om Ka Niyam", text: "Yeh niyam sabse zyada important hai. Niyat taapmaan par vibhavantar behne wali dhara ke anukramanupati hota hai." },
+          { imp: "Importance: Medium-High Important", board: "Scene 3 • Series & Parallel", text: "Series mein pratirodh seedhe judte hain, jabki parallel mein kul pratirodh kam ho jata hai." }
         ]
       },
       deg_ba: {
         title: "Cartoon Guru: BA History, Polity & Sahitya",
         subTag: "Degree (BA) • All Arts Subjects • Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Unit Foundation)",
-            board: "Scene 1 • Unit Ka Mool Dhaancha",
-            text: "Degree ke exam mein yeh approach bahut kaam aati hai. Har unit ke mukhya kal, siddhant aur pramukh vicharon ko alag points mein samjhein taaki long aur short dono sawalon mein clear likh sakein."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Answer Structure)",
-            board: "Scene 2 • Gehrai Se Samajh & Udaharan",
-            text: "Sirf ratne ke bajay har topic ki paribhasha, uske peeche ka kaaran, aur ek udaharan samjhein. Isse answer zyada solid aur yaad rakhne mein aasan hota hai."
-          },
-          {
-            imp: "Importance: Medium Important (Revision)",
-            board: "Scene 3 • Revision Ki Aadat",
-            text: "Exam se pehle har unit ke key terms ka short summary dohrana bahut zaroori hota hai."
-          }
+          { imp: "Importance: Bahut Zyada Important (Unit Foundation)", board: "Scene 1 • Unit Ka Mool Dhaancha", text: "Degree ke exam mein yeh approach bahut kaam aati hai. Har unit ke mukhya kal, siddhant aur pramukh vicharon ko alag points mein samjhein." },
+          { imp: "Importance: Bahut Zyada Important (Answer Structure)", board: "Scene 2 • Gehrai Se Samajh & Udaharan", text: "Har topic ki paribhasha, uske peeche ka kaaran, aur ek udaharan samjhein." },
+          { imp: "Importance: Medium Important (Revision)", board: "Scene 3 • Revision Ki Aadat", text: "Exam se pehle har unit ke key terms ka short summary dohrana bahut zaroori hota hai." }
         ]
       },
       deg_bsc: {
         title: "Cartoon Guru: B.Sc Physics, Maths, Chem & Bio",
         subTag: "Degree (B.Sc) • All Science Subjects • Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Core Concept)",
-            board: "Scene 1 • Definition & Meaning",
-            text: "B.Sc mein har unit ke niyam ka gehra arth aur uski bhautik ya rasayanik sthiti samajhna sabse zaroori hai."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Derivation Steps)",
-            board: "Scene 2 • Derivation & Logic",
-            text: "Derivation ke har step ka kaaran samjhein ki agla step kis niyam ya shart se aaya. Isse bhoolne ka chance kam hota hai."
-          },
-          {
-            imp: "Importance: Medium-High Important",
-            board: "Scene 3 • Practice & Accuracy",
-            text: "Unit-wise sawal hal karte waqt sign, power aur unit conversion par poora dhyaan dein."
-          }
+          { imp: "Importance: Bahut Zyada Important (Core Concept)", board: "Scene 1 • Definition & Meaning", text: "B.Sc mein har unit ke niyam ka gehra arth aur uski bhautik ya rasayanik sthiti samajhna sabse zaroori hai." },
+          { imp: "Importance: Bahut Zyada Important (Derivation Steps)", board: "Scene 2 • Derivation & Logic", text: "Derivation ke har step ka kaaran samjhein ki agla step kis niyam ya shart se aaya." },
+          { imp: "Importance: Medium-High Important", board: "Scene 3 • Practice & Accuracy", text: "Unit-wise sawal hal karte waqt sign, power aur unit conversion par poora dhyaan dein." }
         ]
       },
       comp_polity: {
         title: "Cartoon Guru: Bhartiya Samvidhan & Articles",
         subTag: "Competitive Exams • GS Polity • Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Every Exam Favorite)",
-            board: "Scene 1 • Samvidhan Ka Nirman & Lagu Hona",
-            text: "Polity mein yeh fact sabse zyada important hai. Bhartiya samvidhan chhabbis november unnis sau unanchas ko angikrit hua aur chhabbis january unnis sau pachas ko poore desh mein lagu hua. Dono tareekhon ka antar exam mein aksar poochha jata hai."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Core Polity)",
-            board: "Scene 2 • Maulik Adhikar (Bhag Teen)",
-            text: "Yeh topic competition ke liye behad important hai. Samvidhan ke bhag teen mein anuchchhed barah se paintis tak nagrikon ke maulik adhikar diye gaye hain."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Star Article)",
-            board: "Scene 3 • Anuchchhed Battis",
-            text: "Anuchchhed battis maulik adhikaron ki raksha ke liye samvidhanik upcharon ka adhikar deta hai, aur ise samvidhan ki aatma kaha gaya hai."
-          }
+          { imp: "Importance: Bahut Zyada Important (Every Exam Favorite)", board: "Scene 1 • Samvidhan Ka Nirman & Lagu Hona", text: "Bhartiya samvidhan chhabbis november unnis sau unanchas ko angikrit aur chhabbis january unnis sau pachas ko lagu hua." },
+          { imp: "Importance: Bahut Zyada Important (Core Polity)", board: "Scene 2 • Maulik Adhikar (Bhag Teen)", text: "Samvidhan ke bhag teen mein anuchchhed barah se paintis tak maulik adhikar diye gaye hain." },
+          { imp: "Importance: Bahut Zyada Important (Star Article)", board: "Scene 3 • Anuchchhed Battis", text: "Anuchchhed battis ko samvidhanik upcharon ka adhikar kehte hain aur ise samvidhan ki aatma kaha gaya hai." }
         ]
       }
     };
@@ -1065,27 +1078,208 @@
     let activeQuestions = quizDatabase.class11.questions, userAnswers = [], currentIndex = 0;
     let secondsLeft = 600, timerInterval = null, lastPercent = 0, lastTestTitle = "Class 11th Test";
 
+    function drawUpiQrPattern() {
+      const canvas = document.getElementById("upiQrCanvas");
+      if (!canvas || !canvas.getContext) return;
+      const ctx = canvas.getContext("2d");
+      const size = canvas.width;
+      const cells = 17;
+      const cell = Math.floor(size / cells);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+
+      function drawFinder(ox, oy) {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(ox * cell, oy * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 3 * cell, 3 * cell);
+        ctx.fillStyle = "#1d4ed8";
+        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, cell, cell);
+      }
+      drawFinder(1, 1);
+      drawFinder(11, 1);
+      drawFinder(1, 11);
+
+      const seedStr = TARGET_UPI_ID + ":10";
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+
+      ctx.fillStyle = "#0f172a";
+      for (let r = 1; r < cells - 1; r++) {
+        for (let c = 1; c < cells - 1; c++) {
+          const inTopLeft = r < 7 && c < 7;
+          const inTopRight = r < 7 && c > 9;
+          const inBotLeft = r > 9 && c < 7;
+          if (inTopLeft || inTopRight || inBotLeft) continue;
+          const val = ((r * 19 + c * 29 + hash) % 7) < 3;
+          if (val) ctx.fillRect(c * cell, r * cell, cell - 1, cell - 1);
+        }
+      }
+    }
+
+    function openSundayRegistration() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      if (prof.name && !document.getElementById("regNameInput").value) document.getElementById("regNameInput").value = prof.name;
+      if (prof.phone && !document.getElementById("regPhoneInput").value) document.getElementById("regPhoneInput").value = prof.phone;
+      if (prof.gmail && !document.getElementById("regGmailInput").value) document.getElementById("regGmailInput").value = prof.gmail;
+      drawUpiQrPattern();
+      document.getElementById("sundayRegModal").classList.add("active");
+    }
+
+    function closeSundayRegistration() {
+      document.getElementById("sundayRegModal").classList.remove("active");
+    }
+
+    function copyTargetUpi() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(TARGET_UPI_ID).then(function () { alert("UPI ID copy ho gayi: " + TARGET_UPI_ID); })
+          .catch(function () { alert("UPI ID: " + TARGET_UPI_ID); });
+      } else {
+        alert("UPI ID: " + TARGET_UPI_ID);
+      }
+    }
+
+    function handleRegPhoto(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) { localStorage.setItem("eduPointDp", e.target.result); applyDpImage(e.target.result); };
+      reader.readAsDataURL(file);
+    }
+
+    function buildWhatsAppLink(phoneRaw, textMsg) {
+      const digits = (phoneRaw || "").replace(/\D/g, "");
+      const waNum = digits.length === 10 ? ("91" + digits) : digits;
+      const enc = encodeURIComponent(textMsg);
+      return waNum ? ("https://wa.me/" + waNum + "?text=" + enc) : ("https://wa.me/?text=" + enc);
+    }
+
+    function confirmSundayRegistrationAndReceipt() {
+      const nameVal = document.getElementById("regNameInput").value.trim() || "Student";
+      const phoneVal = document.getElementById("regPhoneInput").value.trim();
+      const gmailVal = document.getElementById("regGmailInput").value.trim();
+      const utrVal = document.getElementById("regUtrInput").value.trim();
+      if (!phoneVal || !gmailVal) { alert("Kripya apna Mobile Number aur Gmail ID daalein."); return; }
+      if (!utrVal) { alert("Kripya ₹10 UPI payment ka UTR / reference number daalein."); return; }
+
+      const existing = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const targetClass = existing.classTarget || getStudentClassTarget();
+      const regDay = new Date().getDay(); // 6 = Saturday, 0 = Sunday
+      const receiptNo = "EP-" + String(Date.now()).slice(-6);
+      const nowStr = new Date().toLocaleString("en-IN");
+
+      const updated = {
+        name: nameVal,
+        phone: phoneVal,
+        gmail: gmailVal,
+        classTarget: targetClass,
+        password: existing.password || "1234",
+        sundayPaid: true,
+        sundayReceipt: { receiptNo: receiptNo, utr: utrVal, dateTime: nowStr, regDay: regDay, targetClass: targetClass }
+      };
+      localStorage.setItem("eduPointProfile", JSON.stringify(updated));
+      document.getElementById("studentName").value = nameVal;
+      document.getElementById("phoneInput").value = phoneVal;
+      document.getElementById("gmailInput").value = gmailVal;
+      document.getElementById("headerSubText").textContent = nameVal + " • " + targetClass;
+
+      closeSundayRegistration();
+      renderReceiptCard(updated);
+      renderSundayReminder();
+
+      if (regDay === 0) {
+        startSunday100SeriesDirect(targetClass);
+      } else {
+        alert("🧾 Receipt ban gayi! Aapka registration Sunday 100-Q series ke liye confirm ho gaya hai—Sunday aate hi khud khul jayega.");
+      }
+    }
+
+    function renderReceiptCard(prof) {
+      const r = prof && prof.sundayReceipt;
+      if (!r) return;
+      const box = document.getElementById("receiptInlineBox");
+      const waText = "🧾 EDUCATIONAL POINT — PAYMENT RECEIPT\n" +
+        "Receipt No: " + r.receiptNo + "\n" +
+        "Naam: " + prof.name + "\n" +
+        "Category: " + r.targetClass + "\n" +
+        "Amount Paid: ₹10 (UPI: " + TARGET_UPI_ID + ")\n" +
+        "UTR: " + r.utr + "\n" +
+        "Time: " + r.dateTime;
+      const waUrl = buildWhatsAppLink(prof.phone, waText);
+
+      box.innerHTML = "<strong>🧾 Payment Receipt (" + r.receiptNo + ")</strong><br/>" +
+        "Naam: <strong>" + prof.name + "</strong> | Mobile: " + prof.phone + " | Gmail: " + prof.gmail + "<br/>" +
+        "Amount: <strong>₹10</strong> | UTR: <strong>" + r.utr + "</strong> | Status: <strong>" + (new Date().getDay() === 0 ? "Sunday Unlocked" : "Registered (Sunday Auto-Open)") + "</strong>" +
+        "<div class='btn-row'>" +
+        "<a href='" + waUrl + "' target='_blank' rel='noopener' class='btn-green' style='text-decoration:none;'>WhatsApp Par Receipt Bhejein</a>" +
+        "<button type='button' class='btn-soft' onclick='printReceiptSlip()'>Receipt Print / Save</button>" +
+        "</div>";
+      box.classList.add("active");
+    }
+
+    function printReceiptSlip() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const r = prof.sundayReceipt;
+      if (!r) return;
+      const win = window.open("", "_blank");
+      if (!win) return;
+      win.document.write(
+        "<!DOCTYPE html><html><head><meta charset='UTF-8' /><title>Receipt — EDUCATIONAL POINT</title>" +
+        "<style>body{font-family:Arial,sans-serif;padding:24px;max-width:520px;margin:0 auto;}</style></head><body>" +
+        "<h2>🧾 EDUCATIONAL POINT — PAYMENT RECEIPT</h2>" +
+        "<p><strong>Receipt No:</strong> " + r.receiptNo + "</p>" +
+        "<p><strong>Student Name:</strong> " + prof.name + "</p>" +
+        "<p><strong>Mobile:</strong> " + prof.phone + "</p>" +
+        "<p><strong>Gmail:</strong> " + prof.gmail + "</p>" +
+        "<p><strong>Category:</strong> " + r.targetClass + "</p>" +
+        "<p><strong>Fee Paid:</strong> ₹10 (" + TARGET_UPI_ID + ")</p>" +
+        "<p><strong>UTR Ref:</strong> " + r.utr + "</p>" +
+        "<p><strong>Date &amp; Time:</strong> " + r.dateTime + "</p>" +
+        "<button onclick='window.print()'>Print / Save PDF</button></body></html>"
+      );
+      win.document.close();
+    }
+
+    function handleSundayBannerAction() {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const target = getStudentClassTarget();
+      if (prof.sundayPaid && new Date().getDay() === 0) {
+        startSunday100SeriesDirect(target);
+      } else {
+        openSundayRegistration();
+      }
+    }
+
+    function startSunday100SeriesDirect(target) {
+      const keyMap = { "Class 11th": "class11", "Class 12th": "class12", "Degree (BA / B.Sc)": "degree", "Competitive Exams": "competitive" };
+      const tabKey = keyMap[target] || currentTabKey;
+      selectCategoryTab(tabKey);
+      lastTestTitle = "Sunday 100-Question Series (" + target + ")";
+      activeQuestions = buildTopicQuestions(tabConfig[tabKey].topics, 100, lastTestTitle);
+      userAnswers = new Array(100).fill(null); currentIndex = 0;
+      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
+      document.getElementById("resultSummaryBox").classList.remove("active");
+      switchScreen("tests");
+      startTestTimer(150); renderQuestion();
+    }
+
+    function startSunday100Series() { openSundayRegistration(); }
+
+    function buildWhatsAppCertificateUrl(name, pct, target) {
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const msg = "🎉 Congratulations " + name + "! Aapne EDUCATIONAL POINT (" + target + ") test mein " + pct + "% score karke Merit Certificate hasil kiya hai.";
+      return buildWhatsAppLink(prof.phone || "", msg);
+    }
+
     function buildCustomCartoonForTopic(topicName) {
       const clean = topicName.trim();
       return {
         title: "Cartoon Guru: " + clean,
         subTag: "Custom Topic • Importance + Deep Hindi Script",
         scenes: [
-          {
-            imp: "Importance: Bahut Zyada Important (Concept Base)",
-            board: "1. Importance & Mool Avdharna — " + clean,
-            text: "Yeh topic exam ke liye bahut zyada important hai. " + clean + " ko gehrai se samajhne ke liye sabse pehle iski paribhasha aur mukhya niyam ko dhyan se samjhein. Rozmarra ke udaharan se iska prayog aasani se samjha ja sakta hai."
-          },
-          {
-            imp: "Importance: Bahut Zyada Important (Deep Breakdown)",
-            board: "2. Gehrai Se Samajh & Steps",
-            text: "Ab " + clean + " ko step-by-step dekhein: pehle mool siddhant, phir uske mukhya bindu aur aakhir mein uska prayog. Sawal hal karte waqt niyam aur shart ko dhyan se dekhein."
-          },
-          {
-            imp: "Importance: High / Revision Priority",
-            board: "3. Exam Point & Revision",
-            text: "Exam mein " + clean + " se aane wale sawalon ko pehle concept ke saath hal karein aur chhote points mein revision karte rahein."
-          }
+          { imp: "Importance: Bahut Zyada Important (Concept Base)", board: "1. Importance & Mool Avdharna — " + clean, text: "Yeh topic exam ke liye bahut zyada important hai. " + clean + " ko gehrai se samajhne ke liye sabse pehle iski paribhasha aur mukhya niyam ko dhyan se samjhein." },
+          { imp: "Importance: Bahut Zyada Important (Deep Breakdown)", board: "2. Gehrai Se Samajh & Steps", text: "Ab " + clean + " ko step-by-step dekhein: pehle mool siddhant, phir uske mukhya bindu aur aakhir mein uska prayog." },
+          { imp: "Importance: High / Revision Priority", board: "3. Exam Point & Revision", text: "Exam mein " + clean + " se aane wale sawalon ko pehle concept ke saath hal karein aur chhote points mein revision karte rahein." }
         ]
       };
     }
@@ -1095,8 +1289,7 @@
     function generateCustomCartoonTopic() {
       const inp = document.getElementById("customCartoonTopicInput"), val = inp.value.trim();
       if (!val) { inp.focus(); return; }
-      customCartoonObj = buildCustomCartoonForTopic(val);
-      cartoonSceneIdx = 0; renderCartoonScene();
+      customCartoonObj = buildCustomCartoonForTopic(val); cartoonSceneIdx = 0; renderCartoonScene();
     }
 
     function getActiveCartoonLesson() {
@@ -1110,8 +1303,7 @@
       const lesson = getActiveCartoonLesson(), sc = lesson.scenes[cartoonSceneIdx % lesson.scenes.length];
       document.getElementById("cartoonTitle").textContent = lesson.title;
       document.getElementById("cartoonSubjectTag").textContent = lesson.subTag;
-      document.getElementById("cartoonSceneInfo").textContent =
-        "Scene " + ((cartoonSceneIdx % lesson.scenes.length) + 1) + " / " + lesson.scenes.length + " • Deep Hindi Lesson";
+      document.getElementById("cartoonSceneInfo").textContent = "Scene " + ((cartoonSceneIdx % lesson.scenes.length) + 1) + " / " + lesson.scenes.length + " • Deep Hindi Lesson";
       document.getElementById("cartoonImportanceBadge").textContent = sc.imp;
       document.getElementById("cartoonBoardHeading").textContent = sc.board;
       document.getElementById("cartoonDialogue").textContent = sc.text;
@@ -1119,8 +1311,7 @@
 
     function nextCartoonScene() {
       const lesson = getActiveCartoonLesson();
-      cartoonSceneIdx = (cartoonSceneIdx + 1) % lesson.scenes.length;
-      renderCartoonScene();
+      cartoonSceneIdx = (cartoonSceneIdx + 1) % lesson.scenes.length; renderCartoonScene();
     }
 
     function toggleCartoonPlay() {
@@ -1133,11 +1324,8 @@
       const lesson = getActiveCartoonLesson(), sc = lesson.scenes[cartoonSceneIdx % lesson.scenes.length];
       const textToCopy = lesson.title + "\n" + sc.imp + "\n" + sc.board + "\n" + sc.text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(textToCopy).then(function () {
-          alert("Voice script (Importance + Deep explanation) copy ho gayi!");
-        }).catch(function () {
-          alert("Script copy karne ke liye board text ko long-press karke copy karein.");
-        });
+        navigator.clipboard.writeText(textToCopy).then(function () { alert("Voice script copy ho gayi!"); })
+          .catch(function () { alert("Script copy karne ke liye board text ko long-press karke copy karein."); });
       } else {
         alert("Script copy karne ke liye board text ko long-press karke copy karein.");
       }
@@ -1189,8 +1377,7 @@
 
     function toggleDayDarkTheme() {
       const nextDark = !document.body.classList.contains("dark-theme");
-      localStorage.setItem("eduPointTheme", nextDark ? "dark" : "day");
-      applySavedTheme();
+      localStorage.setItem("eduPointTheme", nextDark ? "dark" : "day"); applySavedTheme();
     }
 
     function buildAnswerForQuestion(qText, subjLabel) {
@@ -1221,10 +1408,7 @@
       const rec = new SR(); rec.lang = "hi-IN";
       rec.onresult = function (ev) {
         const spoken = ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-        if (spoken) {
-          document.getElementById(targetId).value = spoken;
-          if (targetId === "floatingDoubtInput") askFloatingAssistant(); else solveWithAITeacher();
-        }
+        if (spoken) { document.getElementById(targetId).value = spoken; if (targetId === "floatingDoubtInput") askFloatingAssistant(); else solveWithAITeacher(); }
       };
       rec.start();
     }
@@ -1271,13 +1455,15 @@
 
     function renderSundayReminder() {
       const target = getStudentClassTarget(), dayNum = new Date().getDay();
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const paidNote = prof.sundayPaid ? (dayNum === 0 ? " (Paid — Sunday Series Unlocked!)" : " (Paid — Sunday Ko Auto-Open Hoga)") : "";
       document.getElementById("sundayDayTag").textContent = dayNum === 6
-        ? "SATURDAY AI ALERT • KAL SUNDAY 100-Q SERIES"
-        : dayNum === 0 ? "TODAY SUNDAY • 100-QUESTION SERIES LIVE" : "AI REMINDER • HAR SUNDAY 100-Q SERIES";
+        ? "SATURDAY REGISTRATION OPEN • ₹10 • 2:30 HRS"
+        : dayNum === 0 ? "SUNDAY SERIES LIVE • ₹10 • 2:30 HRS" : "SUNDAY 100-Q SERIES • ₹10 • 2:30 HRS";
       document.getElementById("sundayAlertMessage").textContent =
-        "AI Assistant: Aapki category (" + target + ") ke liye har Sunday 100 important questions ki series aati hai" +
-        (dayNum === 6 ? " — kal Sunday hai, taiyar rahein!" : ".") +
-        " 85%+ laane par photo aur percentage wala certificate milega.";
+        "Category (" + target + ") ke liye Sunday 100-Q series (Fee ₹10, UPI: " + TARGET_UPI_ID + ", Time 2:30 hrs)" + paidNote +
+        ". Shaam tak result aayega aur 85%+ par Congratulations + Certificate WhatsApp par bheja jayega.";
+      document.getElementById("sundayActionBtn").textContent = (prof.sundayPaid && dayNum === 0) ? "100-Q Test Shuru Karein" : "Register / QR (₹10)";
     }
 
     function updateStreak() {
@@ -1359,19 +1545,6 @@
       startTestTimer(20); renderQuestion();
     }
 
-    function startSunday100Series() {
-      const target = getStudentClassTarget();
-      const keyMap = { "Class 11th": "class11", "Class 12th": "class12", "Degree (BA / B.Sc)": "degree", "Competitive Exams": "competitive" };
-      const tabKey = keyMap[target] || currentTabKey;
-      selectCategoryTab(tabKey);
-      lastTestTitle = "Sunday 100-Question Series (" + target + ")";
-      activeQuestions = buildTopicQuestions(tabConfig[tabKey].topics, 100, lastTestTitle);
-      userAnswers = new Array(100).fill(null); currentIndex = 0;
-      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
-      document.getElementById("resultSummaryBox").classList.remove("active");
-      switchScreen("tests"); startTestTimer(90); renderQuestion();
-    }
-
     function updateHomeStats() {
       document.getElementById("statSolved").textContent = totalSolvedCount;
       const doneGoals = goals.filter(function (g) { return g.done; }).length;
@@ -1432,8 +1605,12 @@
     }
 
     function updateTimerText() {
-      document.getElementById("timerDisplay").textContent =
-        String(Math.floor(secondsLeft / 60)).padStart(2, "0") + ":" + String(secondsLeft % 60).padStart(2, "0");
+      const hrs = Math.floor(secondsLeft / 3600);
+      const mins = Math.floor((secondsLeft % 3600) / 60);
+      const secs = secondsLeft % 60;
+      document.getElementById("timerDisplay").textContent = hrs > 0
+        ? (String(hrs).padStart(2, "0") + ":" + String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"))
+        : (String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"));
     }
 
     function renderPalette() {
@@ -1515,14 +1692,24 @@
       const pct = activeQuestions.length > 0 ? Math.round((stats.correct / activeQuestions.length) * 100) : 0;
       const acc = attempted === 0 ? 0 : Math.round((stats.correct / attempted) * 100);
       lastPercent = pct;
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const name = prof.name || document.getElementById("studentName").value.trim() || "Topper Student";
+      const target = prof.classTarget || getStudentClassTarget();
+      const waHref = buildWhatsAppCertificateUrl(name, pct, target);
+
       const box = document.getElementById("resultSummaryBox");
-      let html = "<strong>Test Result Report</strong><br/>Total Sawal: " + activeQuestions.length +
+      let html = "<strong>Test Result (Shaam Tak Final Result Release)</strong><br/>Total Sawal: " + activeQuestions.length +
         " | Sahi: " + stats.correct + " | Galat: " + stats.wrong +
         "<br/>Net Score: <strong>" + stats.net + "</strong> | Percentage: <strong>" + pct + "%</strong> (Accuracy: " + acc + "%)";
+
       if (pct >= 85) {
-        html += "<br/><br/><button type='button' class='btn-green' onclick='openMeritCertificate()'>85%+ Merit Certificate Download / Print Karein</button>";
+        html += "<br/><br/><div style='font-weight:bold;color:#15803d;font-size:15px;'>Congratulations " + name + "! Aapka score 85%+ hai!</div>" +
+          "<div class='btn-row'>" +
+          "<button type='button' class='btn-green' onclick='openMeritCertificate()'>Certificate Dekhein / Download Karein</button>" +
+          "<a href='" + waHref + "' target='_blank' rel='noopener' class='btn-orange' style='text-decoration:none;'>WhatsApp Par Certificate Bhejein</a>" +
+          "</div>";
       } else {
-        html += "<br/><span style='font-size:12px;color:#475569;'>85% ya usse upar score laane par Photo + Naam + Percentage wala Certificate unlock hoga!</span>";
+        html += "<br/><span style='font-size:12px;color:#475569;'>85% ya usse upar score laane par Congratulations + Photo/Naam wala Certificate unlock hoga!</span>";
       }
       box.innerHTML = html; box.classList.add("active");
     }
@@ -1535,22 +1722,23 @@
       const win = window.open("", "_blank");
       if (!win) { alert("Certificate kholne ke liye browser mein pop-up allow karein."); return; }
       const dpTag = dp
-        ? "<img src='" + dp + "' style='width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #d97706;' />"
-        : "<div style='width:96px;height:96px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;border:3px solid #d97706;margin:0 auto;'>" + name.slice(0, 2).toUpperCase() + "</div>";
+        ? "<img src='" + dp + "' style='width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,0.15);' />"
+        : "<div style='width:104px;height:104px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;border:4px solid #f59e0b;margin:0 auto;'>" + name.slice(0, 2).toUpperCase() + "</div>";
       win.document.write(
         "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>Merit Certificate — EDUCATIONAL POINT</title>" +
-        "<style>body{font-family:Arial,sans-serif;background:#f8fafc;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
-        ".cert{max-width:720px;width:100%;background:#ffffff;border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:18px;padding:28px;text-align:center;}" +
-        ".brand{color:#f97316;font-weight:bold;letter-spacing:1.5px;font-size:14px;} h1{color:#1e3a8a;margin:6px 0 4px;font-size:28px;}" +
-        ".student-name{font-size:26px;font-weight:bold;color:#0f172a;margin:12px 0 6px;}" +
-        ".pct-box{display:inline-block;background:#fff7ed;border:2px solid #f97316;color:#c2410c;font-size:22px;font-weight:bold;padding:8px 20px;border-radius:999px;margin:10px 0 14px;}" +
-        ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;}" +
+        "<style>body{font-family:Arial,sans-serif;background:#f1f5f9;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
+        ".cert{max-width:740px;width:100%;background:linear-gradient(180deg,#ffffff,#fffbeb);border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:20px;padding:30px;text-align:center;box-shadow:0 14px 34px rgba(15,23,42,0.14);}" +
+        ".brand{color:#f97316;font-weight:bold;letter-spacing:2px;font-size:14px;} h1{color:#1e3a8a;margin:8px 0 4px;font-size:30px;}" +
+        ".congrats{color:#16a34a;font-weight:bold;font-size:16px;margin-bottom:16px;}" +
+        ".student-name{font-size:28px;font-weight:bold;color:#0f172a;margin:14px 0 6px;}" +
+        ".pct-box{display:inline-block;background:#fff7ed;border:2px solid #f97316;color:#c2410c;font-size:22px;font-weight:bold;padding:8px 22px;border-radius:999px;margin:10px 0 14px;}" +
+        ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;}" +
         "@media print{.dl-btn{display:none;} body{background:#fff;padding:0;}}</style></head><body>" +
         "<button class='dl-btn' onclick='window.print()'>Certificate Download / Save PDF Karein</button>" +
-        "<div class='cert'><div class='brand'>EDUCATIONAL POINT • MERIT HONOUR</div>" +
-        "<h1>CERTIFICATE OF EXCELLENCE</h1><div style='color:#475569;font-size:14px;margin-bottom:18px;'>85%+ Score Achievement Award</div>" +
+        "<div class='cert'><div class='brand'>EDUCATIONAL POINT • OFFICIAL MERIT CERTIFICATE</div>" +
+        "<h1>CERTIFICATE OF EXCELLENCE</h1><div class='congrats'>CONGRATULATIONS • 85%+ DISTINCTION</div>" +
         dpTag + "<div class='student-name'>" + name + "</div><div class='pct-box'>Score: " + lastPercent + "%</div>" +
-        "<div style='color:#334155;font-size:14px;line-height:1.6;'>Category: <strong>" + target + "</strong><br/>Test: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
+        "<div style='color:#334155;font-size:14px;line-height:1.65;'>Category: <strong>" + target + "</strong><br/>Exam: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
         "</div></body></html>"
       );
       win.document.close();
@@ -1559,7 +1747,7 @@
     function resetQuiz() {
       userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(activeQuestions.length >= 100 ? 90 : 10); renderQuestion();
+      startTestTimer(activeQuestions.length >= 100 ? 150 : 10); renderQuestion();
     }
 
     function askSampleDoubt(subj, doubtText) {
@@ -1635,7 +1823,8 @@
       const nameVal = document.getElementById("studentName").value.trim() || "Student", phoneVal = document.getElementById("phoneInput").value.trim();
       const gmailVal = document.getElementById("gmailInput").value.trim(), classVal = document.getElementById("studentClass").value, passVal = document.getElementById("passwordInput").value.trim();
       if (!phoneVal && !gmailVal) { alert("Kripya mobile number ya Gmail ID daalein."); return; }
-      const profile = { name: nameVal, phone: phoneVal, gmail: gmailVal, classTarget: classVal, password: passVal || "1234" };
+      const existing = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
+      const profile = Object.assign({}, existing, { name: nameVal, phone: phoneVal, gmail: gmailVal, classTarget: classVal, password: passVal || "1234" });
       localStorage.setItem("eduPointProfile", JSON.stringify(profile));
       document.getElementById("headerSubText").textContent = nameVal + " • " + classVal;
       syncStudentClassToApp();
@@ -1684,6 +1873,7 @@
       document.getElementById("studentClass").value = savedProf.classTarget || "Class 11th";
       document.getElementById("passwordInput").value = savedProf.password || "";
       document.getElementById("headerSubText").textContent = (savedProf.name || "Student") + " • " + (savedProf.classTarget || "Class 11th");
+      if (savedProf.sundayReceipt) renderReceiptCard(savedProf);
     }
     renderSundayReminder(); renderTopicPicker(); renderCartoonScene();
     saveAndRenderGoals(); renderSyllabus(); renderSavedQuestions();
