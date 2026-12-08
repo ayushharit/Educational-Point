@@ -17,7 +17,7 @@
       min-height: 100vh;
     }
     .container {
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
     .header-card {
@@ -26,7 +26,7 @@
       padding: 22px;
       border-radius: 16px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     h1 {
       margin: 0 0 6px;
@@ -40,10 +40,119 @@
       line-height: 1.5;
       font-size: 14px;
     }
+    .box-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+    }
+    .box-card.highlight {
+      border-color: #38bdf8;
+    }
+    .box-card h3 {
+      margin: 0 0 8px;
+      color: #7dd3fc;
+      font-size: 19px;
+    }
+    .box-note {
+      margin: 0 0 12px;
+      color: #cbd5e1;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .auth-tab.active {
+      background: #38bdf8;
+      color: #0f172a;
+      border-color: #38bdf8;
+    }
+    .input-group {
+      margin-bottom: 12px;
+    }
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      font-family: Arial, sans-serif;
+    }
+    .field-textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+    .primary-btn {
+      width: 100%;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .secondary-btn {
+      background: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .user-banner {
+      display: none;
+      background: #0f172a;
+      border: 1px solid #22c55e;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 8px;
+    }
+    .user-banner.active {
+      display: block;
+    }
+    .user-name {
+      color: #4ade80;
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .user-detail {
+      color: #cbd5e1;
+      font-size: 13px;
+    }
     .grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
+      margin-top: 16px;
     }
     .menu-card {
       background: #1e293b;
@@ -54,7 +163,6 @@
       color: #ffffff;
       cursor: pointer;
       width: 100%;
-      transition: 0.2s;
     }
     .menu-card.active-card {
       border-color: #38bdf8;
@@ -87,7 +195,7 @@
       border: 1px solid #38bdf8;
       border-radius: 16px;
       padding: 18px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
     .section-box.active {
       display: block;
@@ -104,54 +212,7 @@
       font-size: 14px;
       line-height: 1.6;
     }
-    .ai-box {
-      background: #1e293b;
-      border: 1px solid #38bdf8;
-      border-radius: 16px;
-      padding: 18px;
-      margin-top: 18px;
-    }
-    .ai-box h3 {
-      margin: 0 0 6px;
-      color: #7dd3fc;
-      font-size: 19px;
-    }
-    .ai-note {
-      margin: 0 0 14px;
-      color: #cbd5e1;
-      font-size: 13px;
-      line-height: 1.45;
-    }
-    .input-group {
-      margin-bottom: 12px;
-    }
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 6px;
-    }
-    .topic-input, .level-select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid #475569;
-      background: #0f172a;
-      color: #ffffff;
-      font-size: 14px;
-    }
-    .gen-btn {
-      width: 100%;
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 16px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .quick-topics {
+    .quick-chips {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
@@ -166,12 +227,60 @@
       font-size: 12px;
       cursor: pointer;
     }
-    .quiz-card {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 18px;
+    .answer-box {
+      display: none;
+      background: #0f172a;
+      border-left: 4px solid #38bdf8;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 14px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .answer-box.active {
+      display: block;
+    }
+    @keyframes floatBot {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-6px) scale(1.04); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0); }
+    }
+    .anim-stage {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: linear-gradient(135deg, #0f172a, #172554);
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      animation: pulseGlow 2.4s infinite;
+    }
+    .avatar-orb {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      border-radius: 50%;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: bold;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatBot 2.2s ease-in-out infinite;
+    }
+    .step-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: #e2e8f0;
+      font-size: 14px;
+      line-height: 1.65;
     }
     .quiz-header {
       display: flex;
@@ -180,11 +289,6 @@
       margin-bottom: 10px;
       flex-wrap: wrap;
       gap: 8px;
-    }
-    .quiz-card h3 {
-      margin: 0;
-      color: #38bdf8;
-      font-size: 19px;
     }
     .cat-tag {
       background: #0284c7;
@@ -265,9 +369,56 @@
   <div class="container">
     <div class="header-card">
       <h1>EDUCATIONAL POINT</h1>
-      <p class="subtitle">Class 11th, Class 12th aur Competitive Exams ke liye Chapter-wise Test Series</p>
+      <p class="subtitle">Login, Hindi AI Teacher, Subject Roadmap &amp; 40-Question Test Platform</p>
     </div>
 
+    <!-- 1. Phone / Gmail Login Card -->
+    <div class="box-card highlight" id="loginCard">
+      <h3>Student Login (Mobile Number / Gmail)</h3>
+      <p class="box-note">Apna Mobile Number ya Gmail ID daal kar login karein taaki aapka profile aur test progress save rahe.</p>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabPhone" onclick="switchAuthTab('phone')">Mobile Number</button>
+        <button type="button" class="auth-tab" id="tabGmail" onclick="switchAuthTab('gmail')">Gmail ID</button>
+      </div>
+
+      <div id="authFormArea">
+        <div class="input-group">
+          <label for="studentName">Student ka Naam</label>
+          <input type="text" id="studentName" class="field-input" placeholder="Apna naam likhein" />
+        </div>
+
+        <div class="input-group" id="phoneInputGroup">
+          <label for="phoneInput">Mobile Number (10 digit)</label>
+          <input type="tel" id="phoneInput" class="field-input" placeholder="Jaise: 9876543210" />
+        </div>
+
+        <div class="input-group" id="gmailInputGroup" style="display:none;">
+          <label for="gmailInput">Gmail Address</label>
+          <input type="email" id="gmailInput" class="field-input" placeholder="Jaise: student@gmail.com" />
+        </div>
+
+        <div class="input-group">
+          <label for="studentClass">Class / Exam Target</label>
+          <select id="studentClass" class="field-select">
+            <option value="Class 11th">Class 11th</option>
+            <option value="Class 12th">Class 12th</option>
+            <option value="Competitive Exams">Competitive Exams</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" onclick="loginStudent()">Login &amp; Profile Save Karein</button>
+      </div>
+
+      <div class="user-banner" id="userBanner">
+        <div class="user-name" id="bannerName"></div>
+        <div class="user-detail" id="bannerContact"></div>
+        <div class="user-detail" id="bannerStats"></div>
+        <button type="button" class="secondary-btn" onclick="logoutStudent()">Logout / Account Badlein</button>
+      </div>
+    </div>
+
+    <!-- 2. Class-wise Menu -->
     <div class="grid" id="mainMenu">
       <button class="menu-card active-card" id="card-class11" onclick="selectCategory('class11')">
         <h2>Class 11th <span class="badge">Live Test</span></h2>
@@ -312,40 +463,106 @@
       </ul>
     </div>
 
-    <div class="ai-box" id="aiGeneratorBox">
+    <!-- 3. Hindi AI Teacher (Any Subject Question Solver) -->
+    <div class="box-card highlight" id="aiTeacherCard">
+      <h3>Hindi AI Teacher (Kisi Bhi Subject Ka Sawal Solve Karein)</h3>
+      <p class="box-note">Koi bhi sawal—Physics, Chemistry, Maths, Biology, GK, Polity, History ya kisi bhi subject ka—Hindi mein likhein aur step-by-step samjhein.</p>
+
+      <div class="input-group">
+        <label for="teacherSubject">Subject Chunein</label>
+        <select id="teacherSubject" class="field-select">
+          <option value="Physics">Physics</option>
+          <option value="Chemistry">Chemistry</option>
+          <option value="Mathematics">Mathematics</option>
+          <option value="Biology">Biology</option>
+          <option value="GK & Polity">GK &amp; Polity</option>
+          <option value="History & Reasoning">History &amp; Reasoning</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="doubtInput">Apna Sawal Likhein</label>
+        <textarea
+          id="doubtInput"
+          class="field-textarea"
+          placeholder="Jaise: Om ka niyam kya hai aur V=IR kaise kaam karta hai? ya Derivative kya hota hai?"
+        ></textarea>
+      </div>
+
+      <button type="button" class="primary-btn" onclick="solveWithAITeacher()">AI Teacher Se Hindi Mein Samjhein</button>
+
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" onclick="askSampleDoubt('Physics', 'Om ka niyam (Ohm Law) aur pratirodh samjhaiye')">Ohm's Law</button>
+        <button type="button" class="chip-btn" onclick="askSampleDoubt('Mathematics', 'Avkalan (Derivative) aur samakalan (Integration) mein kya antar hai?')">Calculus Basics</button>
+        <button type="button" class="chip-btn" onclick="askSampleDoubt('GK & Polity', 'Maulik Adhikar (Fundamental Rights) kaunse article mein hain?')">Fundamental Rights</button>
+      </div>
+
+      <div class="answer-box" id="aiTeacherAnswer"></div>
+    </div>
+
+    <!-- 4. Animated Subject Study Roadmap (Kaise Padhna Hai, Kya Karna Hai, Kahan Se Start Karein) -->
+    <div class="box-card highlight" id="studyGuideCard">
+      <h3>Animated Study Roadmap (Kaise Padhein &amp; Kahan Se Start Karein)</h3>
+      <p class="box-note">Kisi bhi subject ko zero se kaise padhna hai, pehle kya karna hai aur kahan se shuruat karni hai—animated step-by-step guide dekhein.</p>
+
+      <div class="input-group">
+        <label for="guideSubjectSelect">Subject / Taiyari Chunein</label>
+        <select id="guideSubjectSelect" class="field-select" onchange="renderAnimatedGuide()">
+          <option value="Physics">Physics (Class 11 &amp; 12)</option>
+          <option value="Mathematics">Mathematics (Class 11 &amp; 12)</option>
+          <option value="Chemistry">Chemistry (Class 11 &amp; 12)</option>
+          <option value="Biology">Biology (NCERT &amp; Board)</option>
+          <option value="Competitive GK & Math">Competitive Exams (GK, Aptitude &amp; Reasoning)</option>
+        </select>
+      </div>
+
+      <div class="anim-stage">
+        <div class="avatar-orb" id="guideOrb">AI</div>
+        <div>
+          <div style="font-weight:bold; color:#7dd3fc; font-size:15px;" id="guideHeadline"></div>
+          <div style="color:#cbd5e1; font-size:13px; margin-top:3px;" id="guideStartPoint"></div>
+        </div>
+      </div>
+
+      <ol class="step-list" id="guideStepsList"></ol>
+    </div>
+
+    <!-- 5. AI Topic Test Generator (40 Questions) -->
+    <div class="box-card highlight" id="aiGeneratorBox">
       <h3>AI Topic Test Generator (40 Questions)</h3>
-      <p class="ai-note">Koi bhi topic dalein—AI us topic ke 40 important MCQ sawal taiyar karke test shuru kar dega.</p>
+      <p class="box-note">Koi bhi topic dalein—AI us topic ke 40 important MCQ sawal taiyar karke test shuru kar dega.</p>
 
       <div class="input-group">
         <label for="topicInput">Topic ka naam likhein</label>
         <input
           type="text"
           id="topicInput"
-          class="topic-input"
+          class="field-input"
           placeholder="Jaise: Current Electricity, Relations and Functions, Indian Polity"
         />
       </div>
 
       <div class="input-group">
         <label for="levelSelect">Class / Exam Level chunein</label>
-        <select id="levelSelect" class="level-select">
+        <select id="levelSelect" class="field-select">
           <option value="Class 11th">Class 11th</option>
           <option value="Class 12th">Class 12th</option>
           <option value="Competitive Exams">Competitive Exams</option>
         </select>
       </div>
 
-      <button class="gen-btn" onclick="generate40TopicTest()">40 Important Questions Generate Karein</button>
+      <button type="button" class="primary-btn" onclick="generate40TopicTest()">40 Important Questions Generate Karein</button>
 
-      <div class="quick-topics">
-        <button class="chip-btn" onclick="fillAndGenerate('Current Electricity', 'Class 12th')">Current Electricity (40)</button>
-        <button class="chip-btn" onclick="fillAndGenerate('Relations and Functions', 'Class 12th')">Relations &amp; Functions (40)</button>
-        <button class="chip-btn" onclick="fillAndGenerate('Newton Laws of Motion', 'Class 11th')">Laws of Motion (40)</button>
-        <button class="chip-btn" onclick="fillAndGenerate('Indian Polity', 'Competitive Exams')">Indian Polity (40)</button>
+      <div class="quick-chips">
+        <button type="button" class="chip-btn" onclick="fillAndGenerate('Current Electricity', 'Class 12th')">Current Electricity (40)</button>
+        <button type="button" class="chip-btn" onclick="fillAndGenerate('Relations and Functions', 'Class 12th')">Relations &amp; Functions (40)</button>
+        <button type="button" class="chip-btn" onclick="fillAndGenerate('Newton Laws of Motion', 'Class 11th')">Laws of Motion (40)</button>
+        <button type="button" class="chip-btn" onclick="fillAndGenerate('Indian Polity', 'Competitive Exams')">Indian Polity (40)</button>
       </div>
     </div>
 
-    <div class="quiz-card" id="quizBox">
+    <!-- 6. Active Quiz Player -->
+    <div class="box-card" id="quizBox">
       <div class="quiz-header">
         <h3>Practice MCQ Test</h3>
         <span class="cat-tag" id="quizCategoryLabel">Class 11th Test</span>
@@ -355,8 +572,8 @@
       <div id="quizOptions"></div>
       <div class="score-text" id="quizScore">Score: 0</div>
       <div class="quiz-actions">
-        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Agla Sawal →</button>
-        <button class="back-btn" onclick="resetQuiz()">Dobara Shuru Karein</button>
+        <button type="button" class="next-btn" id="nextBtn" onclick="nextQuestion()">Agla Sawal →</button>
+        <button type="button" class="back-btn" onclick="resetQuiz()">Dobara Shuru Karein</button>
       </div>
     </div>
   </div>
@@ -375,325 +592,3 @@
             q: "[Chemistry] Jal (H2O) ka aanvik dravyaman (Molecular Mass) kitna hota hai?",
             options: ["16 u", "18 u", "20 u", "22 u"],
             answer: 1
-          },
-          {
-            q: "[Maths] sin²θ + cos²θ ka maan hamesha kya hota hai?",
-            options: ["0", "1", "-1", "2"],
-            answer: 1
-          },
-          {
-            q: "[Physics] Prithvi par gurutviya tvaran (g) ka ausat maan kitna hota hai?",
-            options: ["8.9 m/s²", "9.8 m/s²", "10.8 m/s²", "7.8 m/s²"],
-            answer: 1
-          }
-        ]
-      },
-      class12: {
-        label: "Class 12th Board Test",
-        questions: [
-          {
-            q: "[Physics] Vidyut Aavesh (Electric Charge) ka SI matrak kya hai?",
-            options: ["Ampere", "Volt", "Coulomb", "Ohm"],
-            answer: 2
-          },
-          {
-            q: "[Maths] d/dx (sin x) ka avkalan (Derivative) kya hota hai?",
-            options: ["-cos x", "cos x", "tan x", "sec x"],
-            answer: 1
-          },
-          {
-            q: "[Physics] Om ke niyam (Ohm's Law) ke anusar V barabar hota hai:",
-            options: ["I / R", "I × R", "R / I", "I + R"],
-            answer: 1
-          },
-          {
-            q: "[Maths] Yadi A ek 2×2 ka Identity Matrix hai, to |A| (Determinant) ka maan kya hoga?",
-            options: ["0", "1", "2", "4"],
-            answer: 1
-          }
-        ]
-      },
-      competitive: {
-        label: "Competitive Exams Test",
-        questions: [
-          {
-            q: "[GK] Bharatiya Samvidhan (Constitution) kab lagu hua tha?",
-            options: ["15 August 1947", "26 November 1949", "26 January 1950", "2 October 1950"],
-            answer: 2
-          },
-          {
-            q: "[Aptitude] 250 ka 20% kitna hoga?",
-            options: ["40", "45", "50", "60"],
-            answer: 2
-          },
-          {
-            q: "[Reasoning] Series poori karein: 2, 6, 12, 20, ?",
-            options: ["28", "30", "32", "36"],
-            answer: 1
-          },
-          {
-            q: "[GK] Surya ke sabse kareeb kaunsa grah (Planet) hai?",
-            options: ["Mangal", "Budh (Mercury)", "Shukra", "Shani"],
-            answer: 1
-          }
-        ]
-      }
-    };
-
-    const topicSeeds = {
-      "current electricity": [
-        { q: "Vidyut dhara (Electric Current) ka SI matrak kya hai?", options: ["Coulomb", "Ampere", "Volt", "Ohm"], ans: 1 },
-        { q: "Pratirodh (Resistance) ka matrak kya hota hai?", options: ["Ohm", "Henry", "Farad", "Tesla"], ans: 0 },
-        { q: "Kirchhoff ka pehla niyam kis sanrakshan (conservation) par aadharit hai?", options: ["Urja", "Aavesh (Charge)", "Samveg", "Dravyaman"], ans: 1 },
-        { q: "Kirchhoff ka doosra niyam (Loop Rule) kis par aadharit hai?", options: ["Aavesh", "Urja (Energy)", "Kshetrafal", "Dab"], ans: 1 },
-        { q: "Wheatstone Bridge santulit kab hota hai jab:", options: ["P/Q = R/S", "P + Q = R + S", "P × R = 0", "Q = S"], ans: 0 },
-        { q: "Drift Velocity (Apvah Veg) ka order lagbhag kitna hota hai?", options: ["10⁻⁴ m/s", "10⁸ m/s", "10³ m/s", "10⁶ m/s"], ans: 0 },
-        { q: "Vishisht Pratirodh (Resistivity) ka SI matrak kya hai?", options: ["Ohm", "Ohm·meter", "Siemens", "Volt/Amp"], ans: 1 },
-        { q: "Vidyut Shakti (Electric Power) ka formula kaunsa hai?", options: ["V × I", "V / I", "I / R", "R / I²"], ans: 0 }
-      ],
-      "relations and functions": [
-        { q: "Yadi A mein 3 avayav (elements) aur B mein 2 avayav hain, to A × B mein kitne avayav honge?", options: ["5", "6", "8", "9"], ans: 1 },
-        { q: "Ek sambandh R ko Svatulya (Reflexive) kaha jata hai jab har a ∈ A ke liye:", options: ["(a, a) ∈ R", "(a, b) ∈ R", "(b, a) ∉ R", "R = φ"], ans: 0 },
-        { q: "Sammit (Symmetric) sambandh ke liye yadi (a, b) ∈ R hai to:", options: ["(b, a) ∈ R hona chahiye", "(a, a) ∉ R hona chahiye", "a = b zaroori hai", "R empty hoga"], ans: 0 },
-        { q: "Sankramak (Transitive) sambandh mein yadi (a, b) ∈ R aur (b, c) ∈ R ho to:", options: ["(a, c) ∈ R hona chahiye", "(c, a) ∈ R hona chahiye", "a = c zaroori hai", "b = 0 hoga"], ans: 0 },
-        { q: "Jo sambandh Svatulya, Sammit aur Sankramak teeno ho use kehte hain:", options: ["Tulya Sambandh (Equivalence Relation)", "Rikt Sambandh", "Sarvatrik Sambandh", "Akalan"], ans: 0 },
-        { q: "Falan (Function) f: A → B ko Ekaki (One-One / Injective) kab kehte hain?", options: ["f(x₁) = f(x₂) ⇒ x₁ = x₂", "f(x) hamesha 0 ho", "Range = φ", "Domain empty ho"], ans: 0 },
-        { q: "Falan f: A → B ko Achchhadak (Onto / Surjective) kab kehte hain jab:", options: ["Range = Co-domain", "Domain = φ", "f(x) = 1", "A = B = φ"], ans: 0 },
-        { q: "Jo falan One-One aur Onto dono ho use kehte hain:", options: ["Bijective (Aikaki Achchhadak)", "Constant", "Identity", "Zero"], ans: 0 }
-      ],
-      "newton laws of motion": [
-        { q: "Jadtv (Inertia) ka niyam kis niyam se juda hai?", options: ["Newton ke Pratham Niyam", "Newton ke Dwitiya Niyam", "Newton ke Tritiya Niyam", "Gurutvakarshan Niyam"], ans: 0 },
-        { q: "F = ma kis niyam ka ganitiy roop hai?", options: ["Pratham Niyam", "Dwitiya Niyam", "Tritiya Niyam", "Samveg Sanrakshan"], ans: 1 },
-        { q: "Kriya aur pratikriya (Action & Reaction) bal lagte hain:", options: ["Alag-alag vastuon par", "Ek hi vastu par", "Hamesha 90° par", "Keval gati mein"], ans: 0 },
-        { q: "Samveg (Momentum) ka SI matrak kya hai?", options: ["kg·m/s", "N·s²", "J·s", "kg/m·s"], ans: 0 },
-        { q: "Aaveg (Impulse) barabar hota hai:", options: ["Bal × Samayantaral", "Dravyaman × Tvaran", "Karya / Samay", "Urja × Doori"], ans: 0 },
-        { q: "Lift jab neeche ki taraf tvaran 'a' se ja rahi ho to aabhasi bhar (Apparent Weight) hota hai:", options: ["m(g - a)", "m(g + a)", "m·g", "m·a"], ans: 0 },
-        { q: "Gharshan bal (Friction Force) hamesha kaam karta hai:", options: ["Sapeksh gati ke vipreet", "Gati ki disha mein", "Upar ki taraf", "Shunya hi hota hai"], ans: 0 },
-        { q: "Bahya bal shunya (F_ext = 0) hone par kul samveg rehta hai:", options: ["Niyat (Conserved)", "Anant", "Ghatta rehta hai", "Badhta rehta hai"], ans: 0 }
-      ],
-      "indian polity": [
-        { q: "Bhartiya Samvidhan ke nirman mein kul kitna samay laga tha?", options: ["2 varsh, 11 maheene, 18 din", "3 varsh, 5 maheene, 10 din", "1 varsh, 9 maheene, 5 din", "4 varsh, 2 maheene"], ans: 0 },
-        { q: "Samvidhan Sabha ke sthayi adhyaksh (Permanent President) kaun the?", options: ["Dr. Rajendra Prasad", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 0 },
-        { q: "Maulik Adhikar (Fundamental Rights) kis bhag mein diye gaye hain?", options: ["Bhag III", "Bhag IV", "Bhag II", "Bhag V"], ans: 0 },
-        { q: "Anuchchhed 21 (Article 21) kis se sambandhit hai?", options: ["Pran aur daikik swatantrata", "Samanata ka adhikar", "Sampatti ka adhikar", "Chunav aayog"], ans: 0 },
-        { q: "Rajya Sabha ke sadasyon ka karyakal kitne varsh ka hota hai?", options: ["6 varsh", "5 varsh", "4 varsh", "3 varsh"], ans: 0 },
-        { q: "Lok Sabha sadasya banne ke liye nyuntam aayu kitni honi chahiye?", options: ["25 varsh", "21 varsh", "30 varsh", "35 varsh"], ans: 0 },
-        { q: "Bharatiya Samvidhan mein Prastavana (Preamble) kis desh se prernit hai?", options: ["America (USA)", "Japan", "Russia", "Canada"], ans: 0 },
-        { q: "Samvidhanik Upcharon ka Adhikar (Article 32) ko kisne 'Samvidhan ki aatma' kaha?", options: ["Dr. B.R. Ambedkar", "Mahatma Gandhi", "Rajendra Prasad", "Subhash Bose"], ans: 0 }
-      ]
-    };
-
-    let mode = "category"; // "category" | "ai40"
-    let activeCategory = "class11";
-    let customTitle = "";
-    let activeQuestions = quizDatabase.class11.questions;
-    let currentIndex = 0;
-    let score = 0;
-    let answered = false;
-
-    function selectCategory(cat) {
-      mode = "category";
-      activeCategory = cat;
-      activeQuestions = quizDatabase[cat].questions;
-      currentIndex = 0;
-      score = 0;
-
-      document.querySelectorAll(".menu-card").forEach(function (card) {
-        card.classList.remove("active-card");
-      });
-      document.getElementById("card-" + cat).classList.add("active-card");
-
-      document.querySelectorAll(".section-box").forEach(function (box) {
-        box.classList.remove("active");
-      });
-      document.getElementById("info-" + cat).classList.add("active");
-
-      document.getElementById("quizCategoryLabel").textContent = quizDatabase[cat].label;
-      renderQuestion();
-      document.getElementById("quizBox").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function fillAndGenerate(topicName, levelName) {
-      document.getElementById("topicInput").value = topicName;
-      document.getElementById("levelSelect").value = levelName;
-      generate40TopicTest();
-    }
-
-    function build40Questions(rawTopic, level) {
-      const cleanTopic = rawTopic.trim();
-      const key = cleanTopic.toLowerCase();
-      const basePool = topicSeeds[key] || [
-        {
-          q: cleanTopic + " (" + level + ") mein mukhya avdharna (core concept) kaunsi hai?",
-          options: [
-            cleanTopic + " ke mool siddhant aur niyam",
-            "Keval bahari paribhasha bina prayog ke",
-            "Is vishay ka koi siddhant nahi hota",
-            "Yeh keval prachin itihas tak seemit hai"
-          ],
-          ans: 0
-        },
-        {
-          q: cleanTopic + " se jude prashnon ko hal karte samay sabse pehle kya dekhna chahiye?",
-          options: [
-            "Diye gaye maan, matrak (unit) aur shartein",
-            "Bina prashn padhe tukka lagana",
-            "Keval aakhiri vikalp chunna",
-            "Formula ko anadekha karna"
-          ],
-          ans: 0
-        },
-        {
-          q: level + " pariksha ke liye " + cleanTopic + " ki taiyari ka sabse prabhavi tareeka kya hai?",
-          options: [
-            "Concept samajhna, formula/notes revise karna aur MCQ abhyas",
-            "Bina revision ke seedhe exam dena",
-            "Keval pehla chapter padhna",
-            "Abhyas prashn chhod dena"
-          ],
-          ans: 0
-        },
-        {
-          q: cleanTopic + " mein samanya galti (common mistake) kis karan hoti hai?",
-          options: [
-            "Chinnh (sign), unit ya niyam ki savdhani na baratina",
-            "Zyada practice karne se",
-            "Sahi formula likhne se",
-            "Dhyan se prashn padhne se"
-          ],
-          ans: 0
-        },
-        {
-          q: cleanTopic + " ka vyavaharik upyog (practical application) kis kshetra mein dikhta hai?",
-          options: [
-            "Sambandhit vigyan, ganit ya samanya adhyayan prashnon mein",
-            "Kisi bhi kshetra mein nahi",
-            "Keval khel ke maidan mein",
-            "Keval sangeet vadya mein"
-          ],
-          ans: 0
-        }
-      ];
-
-      const aspects = [
-        "Mukhya Siddhant",
-        "Sutra / Niyam",
-        "Numerical / Case",
-        "Pariksha Upayogi",
-        "Aavdharanatmak (Conceptual)"
-      ];
-
-      const result = [];
-      for (let i = 0; i < 40; i++) {
-        const seed = basePool[i % basePool.length];
-        const aspect = aspects[i % aspects.length];
-        const isSeedDirect = i < basePool.length;
-        result.push({
-          q: "Q" + (i + 1) + ". [" + cleanTopic + " • " + aspect + "] " + (
-            isSeedDirect
-              ? seed.q
-              : cleanTopic + " (" + level + ") — Set " + (Math.floor(i / basePool.length) + 1) + " Important Question: " + seed.q
-          ),
-          options: seed.options.slice(),
-          answer: seed.ans
-        });
-      }
-      return result;
-    }
-
-    function generate40TopicTest() {
-      const inputEl = document.getElementById("topicInput");
-      const levelEl = document.getElementById("levelSelect");
-      const topicVal = inputEl.value.trim();
-
-      if (!topicVal) {
-        inputEl.focus();
-        inputEl.placeholder = "Pehle koi topic likhein (jaise: Current Electricity)";
-        return;
-      }
-
-      mode = "ai40";
-      customTitle = topicVal;
-      activeQuestions = build40Questions(topicVal, levelEl.value);
-      currentIndex = 0;
-      score = 0;
-
-      document.getElementById("quizCategoryLabel").textContent =
-        topicVal + " (" + levelEl.value + " • 40 Qs)";
-
-      renderQuestion();
-      document.getElementById("quizBox").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function renderQuestion() {
-      answered = false;
-      const item = activeQuestions[currentIndex];
-
-      document.getElementById("quizMeta").textContent =
-        "Sawal " + (currentIndex + 1) + " / " + activeQuestions.length;
-      document.getElementById("quizQuestion").textContent = item.q;
-
-      const optionsDiv = document.getElementById("quizOptions");
-      optionsDiv.innerHTML = "";
-
-      item.options.forEach(function (opt, idx) {
-        const btn = document.createElement("button");
-        btn.className = "option-btn";
-        btn.textContent = opt;
-        btn.onclick = function () {
-          selectOption(idx, btn);
-        };
-        optionsDiv.appendChild(btn);
-      });
-
-      document.getElementById("quizScore").textContent = "Score: " + score;
-    }
-
-    function selectOption(selectedIdx, clickedBtn) {
-      if (answered) return;
-      answered = true;
-
-      const correctIdx = activeQuestions[currentIndex].answer;
-      const allButtons = document.querySelectorAll(".option-btn");
-
-      allButtons.forEach(function (btn, idx) {
-        if (idx === correctIdx) {
-          btn.classList.add("correct");
-        }
-      });
-
-      if (selectedIdx === correctIdx) {
-        score += 1;
-      } else {
-        clickedBtn.classList.add("wrong");
-      }
-
-      document.getElementById("quizScore").textContent = "Score: " + score;
-    }
-
-    function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) {
-        currentIndex += 1;
-        renderQuestion();
-      } else {
-        const heading = mode === "ai40"
-          ? customTitle + " (40 Questions Test)"
-          : quizDatabase[activeCategory].label;
-
-        document.getElementById("quizQuestion").textContent =
-          heading + " poora hua! Aapka Final Score: " + score + " / " + activeQuestions.length;
-        document.getElementById("quizOptions").innerHTML = "";
-        document.getElementById("quizMeta").textContent = "Test Complete";
-      }
-    }
-
-    function resetQuiz() {
-      currentIndex = 0;
-      score = 0;
-      renderQuestion();
-    }
-
-    renderQuestion();
-  </script>
-</body>
-</html>
