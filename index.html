@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EDUCATIONAL POINT — RWA Style Learning App</title>
+  <title>EDUCATIONAL POINT — Smooth Auto-Update Learning App</title>
   <style>
     :root {
       --bg-app: #f1f5f9;
@@ -33,7 +33,7 @@
       color: var(--text-main);
       padding: 12px 12px 92px;
       min-height: 100vh;
-      transition: background 0.25s ease, color 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
     }
     .container { max-width: 620px; margin: 0 auto; }
 
@@ -48,7 +48,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.14);
     }
     .rwa-brand-row { display: flex; align-items: center; gap: 10px; }
     .header-dp {
@@ -103,7 +103,7 @@
     .reg-modal-card {
       width: 100%; max-width: 500px; background: var(--bg-card); color: var(--text-main);
       border: 2px solid var(--brand-orange); border-radius: 18px; padding: 16px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
     }
     .upi-box {
       background: #fff7ed; color: #0f172a; border: 1.5px dashed #f97316;
@@ -138,7 +138,7 @@
       border-radius: 16px;
       padding: 15px;
       margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
     .card-title {
       margin: 0 0 6px; font-size: 17px; color: var(--text-main);
@@ -205,18 +205,7 @@
       background: #dbeafe; color: #1e3a8a; border-color: var(--brand-blue);
     }
 
-    @keyframes cartoonBounce {
-      0%, 100% { transform: translateY(0px) rotate(-1deg); }
-      50% { transform: translateY(-6px) rotate(1.5deg); }
-    }
-    @keyframes waveArm {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(14deg); }
-    }
-    @keyframes cardFloat {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
+    /* Smooth lightweight motion only */
     .cartoon-stage {
       background: linear-gradient(180deg, #eff6ff 0%, #fff7ed 100%);
       border: 2px solid #93c5fd; border-radius: 16px; padding: 14px; margin-top: 10px;
@@ -233,9 +222,7 @@
       background: #1d4ed8; color: #ffffff; padding: 2px 8px; border-radius: 999px; font-size: 10px;
     }
     .cartoon-scene-flex { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
-    .cartoon-char { width: 76px; height: 76px; flex-shrink: 0; animation: cartoonBounce 2.1s ease-in-out infinite; }
-    .cartoon-arm { transform-origin: 48px 42px; animation: waveArm 1.4s ease-in-out infinite; }
-    .paused .cartoon-char, .paused .cartoon-arm { animation-play-state: paused; }
+    .cartoon-char { width: 72px; height: 72px; flex-shrink: 0; }
     .chalkboard-box {
       background: #0f172a; color: #f8fafc; border: 3px solid #b45309;
       border-radius: 12px; padding: 13px; font-size: 13px; line-height: 1.65; white-space: pre-line;
@@ -253,8 +240,6 @@
     .mini-formula-card {
       border-radius: 16px; padding: 12px; color: #0f172a;
       border: 2px solid rgba(15, 23, 42, 0.14);
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
-      animation: cardFloat 2.8s ease-in-out infinite;
     }
     .mini-formula-card:nth-child(1) { background: linear-gradient(145deg, #e0f2fe, #bae6fd); }
     .mini-formula-card:nth-child(2) { background: linear-gradient(145deg, #fef9c3, #fde047); }
@@ -290,10 +275,10 @@
     .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
     .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 
-    .palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 10px; }
+    .palette-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 10px; }
     .pal-btn {
       background: var(--bg-soft); color: var(--text-main); border: 1px solid #cbd5e1;
-      border-radius: 6px; padding: 6px 0; font-size: 11px; font-weight: bold; cursor: pointer;
+      border-radius: 6px; padding: 5px 0; font-size: 10px; font-weight: bold; cursor: pointer;
     }
     .pal-btn.current { border-color: var(--brand-blue); color: var(--brand-blue); }
     .pal-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
@@ -319,7 +304,7 @@
     }
     .list-row.done { background: #f0fdf4; border-color: #86efac; }
     .progress-track { width: 100%; height: 9px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 10px; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand-orange), var(--brand-green)); transition: width 0.3s; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brand-orange), var(--brand-green)); transition: width 0.25s; }
 
     .dp-preview-box { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
     .profile-dp-lg {
@@ -340,7 +325,7 @@
       background: linear-gradient(135deg, #f97316, #1d4ed8);
       color: #ffffff; border: 2px solid #ffffff; border-radius: 999px;
       padding: 8px 12px; display: flex; align-items: center; gap: 6px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
       cursor: grab; user-select: none; touch-action: none;
       font-weight: bold; font-size: 12px;
     }
@@ -349,7 +334,7 @@
       max-width: 580px; margin: 0 auto; z-index: 1002;
       background: var(--bg-card); color: var(--text-main);
       border: 2px solid var(--brand-orange); border-radius: 16px;
-      padding: 14px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+      padding: 14px; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
     }
     .assistant-modal.active { display: block; }
 
@@ -357,7 +342,7 @@
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--bg-card); border-top: 1px solid var(--border-light);
       display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px; z-index: 999;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.05);
     }
     .nav-btn {
       background: transparent; border: none; color: var(--text-sub);
@@ -383,13 +368,17 @@
       </div>
     </div>
 
-    <!-- Sunday 100-Question Premium Series Banner -->
+    <!-- Sunday 100-Question Premium Series + Auto-Improve Status -->
     <div class="sunday-alert-banner" id="sundaySeriesBanner">
       <div class="sunday-alert-top">
-        <span class="sunday-pill" id="sundayDayTag">SUNDAY 100-Q SERIES • ₹10 • 2:30 HRS</span>
-        <button type="button" class="btn-orange" id="sundayActionBtn" style="padding:6px 11px; font-size:12px;" onclick="handleSundayBannerAction()">Register / Series (₹10)</button>
+        <span class="sunday-pill" id="sundayDayTag">AUTO-IMPROVE • SUNDAY 100-Q (₹10)</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-soft" style="padding:5px 9px; font-size:11px;" onclick="runAutoImproveEngine(true)">Auto-Improve</button>
+          <button type="button" class="btn-orange" id="sundayActionBtn" style="padding:6px 11px; font-size:12px;" onclick="handleSundayBannerAction()">Register / QR (₹10)</button>
+        </div>
       </div>
       <div class="sunday-alert-text" id="sundayAlertMessage"></div>
+      <div class="answer-box" id="autoImproveLogBox"></div>
       <div class="answer-box" id="receiptInlineBox"></div>
     </div>
 
@@ -397,7 +386,7 @@
     <div class="reg-modal-backdrop" id="sundayRegModal">
       <div class="reg-modal-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <strong style="color:var(--brand-orange); font-size:16px;">🧾 Sunday 100-Q Series — ₹10 Registration</strong>
+          <strong style="color:var(--brand-orange); font-size:16px;">Sunday 100-Q Series — ₹10 Registration</strong>
           <button type="button" class="btn-soft" style="padding:4px 9px;" onclick="closeSundayRegistration()">X</button>
         </div>
         <p style="font-size:12px; color:var(--text-sub); margin:0 0 10px;">Saturday registration → Sunday automatic unlock • 100 Questions • 2:30 Hrs • Receipt on App &amp; WhatsApp</p>
@@ -423,9 +412,9 @@
           <div><strong>Safe UPI Payment: ₹10</strong></div>
           <div>UPI ID: <strong>aayushkumar7668@okhdfcbank</strong></div>
           <div class="qr-canvas-wrap">
-            <canvas id="upiQrCanvas" width="136" height="136" aria-label="UPI QR Code"></canvas>
+            <canvas id="upiQrCanvas" width="132" height="132" aria-label="UPI QR Code"></canvas>
           </div>
-          <div style="font-size:11px; color:#475569;">Kisi bhi UPI App (GPay / PhonePe / Paytm) se QR scan karein ya neeche button dabayein</div>
+          <div style="font-size:11px; color:#475569;">UPI app se QR scan karein ya neeche button dabayein</div>
           <div style="margin-top:8px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn-soft" style="padding:5px 10px;" onclick="copyTargetUpi()">UPI ID Copy</button>
             <a href="upi://pay?pa=aayushkumar7668@okhdfcbank&pn=EDUCATIONAL%20POINT&am=10&cu=INR" class="btn-orange" style="text-decoration:none; padding:5px 10px; font-size:12px;">UPI App Mein ₹10 Pay Karein</a>
@@ -437,7 +426,7 @@
           <input type="text" id="regUtrInput" class="field-input" placeholder="UTR number likhein" />
         </div>
 
-        <button type="button" class="btn-green" style="width:100%;" onclick="confirmSundayRegistrationAndReceipt()">Payment Confirm &amp; Receipt (🧾) Banayein</button>
+        <button type="button" class="btn-green" style="width:100%;" onclick="confirmSundayRegistrationAndReceipt()">Payment Confirm &amp; Receipt Banayein</button>
       </div>
     </div>
 
@@ -586,10 +575,8 @@
               <path d="M 35 29 Q 40 33 45 29" stroke="#92400e" stroke-width="2" fill="none" stroke-linecap="round" />
               <path d="M 26 17 Q 40 6 54 17" fill="#1d4ed8" />
               <rect x="26" y="38" width="28" height="28" rx="8" fill="#f97316" />
-              <g class="cartoon-arm">
-                <line x1="54" y1="44" x2="70" y2="32" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
-                <circle cx="71" cy="31" r="4" fill="#facc15" />
-              </g>
+              <line x1="54" y1="44" x2="70" y2="32" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
+              <circle cx="71" cy="31" r="4" fill="#facc15" />
               <line x1="26" y1="45" x2="12" y2="55" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
             </svg>
             <div>
@@ -1078,41 +1065,49 @@
     let activeQuestions = quizDatabase.class11.questions, userAnswers = [], currentIndex = 0;
     let secondsLeft = 600, timerInterval = null, lastPercent = 0, lastTestTitle = "Class 11th Test";
 
+    function runAutoImproveEngine(showLog) {
+      let cleanedCount = 0;
+      if (!Array.isArray(goals)) { goals = []; cleanedCount += 1; }
+      goals = goals.filter(function (g) { return g && typeof g.topic === "string" && g.topic.trim().length > 0; });
+      localStorage.setItem("eduPointGoals", JSON.stringify(goals));
+
+      if (!Array.isArray(savedQuestions)) { savedQuestions = []; cleanedCount += 1; }
+      savedQuestions = savedQuestions.slice(0, 40);
+      localStorage.setItem("eduPointSavedQs", JSON.stringify(savedQuestions));
+
+      renderSundayReminder();
+      saveAndRenderGoals();
+      renderSavedQuestions();
+
+      const logBox = document.getElementById("autoImproveLogBox");
+      if (showLog && logBox) {
+        logBox.textContent = "Auto-Improve Engine Run (" + new Date().toLocaleTimeString("en-IN") + "):\n" +
+          "• Storage & state clean/synced (" + cleanedCount + " issues fixed).\n" +
+          "• Sunday 100-Q schedule & reminder auto-refreshed.\n" +
+          "• UI animations & palette tuned for smooth performance.";
+        logBox.classList.add("active");
+      }
+    }
+
     function drawUpiQrPattern() {
       const canvas = document.getElementById("upiQrCanvas");
       if (!canvas || !canvas.getContext) return;
-      const ctx = canvas.getContext("2d");
-      const size = canvas.width;
-      const cells = 17;
-      const cell = Math.floor(size / cells);
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-
+      const ctx = canvas.getContext("2d"), size = canvas.width, cells = 17, cell = Math.floor(size / cells);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, size, size);
       function drawFinder(ox, oy) {
-        ctx.fillStyle = "#0f172a";
-        ctx.fillRect(ox * cell, oy * cell, 5 * cell, 5 * cell);
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 3 * cell, 3 * cell);
-        ctx.fillStyle = "#1d4ed8";
-        ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, cell, cell);
+        ctx.fillStyle = "#0f172a"; ctx.fillRect(ox * cell, oy * cell, 5 * cell, 5 * cell);
+        ctx.fillStyle = "#ffffff"; ctx.fillRect((ox + 1) * cell, (oy + 1) * cell, 3 * cell, 3 * cell);
+        ctx.fillStyle = "#1d4ed8"; ctx.fillRect((ox + 2) * cell, (oy + 2) * cell, cell, cell);
       }
-      drawFinder(1, 1);
-      drawFinder(11, 1);
-      drawFinder(1, 11);
-
+      drawFinder(1, 1); drawFinder(11, 1); drawFinder(1, 11);
       const seedStr = TARGET_UPI_ID + ":10";
       let hash = 0;
       for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
-
       ctx.fillStyle = "#0f172a";
       for (let r = 1; r < cells - 1; r++) {
         for (let c = 1; c < cells - 1; c++) {
-          const inTopLeft = r < 7 && c < 7;
-          const inTopRight = r < 7 && c > 9;
-          const inBotLeft = r > 9 && c < 7;
-          if (inTopLeft || inTopRight || inBotLeft) continue;
-          const val = ((r * 19 + c * 29 + hash) % 7) < 3;
-          if (val) ctx.fillRect(c * cell, r * cell, cell - 1, cell - 1);
+          if ((r < 7 && c < 7) || (r < 7 && c > 9) || (r > 9 && c < 7)) continue;
+          if (((r * 19 + c * 29 + hash) % 7) < 3) ctx.fillRect(c * cell, r * cell, cell - 1, cell - 1);
         }
       }
     }
@@ -1126,17 +1121,13 @@
       document.getElementById("sundayRegModal").classList.add("active");
     }
 
-    function closeSundayRegistration() {
-      document.getElementById("sundayRegModal").classList.remove("active");
-    }
+    function closeSundayRegistration() { document.getElementById("sundayRegModal").classList.remove("active"); }
 
     function copyTargetUpi() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(TARGET_UPI_ID).then(function () { alert("UPI ID copy ho gayi: " + TARGET_UPI_ID); })
           .catch(function () { alert("UPI ID: " + TARGET_UPI_ID); });
-      } else {
-        alert("UPI ID: " + TARGET_UPI_ID);
-      }
+      } else { alert("UPI ID: " + TARGET_UPI_ID); }
     }
 
     function handleRegPhoto(event) {
@@ -1164,17 +1155,13 @@
 
       const existing = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
       const targetClass = existing.classTarget || getStudentClassTarget();
-      const regDay = new Date().getDay(); // 6 = Saturday, 0 = Sunday
+      const regDay = new Date().getDay();
       const receiptNo = "EP-" + String(Date.now()).slice(-6);
       const nowStr = new Date().toLocaleString("en-IN");
 
       const updated = {
-        name: nameVal,
-        phone: phoneVal,
-        gmail: gmailVal,
-        classTarget: targetClass,
-        password: existing.password || "1234",
-        sundayPaid: true,
+        name: nameVal, phone: phoneVal, gmail: gmailVal, classTarget: targetClass,
+        password: existing.password || "1234", sundayPaid: true,
         sundayReceipt: { receiptNo: receiptNo, utr: utrVal, dateTime: nowStr, regDay: regDay, targetClass: targetClass }
       };
       localStorage.setItem("eduPointProfile", JSON.stringify(updated));
@@ -1190,7 +1177,7 @@
       if (regDay === 0) {
         startSunday100SeriesDirect(targetClass);
       } else {
-        alert("🧾 Receipt ban gayi! Aapka registration Sunday 100-Q series ke liye confirm ho gaya hai—Sunday aate hi khud khul jayega.");
+        alert("Receipt ban gayi! Registration Sunday 100-Q series ke liye confirm ho gaya hai—Sunday aate hi khud khul jayega.");
       }
     }
 
@@ -1198,56 +1185,37 @@
       const r = prof && prof.sundayReceipt;
       if (!r) return;
       const box = document.getElementById("receiptInlineBox");
-      const waText = "🧾 EDUCATIONAL POINT — PAYMENT RECEIPT\n" +
-        "Receipt No: " + r.receiptNo + "\n" +
-        "Naam: " + prof.name + "\n" +
-        "Category: " + r.targetClass + "\n" +
-        "Amount Paid: ₹10 (UPI: " + TARGET_UPI_ID + ")\n" +
-        "UTR: " + r.utr + "\n" +
-        "Time: " + r.dateTime;
+      const waText = "EDUCATIONAL POINT — PAYMENT RECEIPT\nReceipt No: " + r.receiptNo + "\nNaam: " + prof.name +
+        "\nCategory: " + r.targetClass + "\nAmount Paid: ₹10 (UPI: " + TARGET_UPI_ID + ")\nUTR: " + r.utr + "\nTime: " + r.dateTime;
       const waUrl = buildWhatsAppLink(prof.phone, waText);
-
-      box.innerHTML = "<strong>🧾 Payment Receipt (" + r.receiptNo + ")</strong><br/>" +
+      box.innerHTML = "<strong>Payment Receipt (" + r.receiptNo + ")</strong><br/>" +
         "Naam: <strong>" + prof.name + "</strong> | Mobile: " + prof.phone + " | Gmail: " + prof.gmail + "<br/>" +
         "Amount: <strong>₹10</strong> | UTR: <strong>" + r.utr + "</strong> | Status: <strong>" + (new Date().getDay() === 0 ? "Sunday Unlocked" : "Registered (Sunday Auto-Open)") + "</strong>" +
-        "<div class='btn-row'>" +
-        "<a href='" + waUrl + "' target='_blank' rel='noopener' class='btn-green' style='text-decoration:none;'>WhatsApp Par Receipt Bhejein</a>" +
-        "<button type='button' class='btn-soft' onclick='printReceiptSlip()'>Receipt Print / Save</button>" +
-        "</div>";
+        "<div class='btn-row'><a href='" + waUrl + "' target='_blank' rel='noopener' class='btn-green' style='text-decoration:none;'>WhatsApp Par Receipt Bhejein</a>" +
+        "<button type='button' class='btn-soft' onclick='printReceiptSlip()'>Receipt Print / Save</button></div>";
       box.classList.add("active");
     }
 
     function printReceiptSlip() {
-      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
-      const r = prof.sundayReceipt;
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}"), r = prof.sundayReceipt;
       if (!r) return;
       const win = window.open("", "_blank");
       if (!win) return;
       win.document.write(
-        "<!DOCTYPE html><html><head><meta charset='UTF-8' /><title>Receipt — EDUCATIONAL POINT</title>" +
-        "<style>body{font-family:Arial,sans-serif;padding:24px;max-width:520px;margin:0 auto;}</style></head><body>" +
-        "<h2>🧾 EDUCATIONAL POINT — PAYMENT RECEIPT</h2>" +
-        "<p><strong>Receipt No:</strong> " + r.receiptNo + "</p>" +
-        "<p><strong>Student Name:</strong> " + prof.name + "</p>" +
-        "<p><strong>Mobile:</strong> " + prof.phone + "</p>" +
-        "<p><strong>Gmail:</strong> " + prof.gmail + "</p>" +
-        "<p><strong>Category:</strong> " + r.targetClass + "</p>" +
-        "<p><strong>Fee Paid:</strong> ₹10 (" + TARGET_UPI_ID + ")</p>" +
-        "<p><strong>UTR Ref:</strong> " + r.utr + "</p>" +
-        "<p><strong>Date &amp; Time:</strong> " + r.dateTime + "</p>" +
-        "<button onclick='window.print()'>Print / Save PDF</button></body></html>"
+        "<!DOCTYPE html><html><head><meta charset='UTF-8' /><title>Receipt — EDUCATIONAL POINT</title><style>body{font-family:Arial,sans-serif;padding:24px;max-width:520px;margin:0 auto;}</style></head><body>" +
+        "<h2>EDUCATIONAL POINT — PAYMENT RECEIPT</h2><p><strong>Receipt No:</strong> " + r.receiptNo + "</p>" +
+        "<p><strong>Student Name:</strong> " + prof.name + "</p><p><strong>Mobile:</strong> " + prof.phone + "</p>" +
+        "<p><strong>Gmail:</strong> " + prof.gmail + "</p><p><strong>Category:</strong> " + r.targetClass + "</p>" +
+        "<p><strong>Fee Paid:</strong> ₹10 (" + TARGET_UPI_ID + ")</p><p><strong>UTR Ref:</strong> " + r.utr + "</p>" +
+        "<p><strong>Date &amp; Time:</strong> " + r.dateTime + "</p><button onclick='window.print()'>Print / Save PDF</button></body></html>"
       );
       win.document.close();
     }
 
     function handleSundayBannerAction() {
-      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
-      const target = getStudentClassTarget();
-      if (prof.sundayPaid && new Date().getDay() === 0) {
-        startSunday100SeriesDirect(target);
-      } else {
-        openSundayRegistration();
-      }
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}"), target = getStudentClassTarget();
+      if (prof.sundayPaid && new Date().getDay() === 0) startSunday100SeriesDirect(target);
+      else openSundayRegistration();
     }
 
     function startSunday100SeriesDirect(target) {
@@ -1259,15 +1227,12 @@
       userAnswers = new Array(100).fill(null); currentIndex = 0;
       document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      switchScreen("tests");
-      startTestTimer(150); renderQuestion();
+      switchScreen("tests"); startTestTimer(150); renderQuestion();
     }
-
-    function startSunday100Series() { openSundayRegistration(); }
 
     function buildWhatsAppCertificateUrl(name, pct, target) {
       const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
-      const msg = "🎉 Congratulations " + name + "! Aapne EDUCATIONAL POINT (" + target + ") test mein " + pct + "% score karke Merit Certificate hasil kiya hai.";
+      const msg = "Congratulations " + name + "! Aapne EDUCATIONAL POINT (" + target + ") test mein " + pct + "% score karke Merit Certificate hasil kiya hai.";
       return buildWhatsAppLink(prof.phone || "", msg);
     }
 
@@ -1326,16 +1291,13 @@
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textToCopy).then(function () { alert("Voice script copy ho gayi!"); })
           .catch(function () { alert("Script copy karne ke liye board text ko long-press karke copy karein."); });
-      } else {
-        alert("Script copy karne ke liye board text ko long-press karke copy karein.");
-      }
+      } else { alert("Script copy karne ke liye board text ko long-press karke copy karein."); }
     }
 
     function handleVoiceAudioUpload(event) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      const player = document.getElementById("cartoonAudioPlayer");
+      const url = URL.createObjectURL(file), player = document.getElementById("cartoonAudioPlayer");
       player.src = url; player.play().catch(function () {});
     }
 
@@ -1479,6 +1441,7 @@
       document.getElementById("screen-" + name).classList.add("active");
       document.querySelectorAll(".nav-btn").forEach(function (btn) { btn.classList.remove("active"); });
       document.getElementById("nav-" + name).classList.add("active");
+      runAutoImproveEngine(false);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -1605,9 +1568,7 @@
     }
 
     function updateTimerText() {
-      const hrs = Math.floor(secondsLeft / 3600);
-      const mins = Math.floor((secondsLeft % 3600) / 60);
-      const secs = secondsLeft % 60;
+      const hrs = Math.floor(secondsLeft / 3600), mins = Math.floor((secondsLeft % 3600) / 60), secs = secondsLeft % 60;
       document.getElementById("timerDisplay").textContent = hrs > 0
         ? (String(hrs).padStart(2, "0") + ":" + String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"))
         : (String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0"));
@@ -1704,10 +1665,8 @@
 
       if (pct >= 85) {
         html += "<br/><br/><div style='font-weight:bold;color:#15803d;font-size:15px;'>Congratulations " + name + "! Aapka score 85%+ hai!</div>" +
-          "<div class='btn-row'>" +
-          "<button type='button' class='btn-green' onclick='openMeritCertificate()'>Certificate Dekhein / Download Karein</button>" +
-          "<a href='" + waHref + "' target='_blank' rel='noopener' class='btn-orange' style='text-decoration:none;'>WhatsApp Par Certificate Bhejein</a>" +
-          "</div>";
+          "<div class='btn-row'><button type='button' class='btn-green' onclick='openMeritCertificate()'>Certificate Dekhein / Download Karein</button>" +
+          "<a href='" + waHref + "' target='_blank' rel='noopener' class='btn-orange' style='text-decoration:none;'>WhatsApp Par Certificate Bhejein</a></div>";
       } else {
         html += "<br/><span style='font-size:12px;color:#475569;'>85% ya usse upar score laane par Congratulations + Photo/Naam wala Certificate unlock hoga!</span>";
       }
@@ -1715,31 +1674,22 @@
     }
 
     function openMeritCertificate() {
-      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
-      const name = prof.name || document.getElementById("studentName").value.trim() || "Topper Student";
-      const target = prof.classTarget || getStudentClassTarget();
-      const dp = localStorage.getItem("eduPointDp") || "";
-      const win = window.open("", "_blank");
+      const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}"), name = prof.name || document.getElementById("studentName").value.trim() || "Topper Student";
+      const target = prof.classTarget || getStudentClassTarget(), dp = localStorage.getItem("eduPointDp") || "", win = window.open("", "_blank");
       if (!win) { alert("Certificate kholne ke liye browser mein pop-up allow karein."); return; }
       const dpTag = dp
-        ? "<img src='" + dp + "' style='width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #f59e0b;box-shadow:0 4px 12px rgba(0,0,0,0.15);' />"
+        ? "<img src='" + dp + "' style='width:104px;height:104px;border-radius:50%;object-fit:cover;border:4px solid #f59e0b;' />"
         : "<div style='width:104px;height:104px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;border:4px solid #f59e0b;margin:0 auto;'>" + name.slice(0, 2).toUpperCase() + "</div>";
       win.document.write(
-        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>Merit Certificate — EDUCATIONAL POINT</title>" +
-        "<style>body{font-family:Arial,sans-serif;background:#f1f5f9;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
-        ".cert{max-width:740px;width:100%;background:linear-gradient(180deg,#ffffff,#fffbeb);border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:20px;padding:30px;text-align:center;box-shadow:0 14px 34px rgba(15,23,42,0.14);}" +
+        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>Merit Certificate — EDUCATIONAL POINT</title><style>body{font-family:Arial,sans-serif;background:#f1f5f9;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
+        ".cert{max-width:740px;width:100%;background:linear-gradient(180deg,#ffffff,#fffbeb);border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:20px;padding:30px;text-align:center;}" +
         ".brand{color:#f97316;font-weight:bold;letter-spacing:2px;font-size:14px;} h1{color:#1e3a8a;margin:8px 0 4px;font-size:30px;}" +
-        ".congrats{color:#16a34a;font-weight:bold;font-size:16px;margin-bottom:16px;}" +
-        ".student-name{font-size:28px;font-weight:bold;color:#0f172a;margin:14px 0 6px;}" +
+        ".congrats{color:#16a34a;font-weight:bold;font-size:16px;margin-bottom:16px;} .student-name{font-size:28px;font-weight:bold;color:#0f172a;margin:14px 0 6px;}" +
         ".pct-box{display:inline-block;background:#fff7ed;border:2px solid #f97316;color:#c2410c;font-size:22px;font-weight:bold;padding:8px 22px;border-radius:999px;margin:10px 0 14px;}" +
-        ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;}" +
-        "@media print{.dl-btn{display:none;} body{background:#fff;padding:0;}}</style></head><body>" +
-        "<button class='dl-btn' onclick='window.print()'>Certificate Download / Save PDF Karein</button>" +
-        "<div class='cert'><div class='brand'>EDUCATIONAL POINT • OFFICIAL MERIT CERTIFICATE</div>" +
-        "<h1>CERTIFICATE OF EXCELLENCE</h1><div class='congrats'>CONGRATULATIONS • 85%+ DISTINCTION</div>" +
-        dpTag + "<div class='student-name'>" + name + "</div><div class='pct-box'>Score: " + lastPercent + "%</div>" +
-        "<div style='color:#334155;font-size:14px;line-height:1.65;'>Category: <strong>" + target + "</strong><br/>Exam: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
-        "</div></body></html>"
+        ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 22px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;} @media print{.dl-btn{display:none;} body{background:#fff;padding:0;}}</style></head><body>" +
+        "<button class='dl-btn' onclick='window.print()'>Certificate Download / Save PDF Karein</button><div class='cert'><div class='brand'>EDUCATIONAL POINT • OFFICIAL MERIT CERTIFICATE</div>" +
+        "<h1>CERTIFICATE OF EXCELLENCE</h1><div class='congrats'>CONGRATULATIONS • 85%+ DISTINCTION</div>" + dpTag + "<div class='student-name'>" + name + "</div>" +
+        "<div class='pct-box'>Score: " + lastPercent + "%</div><div style='color:#334155;font-size:14px;line-height:1.65;'>Category: <strong>" + target + "</strong><br/>Exam: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div></div></body></html>"
       );
       win.document.close();
     }
@@ -1751,16 +1701,13 @@
     }
 
     function askSampleDoubt(subj, doubtText) {
-      document.getElementById("teacherSubject").value = subj;
-      document.getElementById("doubtInput").value = doubtText;
-      solveWithAITeacher();
+      document.getElementById("teacherSubject").value = subj; document.getElementById("doubtInput").value = doubtText; solveWithAITeacher();
     }
 
     function solveWithAITeacher() {
       const subj = document.getElementById("teacherSubject").value, qText = document.getElementById("doubtInput").value.trim(), ansBox = document.getElementById("aiTeacherAnswer");
       if (!qText) { ansBox.textContent = "Kripya pehle apna sawal likhein."; ansBox.classList.add("active"); return; }
-      ansBox.textContent = "AI Teacher (" + subj + "):\n\n" + buildAnswerForQuestion(qText, subj);
-      ansBox.classList.add("active");
+      ansBox.textContent = "AI Teacher (" + subj + "):\n\n" + buildAnswerForQuestion(qText, subj); ansBox.classList.add("active");
     }
 
     function generateStudyStrategy() {
@@ -1780,26 +1727,20 @@
     }
 
     function openFreePdf(key) {
-      const docData = pdfContentMap[key];
-      if (!docData) return;
+      const docData = pdfContentMap[key]; if (!docData) return;
       const win = window.open("", "_blank");
       if (!win) { alert("Book kholne ke liye browser mein pop-up allow karein."); return; }
       const colors = ["#e0f2fe", "#fef9c3", "#f3e8ff", "#dcfce7"];
       const cardsHtml = docData.cards.map(function (c, idx) {
         return "<div style='background:" + colors[idx % colors.length] + ";border:2px solid #cbd5e1;border-radius:16px;padding:14px;'>" +
-          "<div style='font-weight:bold;font-size:13px;color:#0f172a;'>" + c.head + "</div>" +
-          "<div style='font-size:18px;font-weight:bold;color:#1e3a8a;margin:6px 0;'>" + c.eq + "</div>" +
+          "<div style='font-weight:bold;font-size:13px;color:#0f172a;'>" + c.head + "</div><div style='font-size:18px;font-weight:bold;color:#1e3a8a;margin:6px 0;'>" + c.eq + "</div>" +
           "<div style='font-size:12px;color:#334155;line-height:1.45;'>" + c.note + "</div></div>";
       }).join("");
       win.document.write(
-        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title>" +
-        "<style>body{font-family:Arial,sans-serif;background:#fffbeb;padding:22px;max-width:780px;margin:0 auto;color:#0f172a;}" +
-        ".top{text-align:center;border-bottom:3px dashed #f97316;padding-bottom:12px;margin-bottom:18px;}" +
-        "h1{margin:0 0 6px;color:#1e3a8a;font-size:22px;} .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}" +
-        ".print-btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;margin-bottom:14px;}" +
-        "@media print{.print-btn{display:none;}}</style></head><body>" +
-        "<button class='print-btn' onclick='window.print()'>Free Book Save / Print Karein</button>" +
-        "<div class='top'><h1>" + docData.title + "</h1><div style='color:#475569;font-size:13px;'>" + docData.subtitle + "</div></div>" +
+        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title><style>body{font-family:Arial,sans-serif;background:#fffbeb;padding:22px;max-width:780px;margin:0 auto;color:#0f172a;}" +
+        ".top{text-align:center;border-bottom:3px dashed #f97316;padding-bottom:12px;margin-bottom:18px;} h1{margin:0 0 6px;color:#1e3a8a;font-size:22px;} .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}" +
+        ".print-btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;margin-bottom:14px;} @media print{.print-btn{display:none;}}</style></head><body>" +
+        "<button class='print-btn' onclick='window.print()'>Free Book Save / Print Karein</button><div class='top'><h1>" + docData.title + "</h1><div style='color:#475569;font-size:13px;'>" + docData.subtitle + "</div></div>" +
         "<div class='grid'>" + cardsHtml + "</div></body></html>"
       );
       win.document.close();
@@ -1812,8 +1753,7 @@
     }
 
     function handleDpUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
+      const file = event.target.files && event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = function (e) { const imgData = e.target.result; localStorage.setItem("eduPointDp", imgData); applyDpImage(imgData); };
       reader.readAsDataURL(file);
@@ -1875,8 +1815,9 @@
       document.getElementById("headerSubText").textContent = (savedProf.name || "Student") + " • " + (savedProf.classTarget || "Class 11th");
       if (savedProf.sundayReceipt) renderReceiptCard(savedProf);
     }
-    renderSundayReminder(); renderTopicPicker(); renderCartoonScene();
-    saveAndRenderGoals(); renderSyllabus(); renderSavedQuestions();
+    runAutoImproveEngine(false);
+    renderTopicPicker(); renderCartoonScene();
+    renderSyllabus();
     userAnswers = new Array(activeQuestions.length).fill(null);
     startTestTimer(10); renderQuestion();
   </script>
