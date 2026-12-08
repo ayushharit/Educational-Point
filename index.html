@@ -17,14 +17,23 @@
       --brand-green: #16a34a;
       --brand-red: #dc2626;
     }
+    body.dark-theme {
+      --bg-app: #0b1120;
+      --bg-card: #111827;
+      --bg-soft: #1e293b;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: "Noto Sans Devanagari", Arial, sans-serif;
       background: var(--bg-app);
       color: var(--text-main);
-      padding: 12px 12px 86px;
+      padding: 12px 12px 92px;
       min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
     .container { max-width: 620px; margin: 0 auto; }
 
@@ -37,7 +46,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
       box-shadow: 0 6px 18px rgba(29, 78, 216, 0.18);
     }
     .rwa-brand-row { display: flex; align-items: center; gap: 10px; }
@@ -49,13 +59,19 @@
       border: 2px solid #fed7aa; flex-shrink: 0;
     }
     .header-dp img { width: 100%; height: 100%; object-fit: cover; }
-    .rwa-header h1 { margin: 0; font-size: 19px; }
-    .rwa-header p { margin: 2px 0 0; font-size: 12px; color: #ffedd5; }
+    .rwa-header h1 { margin: 0; font-size: 18px; }
+    .rwa-header p { margin: 2px 0 0; font-size: 11px; color: #ffedd5; }
+    .header-right-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .streak-chip {
       background: #fff7ed; color: #c2410c;
       font-weight: bold; font-size: 11px;
-      padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+      padding: 5px 9px; border-radius: 999px; white-space: nowrap;
       border: 1px solid #fdba74;
+    }
+    .theme-toggle-btn {
+      background: #ffffff; color: #0f172a; border: none;
+      border-radius: 999px; padding: 5px 10px; font-size: 11px;
+      font-weight: bold; cursor: pointer;
     }
 
     .sunday-alert-banner {
@@ -65,6 +81,9 @@
       padding: 12px 14px;
       margin-bottom: 12px;
     }
+    body.dark-theme .sunday-alert-banner {
+      background: linear-gradient(135deg, #1e293b, #172554);
+    }
     .sunday-alert-top {
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
       margin-bottom: 6px;
@@ -73,7 +92,7 @@
       background: var(--brand-orange); color: #ffffff;
       font-size: 10px; font-weight: bold; padding: 3px 9px; border-radius: 999px;
     }
-    .sunday-alert-text { font-size: 13px; color: #0f172a; line-height: 1.5; }
+    .sunday-alert-text { font-size: 13px; color: var(--text-main); line-height: 1.5; }
 
     .cat-tab-bar {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
@@ -101,7 +120,7 @@
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
     }
     .card-title {
-      margin: 0 0 6px; font-size: 17px; color: #0f172a;
+      margin: 0 0 6px; font-size: 17px; color: var(--text-main);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .tag-pill {
@@ -114,11 +133,8 @@
     .input-group label { display: block; font-size: 12px; font-weight: bold; color: var(--text-sub); margin-bottom: 4px; }
     .field-input, .field-select, .field-textarea {
       width: 100%; padding: 11px 12px; border-radius: 10px;
-      border: 1.5px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      border: 1.5px solid #cbd5e1; background: var(--bg-soft); color: var(--text-main);
       font-size: 14px; font-family: inherit;
-    }
-    .field-input:focus, .field-select:focus, .field-textarea:focus {
-      outline: none; border-color: var(--brand-blue);
     }
     .field-textarea { min-height: 76px; resize: vertical; }
 
@@ -142,7 +158,7 @@
 
     .topic-picker-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
     .topic-check-btn {
-      background: var(--bg-soft); color: #0f172a; border: 1.5px solid #cbd5e1;
+      background: var(--bg-soft); color: var(--text-main); border: 1.5px solid #cbd5e1;
       border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: bold; cursor: pointer;
     }
     .topic-check-btn.selected {
@@ -161,10 +177,14 @@
       background: linear-gradient(180deg, #eff6ff 0%, #fff7ed 100%);
       border: 2px solid #93c5fd; border-radius: 16px; padding: 14px; margin-top: 8px;
     }
+    body.dark-theme .cartoon-stage {
+      background: linear-gradient(180deg, #0f172a 0%, #172554 100%);
+    }
     .cartoon-top {
       display: flex; justify-content: space-between; align-items: center;
       font-size: 11px; font-weight: bold; color: #1e3a8a; margin-bottom: 10px;
     }
+    body.dark-theme .cartoon-top { color: #93c5fd; }
     .cartoon-live-badge {
       background: #dc2626; color: #ffffff; padding: 2px 8px; border-radius: 999px; font-size: 10px;
     }
@@ -177,9 +197,24 @@
       border-radius: 12px; padding: 13px; font-size: 13px; line-height: 1.6;
     }
     .chalk-title { color: #fde047; font-weight: bold; margin-bottom: 5px; font-size: 13px; }
-    .voice-note-bar {
-      font-size: 11px; color: #475569; margin-top: 8px;
+    .voice-note-bar { font-size: 11px; color: var(--text-sub); margin-top: 8px; }
+
+    /* Sample-style Animated Formula & PDF Cards */
+    .sample-showcase-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 10px 0 12px;
     }
+    .mini-formula-card {
+      border-radius: 14px; padding: 11px; color: #0f172a;
+      border: 1.5px solid rgba(15, 23, 42, 0.12);
+      animation: cartoonBounce 3s ease-in-out infinite;
+    }
+    .mini-formula-card:nth-child(1) { background: #e0f2fe; }
+    .mini-formula-card:nth-child(2) { background: #fef9c3; }
+    .mini-formula-card:nth-child(3) { background: #f3e8ff; }
+    .mini-formula-card:nth-child(4) { background: #dcfce7; }
+    .mini-fc-head { font-size: 12px; font-weight: bold; margin-bottom: 4px; }
+    .mini-fc-eq { font-size: 15px; font-weight: bold; color: #1e3a8a; margin: 4px 0; }
+    .mini-fc-sub { font-size: 11px; color: #334155; }
 
     .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-tile {
@@ -198,10 +233,10 @@
       background: #fef2f2; color: #b91c1c; border: 1px solid #fca5a5;
       font-weight: bold; font-size: 13px; padding: 4px 10px; border-radius: 8px;
     }
-    .quiz-q { font-size: 15px; font-weight: bold; line-height: 1.5; margin: 10px 0; color: #0f172a; }
+    .quiz-q { font-size: 15px; font-weight: bold; line-height: 1.5; margin: 10px 0; color: var(--text-main); }
     .opt-btn {
       display: block; width: 100%; text-align: left; background: var(--bg-soft);
-      color: #0f172a; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      color: var(--text-main); border: 1.5px solid #cbd5e1; border-radius: 10px;
       padding: 11px 12px; margin-bottom: 8px; font-size: 14px; cursor: pointer;
     }
     .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: bold; }
@@ -209,10 +244,10 @@
 
     .palette-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin-top: 10px; }
     .pal-btn {
-      background: var(--bg-soft); color: #334155; border: 1px solid #cbd5e1;
+      background: var(--bg-soft); color: var(--text-main); border: 1px solid #cbd5e1;
       border-radius: 6px; padding: 6px 0; font-size: 11px; font-weight: bold; cursor: pointer;
     }
-    .pal-btn.current { border-color: var(--brand-blue); color: var(--brand-blue); background: #eff6ff; }
+    .pal-btn.current { border-color: var(--brand-blue); color: var(--brand-blue); }
     .pal-btn.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
     .pal-btn.bad { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 
@@ -223,9 +258,9 @@
     .result-box.active { display: block; }
 
     .answer-box {
-      display: none; background: #f8fafc; border-left: 4px solid var(--brand-blue);
+      display: none; background: var(--bg-soft); border-left: 4px solid var(--brand-blue);
       border-radius: 10px; padding: 12px; margin-top: 10px; font-size: 13px;
-      line-height: 1.6; white-space: pre-line; color: #0f172a; border-top: 1px solid #e2e8f0;
+      line-height: 1.6; white-space: pre-line; color: var(--text-main); border-top: 1px solid var(--border-light);
     }
     .answer-box.active { display: block; }
 
@@ -248,18 +283,37 @@
 
     .otp-box {
       display: none; background: #fff7ed; border: 1.5px solid #fdba74;
-      border-radius: 12px; padding: 12px; margin-top: 10px;
+      color: #0f172a; border-radius: 12px; padding: 12px; margin-top: 10px;
     }
     .otp-box.active { display: block; }
 
+    /* Movable Cute Teacher Assistant + Mic Widget */
+    .floating-teacher-orb {
+      position: fixed; right: 14px; bottom: 72px; z-index: 1001;
+      background: linear-gradient(135deg, #f97316, #1d4ed8);
+      color: #ffffff; border: 2px solid #ffffff; border-radius: 999px;
+      padding: 8px 12px; display: flex; align-items: center; gap: 6px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
+      cursor: grab; user-select: none; touch-action: none;
+      font-weight: bold; font-size: 12px;
+    }
+    .assistant-modal {
+      display: none; position: fixed; left: 12px; right: 12px; bottom: 132px;
+      max-width: 580px; margin: 0 auto; z-index: 1002;
+      background: var(--bg-card); color: var(--text-main);
+      border: 2px solid var(--brand-orange); border-radius: 16px;
+      padding: 14px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.3);
+    }
+    .assistant-modal.active { display: block; }
+
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: #ffffff; border-top: 1px solid var(--border-light);
+      background: var(--bg-card); border-top: 1px solid var(--border-light);
       display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 2px; z-index: 999;
       box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
     }
     .nav-btn {
-      background: transparent; border: none; color: #64748b;
+      background: transparent; border: none; color: var(--text-sub);
       font-size: 10px; font-weight: bold; padding: 5px 1px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
@@ -276,7 +330,10 @@
           <p id="headerSubText">11th • 12th • BA/B.Sc • Competition</p>
         </div>
       </div>
-      <div class="streak-chip" id="streakBadge">Streak: 1 Din</div>
+      <div class="header-right-tools">
+        <button type="button" class="theme-toggle-btn" id="themeBtn" onclick="toggleDayDarkTheme()">Dark Mode</button>
+        <div class="streak-chip" id="streakBadge">Streak: 1 Din</div>
+      </div>
     </div>
 
     <div class="sunday-alert-banner" id="sundaySeriesBanner">
@@ -309,6 +366,7 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn-orange" onclick="switchScreen('cartoon')">2D Cartoon Video Tab Kholein →</button>
+          <button type="button" class="btn-green" onclick="switchScreen('pdfs')">Animated PDFs Kholein →</button>
         </div>
       </div>
 
@@ -362,7 +420,7 @@
         </div>
         <button type="button" class="btn-primary" onclick="addStudyGoal()">Goal Add Karein</button>
         <div class="progress-track"><div class="progress-fill" id="goalProgressBar"></div></div>
-        <div style="font-size:12px; color:#475569; margin-top:6px;" id="goalSummaryText">0 / 0 Goals Poore Huye (0%)</div>
+        <div style="font-size:12px; color:var(--text-sub); margin-top:6px;" id="goalSummaryText">0 / 0 Goals Poore Huye (0%)</div>
         <div id="goalsList"></div>
       </div>
 
@@ -426,8 +484,8 @@
               <line x1="26" y1="45" x2="12" y2="55" stroke="#fde68a" stroke-width="5" stroke-linecap="round" />
             </svg>
             <div>
-              <div style="font-weight:bold; color:#1e3a8a; font-size:14px;" id="cartoonTitle"></div>
-              <div style="font-size:12px; color:#475569; margin-top:2px;" id="cartoonSubjectTag"></div>
+              <div style="font-weight:bold; color:#1d4ed8; font-size:14px;" id="cartoonTitle"></div>
+              <div style="font-size:12px; color:var(--text-sub); margin-top:2px;" id="cartoonSubjectTag"></div>
             </div>
           </div>
           <div class="chalkboard-box">
@@ -464,20 +522,20 @@
       <div class="card" id="quizBox">
         <div class="test-bar">
           <div>
-            <div style="font-weight:bold; color:#1e3a8a; font-size:14px;" id="quizCategoryLabel">Class 11th Test</div>
-            <div style="font-size:12px; color:#64748b;" id="quizMeta">Sawal 1 / 4</div>
+            <div style="font-weight:bold; color:var(--brand-blue); font-size:14px;" id="quizCategoryLabel">Class 11th Test</div>
+            <div style="font-size:12px; color:var(--text-sub);" id="quizMeta">Sawal 1 / 4</div>
           </div>
           <div class="timer-pill" id="timerDisplay">10:00</div>
         </div>
 
-        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#334155; margin-bottom:8px;">
+        <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-sub); margin-bottom:8px;">
           <input type="checkbox" id="negMarkToggle" onchange="recalculateNetScore()" />
           <span>Negative Marking (-0.25 galat jawab par) chalu rakhein</span>
         </label>
 
         <p class="quiz-q" id="quizQuestion"></p>
         <div id="quizOptions"></div>
-        <div style="font-size:14px; font-weight:bold; color:#1d4ed8; margin-top:6px;" id="quizScore">Net Score: 0</div>
+        <div style="font-size:14px; font-weight:bold; color:var(--brand-blue); margin-top:6px;" id="quizScore">Net Score: 0</div>
 
         <div class="btn-row">
           <button type="button" class="btn-green" onclick="nextQuestion()">Agla Sawal →</button>
@@ -487,7 +545,7 @@
         </div>
 
         <div class="result-box" id="resultSummaryBox"></div>
-        <div style="font-size:12px; color:#64748b; margin-top:10px;">Question Palette:</div>
+        <div style="font-size:12px; color:var(--text-sub); margin-top:10px;">Question Palette:</div>
         <div class="palette-grid" id="questionPalette"></div>
       </div>
 
@@ -502,7 +560,7 @@
     <div class="screen" id="screen-ai">
       <div class="card">
         <h3 class="card-title"><span>Hindi AI Teacher (All Subjects Doubt Solver)</span></h3>
-        <p class="card-sub">Kisi bhi subject (11th, 12th, BA, B.Sc ya Competition) ka sawal Hindi mein likhein aur step-by-step samjhein.</p>
+        <p class="card-sub">Kisi bhi subject ka sawal Hindi mein likhein ya Mic se bol kar poochhein aur step-by-step samjhein.</p>
         <div class="input-group">
           <label for="teacherSubject">Subject Chunein</label>
           <select id="teacherSubject" class="field-select">
@@ -511,13 +569,16 @@
             <option value="Mathematics">Mathematics</option>
             <option value="Biology (Botany/Zoology)">Biology (Botany / Zoology)</option>
             <option value="History & Polity">History &amp; Polity</option>
-            <option value="Hindi & Geography">Hindi &amp; Geography</option>
+            <option value="Hindi & English">Hindi &amp; English</option>
           </select>
         </div>
         <div class="input-group">
-          <textarea id="doubtInput" class="field-textarea" placeholder="Apna sawal Hindi mein likhein..."></textarea>
+          <textarea id="doubtInput" class="field-textarea" placeholder="Apna sawal Hindi mein likhein ya Mic se bolein..."></textarea>
         </div>
-        <button type="button" class="btn-primary" onclick="solveWithAITeacher()">AI Teacher Se Hindi Mein Samjhein</button>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" style="flex:1;" onclick="solveWithAITeacher()">AI Teacher Se Hindi Mein Samjhein</button>
+          <button type="button" class="btn-orange" onclick="startMicForInput('doubtInput')">🎤 Mic Se Bolein</button>
+        </div>
         <div class="btn-row">
           <button type="button" class="btn-soft" onclick="askSampleDoubt('Physics', 'Om ka niyam (Ohm Law) aur pratirodh samjhaiye')">Ohm's Law</button>
           <button type="button" class="btn-soft" onclick="askSampleDoubt('Mathematics', 'Avkalan (Derivative) aur samakalan (Integration) mein kya antar hai?')">Calculus Basics</button>
@@ -531,20 +592,17 @@
         <div class="input-group">
           <label for="coachSubject">Kaun Sa Subject Padhna Hai?</label>
           <select id="coachSubject" class="field-select">
-            <option value="BA / B.Sc Degree Subjects & Units">BA / B.Sc Degree Subjects &amp; Units</option>
+            <option value="Physics, Chemistry & Maths Formulas & Derivations">Physics, Chemistry &amp; Maths Formulas &amp; Derivations</option>
+            <option value="Hindi, English & BA/B.Sc Degree Subjects">Hindi, English &amp; BA/B.Sc Degree Subjects</option>
             <option value="GS (Polity, History, Geography, Science)">GS (Polity, History, Geography, Science)</option>
-            <option value="Physics (Class 11 & 12 / B.Sc / JEE / NEET)">Physics (Class 11 &amp; 12 / B.Sc / JEE / NEET)</option>
-            <option value="Mathematics (Class 11 & 12 / B.Sc / JEE)">Mathematics (Class 11 &amp; 12 / B.Sc / JEE)</option>
-            <option value="Chemistry & Biology">Chemistry &amp; Biology</option>
           </select>
         </div>
         <div class="input-group">
           <label for="coachExamGoal">Aapka Target Kya Hai?</label>
           <select id="coachExamGoal" class="field-select">
-            <option value="BA / B.Sc Semester & Annual Exam">BA / B.Sc Semester &amp; Annual Exam</option>
             <option value="Class 11th / 12th Board Exam">Class 11th / 12th Board Exam</option>
-            <option value="JEE / NEET Entrance Exam">JEE / NEET Entrance Exam</option>
-            <option value="All Competitive Exams (SSC / UPSSSC / Railway)">All Competitive Exams (SSC / UPSSSC / Railway)</option>
+            <option value="BA / B.Sc Semester & Annual Exam">BA / B.Sc Semester &amp; Annual Exam</option>
+            <option value="All Competitive Exams (SSC / UPSSSC / Railway / JEE / NEET)">All Competitive Exams (SSC / UPSSSC / Railway / JEE / NEET)</option>
           </select>
         </div>
         <button type="button" class="btn-orange" style="width:100%;" onclick="generateStudyStrategy()">AI Se Poora Study Plan Jaanein</button>
@@ -552,49 +610,77 @@
       </div>
     </div>
 
-    <!-- SCREEN 5: FREE PDF LIBRARY -->
+    <!-- SCREEN 5: UNIQUE ANIMATED FREE PDF LIBRARY (DERIVATIONS, NIYAM, SUBJECTS & COMPETITION) -->
     <div class="screen" id="screen-pdfs">
       <div class="card">
-        <h3 class="card-title"><span>Free PDF Library (100% Free)</span><span class="tag-pill">FREE PDFs</span></h3>
-        <p class="card-sub">JEE, NEET, All Competitions ke important questions aur Class 11th–12th ke notes + formulas free PDF mein kholein.</p>
-        <div class="input-group">
-          <input type="text" id="pdfSearchInput" class="field-input" oninput="filterPdfCards()" placeholder="Search karein: JEE, NEET, SSC, Class 12, Formula..." />
+        <h3 class="card-title">
+          <span>Unique Animated Free PDFs</span>
+          <span class="tag-pill">DERIVATIONS • NIYAM • ALL SUBJECTS</span>
+        </h3>
+        <p class="card-sub">Boring notes nahi—sample ki tarah colorful animated card style mein derivations, niyam, sabhi subjects aur competition PDFs bilkul FREE kholein[span_2](start_span)[span_2](end_span).</p>
+
+        <div class="sample-showcase-grid">
+          <div class="mini-formula-card">
+            <div class="mini-fc-head">Newton 2nd Law</div>
+            <div class="mini-fc-eq">F = m × a</div>
+            <div class="mini-fc-sub">Force = Mass × Acceleration</div>
+          </div>
+          <div class="mini-formula-card">
+            <div class="mini-fc-head">Ohm's Law</div>
+            <div class="mini-fc-eq">V = I × R</div>
+            <div class="mini-fc-sub">Voltage = Current × Resistance</div>
+          </div>
+          <div class="mini-formula-card">
+            <div class="mini-fc-head">Calculus Rule</div>
+            <div class="mini-fc-eq">d/dx(xⁿ)=nxⁿ⁻¹</div>
+            <div class="mini-fc-sub">Derivative Power Rule</div>
+          </div>
+          <div class="mini-formula-card">
+            <div class="mini-fc-head">Kinetic Energy</div>
+            <div class="mini-fc-eq">KE = ½ mv²</div>
+            <div class="mini-fc-sub">Energy of Motion</div>
+          </div>
         </div>
+
+        <div class="input-group">
+          <input type="text" id="pdfSearchInput" class="field-input" oninput="filterPdfCards()" placeholder="Search karein: derivations, niyam, chemistry, hindi, english, math, physics, competition..." />
+        </div>
+
         <div id="pdfLibraryList">
-          <div class="list-row pdf-card-item" data-search="jee important questions physics chemistry maths">
+          <div class="list-row pdf-card-item" data-search="derivations niyam laws formulas physics chemistry maths">
             <div>
-              <span class="tag-pill">FREE • JEE QUESTIONS PDF</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">JEE — Important Questions Free PDF</div>
-              <div style="font-size:12px; color:#475569;">Physics, Chemistry &amp; Maths High-Weightage Questions</div>
+              <span class="tag-pill">FREE • ALL DERIVATIONS &amp; NIYAM</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">All Derivations &amp; Important Niyam (Laws) — Free PDF</div>
+              <div style="font-size:12px; color:var(--text-sub);">Ohm's Law, Gauss/Kirchhoff, Calculus Rules &amp; Step Derivations</div>
             </div>
-            <button type="button" class="btn-green" onclick="openFreePdf('jee_questions')">Open PDF</button>
+            <button type="button" class="btn-green" onclick="openFreePdf('derivations_niyam')">Open PDF</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="neet important questions biology physics chemistry">
+          <div class="list-row pdf-card-item" data-search="physics chemistry maths formulas notes quick revision">
             <div>
-              <span class="tag-pill">FREE • NEET QUESTIONS PDF</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">NEET — Important Questions Free PDF</div>
-              <div style="font-size:12px; color:#475569;">NCERT Biology, Physics &amp; Chemistry Most Expected MCQs</div>
+              <span class="tag-pill">FREE • PHYSICS, CHEM &amp; MATHS</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">Physics, Chemistry &amp; Maths — Quick Formulas &amp; Notes PDF</div>
+              <div style="font-size:12px; color:var(--text-sub);">Sample Card Style Formulas, Mole/Reactions &amp; Identities[span_3](start_span)[span_3](end_span)</div>
             </div>
-            <button type="button" class="btn-green" onclick="openFreePdf('neet_questions')">Open PDF</button>
+            <button type="button" class="btn-green" onclick="openFreePdf('pcm_formulas_notes')">Open PDF</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="all competition ssc upsssc railway gs gk aptitude important questions">
+          <div class="list-row pdf-card-item" data-search="hindi english grammar vyakaran sahitya notes">
             <div>
-              <span class="tag-pill">FREE • ALL COMPETITION PDF</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">All Competitive Exams — Important Questions Free PDF</div>
-              <div style="font-size:12px; color:#475569;">Polity, History, Geography, Science &amp; Aptitude Questions</div>
+              <span class="tag-pill">FREE • HINDI &amp; ENGLISH PDF</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">Hindi &amp; English — Vyakaran, Grammar &amp; Notes Free PDF</div>
+              <div style="font-size:12px; color:var(--text-sub);">Sandhi/Samas/Ras/Alankar &amp; Tense/Voice/Narration Rules</div>
             </div>
-            <button type="button" class="btn-green" onclick="openFreePdf('all_comp_questions')">Open PDF</button>
+            <button type="button" class="btn-green" onclick="openFreePdf('hindi_english_pdf')">Open PDF</button>
           </div>
 
-          <div class="list-row pdf-card-item" data-search="class 11 12 notes formulas physics chemistry maths biology hindi">
+          <div class="list-row pdf-card-item" data-search="competition exam jee neet ssc upsssc railway gs gk questions">
             <div>
-              <span class="tag-pill">FREE • 11TH &amp; 12TH NOTES + FORMULAS</span>
-              <div style="font-weight:bold; font-size:14px; margin-top:4px;">Class 11th &amp; 12th — Sabhi Subjects Notes &amp; Formulas PDF</div>
-              <div style="font-size:12px; color:#475569;">Physics, Chemistry, Maths, Biology &amp; Hindi Key Notes + Formulas</div>
+              <span class="tag-pill">FREE • ALL COMPETITION EXAMS</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">All Competitive Exams (JEE, NEET, SSC, UPSSSC, Railway) — Free PDF</div>
+              <div style="font-size:12px; color:var(--text-sub);">Most Expected Questions, GS Facts &amp; Exam Tricks</div>
             </div>
-            <button type="button" class="btn-green" onclick="openFreePdf('class_11_12_notes_formulas')">Open PDF</button>
+            <button type="button" class="btn-green" onclick="openFreePdf('competition_master_pdf')">Open PDF</button>
           </div>
         </div>
       </div>
@@ -610,7 +696,7 @@
           <div>
             <label for="dpFileInput" class="btn-soft" style="display:inline-block; cursor:pointer;">Profile DP Photo Chunein</label>
             <input type="file" id="dpFileInput" accept="image/*" style="display:none;" onchange="handleDpUpload(event)" />
-            <div style="font-size:11px; color:#64748b; margin-top:4px;">Certificate mein aapki yahi photo aayegi.</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-top:4px;">Certificate mein aapki yahi photo aayegi.</div>
           </div>
         </div>
 
@@ -665,6 +751,27 @@
     </div>
   </div>
 
+  <!-- Movable Cute Teacher Assistant Orb + Quick Mic/Chat Box -->
+  <div class="floating-teacher-orb" id="floatingTeacherOrb" title="Drag karke kahin bhi rakhein, tap karke sawal pucchein">
+    <span>🤖</span>
+    <span>Teacher</span>
+  </div>
+
+  <div class="assistant-modal" id="assistantModal">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <strong style="color:var(--brand-orange); font-size:14px;">Cute Teacher Assistant (Mic &amp; Doubt)</strong>
+      <button type="button" class="btn-soft" style="padding:4px 9px;" onclick="closeAssistantModal()">✕</button>
+    </div>
+    <div class="input-group">
+      <input type="text" id="floatingDoubtInput" class="field-input" placeholder="Kuch bhi pucchein ya Mic dabayein..." />
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" style="flex:1;" onclick="askFloatingAssistant()">Jawab Paayein</button>
+      <button type="button" class="btn-orange" onclick="startMicForInput('floatingDoubtInput')">🎤 Mic</button>
+    </div>
+    <div class="answer-box" id="floatingAssistantReply"></div>
+  </div>
+
   <nav class="bottom-nav">
     <button type="button" class="nav-btn active" id="nav-home" onclick="switchScreen('home')"><span>⌂</span><span>Home</span></button>
     <button type="button" class="nav-btn" id="nav-cartoon" onclick="switchScreen('cartoon')"><span>▶</span><span>Cartoon</span></button>
@@ -682,35 +789,27 @@
 
     const tabConfig = {
       class11: {
-        badge: "11TH",
-        heading: "Class 11th — Study Hub",
+        badge: "11TH", heading: "Class 11th — Study Hub",
         desc: "Class 11th ke subjects, 2D cartoon videos aur practice test ke liye dedicated tab.",
-        defaultLesson: "c11_phy",
-        quizKey: "class11",
+        defaultLesson: "c11_phy", quizKey: "class11",
         topics: ["Motion & Laws of Motion", "Units & Gravitation", "Mole & Atomic Structure", "Trigonometry & Sets"]
       },
       class12: {
-        badge: "12TH",
-        heading: "Class 12th — Board Hub",
+        badge: "12TH", heading: "Class 12th — Board Hub",
         desc: "Class 12th ke board topics, 2D cartoon videos aur important MCQs ke liye dedicated tab.",
-        defaultLesson: "c12_phy",
-        quizKey: "class12",
+        defaultLesson: "c12_phy", quizKey: "class12",
         topics: ["Current Electricity", "Electrostatics & Optics", "Relations & Functions", "Calculus (Derivatives & Integrals)"]
       },
       degree: {
-        badge: "BA / B.SC",
-        heading: "Degree (BA & B.Sc) — Subject & Unit Hub",
+        badge: "BA / B.SC", heading: "Degree (BA & B.Sc) — Subject & Unit Hub",
         desc: "BA aur B.Sc ke students apne subjects aur units choose karke unit-wise test de sakte hain.",
-        defaultLesson: "deg_ba",
-        quizKey: "class11",
+        defaultLesson: "deg_ba", quizKey: "class11",
         topics: ["Unit 1 Core Concepts", "Unit 2 Theories & Models", "Unit 3 Applied Topics", "Unit 4 & 5 Revision"]
       },
       competitive: {
-        badge: "COMPETITION",
-        heading: "Competition — GS & Test Hub",
+        badge: "COMPETITION", heading: "Competition — GS & Test Hub",
         desc: "Sabhi competitive exams ke GS, 2D cartoon explanations aur practice sets ke liye dedicated tab.",
-        defaultLesson: "comp_polity",
-        quizKey: "competitive",
+        defaultLesson: "comp_polity", quizKey: "competitive",
         topics: ["Indian Polity", "Indian Geography", "Modern History & Science", "Percentage, Ratio & Reasoning"]
       }
     };
@@ -794,44 +893,44 @@
     };
 
     const pdfContentMap = {
-      jee_questions: {
-        title: "JEE — Important Questions Free PDF (EDUCATIONAL POINT)",
-        subtitle: "100% Free Study Sheet • Physics, Chemistry & Mathematics",
-        lines: [
-          "Q1. [Physics] 2 kg dravyaman par 10 N bal lagane par tvaran kya hoga? -> Uttar: 5 m/s²",
-          "Q2. [Physics] Vidyut kshetra E mein q aavesh par lagne wala bal: F = qE",
-          "Q3. [Maths] ∫ (1/x) dx (x > 0) = ln|x| + C",
-          "Q4. [Chemistry] 18 g H2O mein lagbhag 1 mole hote hain."
+      derivations_niyam: {
+        title: "All Derivations & Important Niyam (Laws) — Free PDF",
+        subtitle: "Unique Animated Card Style • Physics, Maths & Core Laws",
+        cards: [
+          { head: "Newton 2nd Law", eq: "F = m × a", note: "Samveg parivartan ki dar bal ke barabar hoti hai (dp/dt = ma)." },
+          { head: "Ohm's Law", eq: "V = I × R", note: "Niyat taap par V current I ke anukramanupati hota hai." },
+          { head: "Derivative Rule", eq: "d/dx(xⁿ) = n·xⁿ⁻¹", note: "Power aage aati hai aur ghat (exponent) 1 kam hoti hai." },
+          { head: "Integral Rule", eq: "∫ xⁿ dx = xⁿ⁺¹/(n+1)+C", note: "Avkalan ki ulta prakriya (n ≠ -1)." }
         ]
       },
-      neet_questions: {
-        title: "NEET — Important Questions Free PDF (EDUCATIONAL POINT)",
-        subtitle: "100% Free Study Sheet • NCERT Biology, Physics & Chemistry",
-        lines: [
-          "Q1. [Biology] Koshika ka Powerhouse: Mitochondria",
-          "Q2. [Biology] Photosynthesis kahan hota hai: Chloroplast",
-          "Q3. [Physics] Manav netra ki nyuntam spashṭ drishti doori: 25 cm",
-          "Q4. [Chemistry] Sabse adhik electronegative tatva: Fluorine (F)"
+      pcm_formulas_notes: {
+        title: "Physics, Chemistry & Maths — Quick Formulas & Notes PDF",
+        subtitle: "Unique Animated Card Style • Fast Revision Sheet[span_4](start_span)[span_4](end_span)",
+        cards: [
+          { head: "Kinetic Energy", eq: "KE = ½ mv²", note: "Gati ke karan urja; veg dugna hone par KE 4 guna hoti hai[span_5](start_span)[span_5](end_span)." },
+          { head: "Speed Formula", eq: "v = d / t", note: "Doori batta samay; hamesha SI units check karein[span_6](start_span)[span_6](end_span)." },
+          { head: "Mole Concept", eq: "n = m / M", note: "Moles = Diya gaya dravyaman / Molar mass." },
+          { head: "Trig Identity", eq: "sin²θ + cos²θ = 1", note: "Har angle θ ke liye satya sarvasamika." }
         ]
       },
-      all_comp_questions: {
-        title: "All Competitive Exams — Important Questions Free PDF (EDUCATIONAL POINT)",
-        subtitle: "100% Free Study Sheet • GS, Polity, History, Geography & Aptitude",
-        lines: [
-          "Q1. [Polity] Bharatiya Samvidhan kab lagu hua? -> 26 January 1950",
-          "Q2. [History] 1857 ki kranti kahan se shuru hui? -> Meerut",
-          "Q3. [Geography] Bharat ki sabse lambi nadi: Ganga",
-          "Q4. [Aptitude] 400 ka 15% = 60"
+      hindi_english_pdf: {
+        title: "Hindi & English — Vyakaran, Grammar & Notes Free PDF",
+        subtitle: "Unique Animated Card Style • Rules & Examples",
+        cards: [
+          { head: "Hindi Vyakaran", eq: "Sandhi / Samas / Ras", note: "Varna mel = Sandhi; Shabd mel = Samas; Kavya anand = Ras." },
+          { head: "Hindi Alankar", eq: "Upma / Rupak / Utpreksha", note: "Tulna, abhed arop aur sambhavna ke mukhya bhed." },
+          { head: "English Tense", eq: "12 Tenses Structure", note: "Present, Past, Future ke 4-4 roop: Indefinite, Continuous, Perfect, Perfect Cont." },
+          { head: "Active ↔ Passive", eq: "Object + be + V3", note: "Passive mein hamesha verb ki teesri roop (V3) aati hai." }
         ]
       },
-      class_11_12_notes_formulas: {
-        title: "Class 11th & 12th — Sabhi Subjects Notes & Formulas Free PDF",
-        subtitle: "100% Free Formula & Revision Book • Physics, Chemistry, Maths, Biology & Hindi",
-        lines: [
-          "PHYSICS: v = u + at  |  s = ut + ½at²  |  V = IR  |  P = VI",
-          "MATHS: sin²θ + cos²θ = 1  |  d/dx(x^n) = nx^(n-1)  |  ∫ x^n dx = x^(n+1)/(n+1) + C",
-          "CHEMISTRY: PV = nRT  |  Mole = Given Mass / Molar Mass",
-          "BIOLOGY: DNA Double Helix (Watson & Crick)  |  ATP Synthesis in Mitochondria"
+      competition_master_pdf: {
+        title: "All Competitive Exams (JEE, NEET, SSC, UPSSSC, Railway) — Free PDF",
+        subtitle: "Unique Animated Card Style • High-Yield Facts & Questions",
+        cards: [
+          { head: "Polity Art. 32", eq: "Constitutional Remedies", note: "Dr. Ambedkar ne ise Samvidhan ki aatma kaha." },
+          { head: "Indian Geography", eq: "SW Monsoon (75%)", note: "Sabse pehle Kerala tat par barish; purab se pashchim kam hoti hai." },
+          { head: "NEET Bio Core", eq: "Mitochondria = ATP", note: "Koshika ka powerhouse; DNA double helix Watson & Crick." },
+          { head: "Aptitude Trick", eq: "Part / Whole × 100", note: "Percentage aur ratio se speed math fast hoti hai." }
         ]
       }
     };
@@ -854,24 +953,110 @@
     let activeQuestions = quizDatabase.class11.questions, userAnswers = [], currentIndex = 0;
     let secondsLeft = 600, timerInterval = null, lastPercent = 0, lastTestTitle = "Class 11th Test";
 
+    function applySavedTheme() {
+      const isDark = localStorage.getItem("eduPointTheme") === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      document.getElementById("themeBtn").textContent = isDark ? "Day Mode" : "Dark Mode";
+    }
+
+    function toggleDayDarkTheme() {
+      const nextDark = !document.body.classList.contains("dark-theme");
+      localStorage.setItem("eduPointTheme", nextDark ? "dark" : "day");
+      applySavedTheme();
+    }
+
+    function buildAnswerForQuestion(qText, subjLabel) {
+      const lower = qText.toLowerCase();
+      if (lower.includes("ohm") || lower.includes("om ka niyam") || lower.includes("pratirodh")) {
+        return "1. Seedha Jawab: Niyat taapmaan par chalak mein behne wali dhara (I), vibhavantar (V) ke anukramanupati hoti hai.\n2. Sutra: V = I × R (Matrak Ohm Ω).\n3. Udaharan: R = 5 Ω, I = 2 A ho to V = 10 V.";
+      }
+      if (lower.includes("avkalan") || lower.includes("derivative") || lower.includes("samakalan")) {
+        return "1. Seedha Jawab: Avkalan tatkalik parivartan dar deta hai aur Samakalan uski ulta prakriya hai.\n2. Sutra: d/dx(xⁿ) = n·xⁿ⁻¹ aur ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C.";
+      }
+      if (lower.includes("maulik adhikar") || lower.includes("fundamental rights") || lower.includes("article")) {
+        return "1. Seedha Jawab: Samvidhan ke Bhag-III mein Article 12–35 tak Maulik Adhikar hain.\n2. Khas Point: Article 32 ko Samvidhan ki aatma kaha gaya hai.";
+      }
+      return "1. Vishay (" + subjLabel + ") & Sawal: \"" + qText + "\"\n2. Step-by-Step Hal:\n   • Pehle diye gaye maan, units aur mukhya niyam ko pehchanein.\n   • Sambandhit formula/siddhant lagakar step-by-step solve karein.\n   • Ant mein unit aur nishkarsh likh kar check karein.";
+    }
+
+    function askFloatingAssistant() {
+      const inp = document.getElementById("floatingDoubtInput");
+      const qText = inp.value.trim();
+      const box = document.getElementById("floatingAssistantReply");
+      if (!qText) { inp.focus(); return; }
+      const ans = buildAnswerForQuestion(qText, "Teacher Assistant");
+      box.textContent = ans;
+      box.classList.add("active");
+      speakTextHindi(ans);
+    }
+
+    function closeAssistantModal() {
+      document.getElementById("assistantModal").classList.remove("active");
+    }
+
+    function startMicForInput(targetId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        alert("Is browser mein Mic speech recognition uplabdh nahi hai, aap type karke poochh sakte hain.");
+        return;
+      }
+      const rec = new SR();
+      rec.lang = "hi-IN";
+      rec.onresult = function (ev) {
+        const spoken = ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        if (spoken) {
+          document.getElementById(targetId).value = spoken;
+          if (targetId === "floatingDoubtInput") askFloatingAssistant();
+          else solveWithAITeacher();
+        }
+      };
+      rec.start();
+    }
+
+    function initDraggableTeacherOrb() {
+      const orb = document.getElementById("floatingTeacherOrb");
+      const modal = document.getElementById("assistantModal");
+      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+
+      orb.addEventListener("pointerdown", function (e) {
+        dragging = true; moved = false;
+        const rect = orb.getBoundingClientRect();
+        startX = e.clientX; startY = e.clientY;
+        origLeft = rect.left; origTop = rect.top;
+        orb.setPointerCapture(e.pointerId);
+      });
+
+      orb.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+        const maxX = window.innerWidth - orb.offsetWidth - 8;
+        const maxY = window.innerHeight - orb.offsetHeight - 64;
+        const nextX = Math.max(8, Math.min(maxX, origLeft + dx));
+        const nextY = Math.max(8, Math.min(maxY, origTop + dy));
+        orb.style.left = nextX + "px";
+        orb.style.top = nextY + "px";
+        orb.style.right = "auto";
+        orb.style.bottom = "auto";
+      });
+
+      orb.addEventListener("pointerup", function () {
+        dragging = false;
+        if (!moved) {
+          modal.classList.toggle("active");
+        }
+      });
+    }
+
     function buildCustomCartoonForTopic(topicName) {
       const clean = topicName.trim();
       return {
         title: "Cartoon Guru: " + clean,
         subTag: "Custom Topic • 2D Cartoon + Hindi Voice",
         scenes: [
-          {
-            board: "1. Mool Samajh — " + clean,
-            text: clean + " ko samajhne ke liye sabse pehle iske mukhya shabd aur mool siddhant ko dhyan se samjhein."
-          },
-          {
-            board: "2. Aasaan Udaharan & Niyam",
-            text: "Jab hum " + clean + " ke niyam ko rozmarra ke udaharan se jodte hain, to concept aasani se yaad ho jata hai."
-          },
-          {
-            board: "3. Exam Trick & Revision",
-            text: "Pariksha mein " + clean + " se jude sawalon ko pehle dhyan se padhein, mukhya point likhein, aur practice karte rahein."
-          }
+          { board: "1. Mool Samajh — " + clean, text: clean + " ko samajhne ke liye sabse pehle iske mukhya shabd aur mool siddhant ko dhyan se samjhein." },
+          { board: "2. Aasaan Udaharan & Niyam", text: "Jab hum " + clean + " ke niyam ko rozmarra ke udaharan se jodte hain, to concept aasani se yaad ho jata hai." },
+          { board: "3. Exam Trick & Revision", text: "Pariksha mein " + clean + " se jude sawalon ko pehle dhyan se padhein, mukhya point likhein, aur practice karte rahein." }
         ]
       };
     }
@@ -884,10 +1069,7 @@
     function generateCustomCartoonTopic() {
       const inp = document.getElementById("customCartoonTopicInput");
       const val = inp.value.trim();
-      if (!val) {
-        inp.focus();
-        return;
-      }
+      if (!val) { inp.focus(); return; }
       customCartoonObj = buildCustomCartoonForTopic(val);
       cartoonSceneIdx = 0;
       renderCartoonScene(true);
@@ -900,27 +1082,15 @@
 
     function speakTextHindi(txt) {
       try {
-        if (!("speechSynthesis" in window)) {
-          document.getElementById("voiceStatusText").textContent = "Is browser mein voice support uplabdh nahi hai, text board padh sakte hain.";
-          return;
-        }
+        if (!("speechSynthesis" in window)) return;
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(txt);
         utter.lang = "hi-IN";
         utter.rate = 0.96;
-        utter.onstart = function () {
-          document.getElementById("voiceStatusText").textContent = "Hindi Voice chal rahi hai...";
-        };
-        utter.onend = function () {
-          document.getElementById("voiceStatusText").textContent = "Hindi Voice poori hui.";
-        };
-        utter.onerror = function () {
-          document.getElementById("voiceStatusText").textContent = "Voice audio chal nahi paya; board par poora explanation diya gaya hai.";
-        };
+        document.getElementById("voiceStatusText").textContent = "Hindi Voice chal rahi hai...";
+        utter.onend = function () { document.getElementById("voiceStatusText").textContent = "Hindi Voice poori hui."; };
         window.speechSynthesis.speak(utter);
-      } catch (e) {
-        document.getElementById("voiceStatusText").textContent = "Board explanation active hai.";
-      }
+      } catch (e) {}
     }
 
     function speakCurrentCartoonScene() {
@@ -929,17 +1099,11 @@
     }
 
     function stopCartoonVoice() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       document.getElementById("voiceStatusText").textContent = "Hindi Voice rok di gayi hai.";
     }
 
-    function loadCartoonLesson() {
-      customCartoonObj = null;
-      cartoonSceneIdx = 0;
-      renderCartoonScene(false);
-    }
+    function loadCartoonLesson() { customCartoonObj = null; cartoonSceneIdx = 0; renderCartoonScene(false); }
 
     function renderCartoonScene(autoSpeak) {
       const lesson = getActiveCartoonLesson();
@@ -972,8 +1136,7 @@
       sel.innerHTML = "";
       list.forEach(function (subj) {
         const opt = document.createElement("option");
-        opt.value = subj;
-        opt.textContent = subj;
+        opt.value = subj; opt.textContent = subj;
         sel.appendChild(opt);
       });
     }
@@ -984,7 +1147,6 @@
       const subj = customSubj || document.getElementById("degreeSubjectSelect").value;
       const unitVal = document.getElementById("degreeUnitSelect").value;
       const label = course + " • " + subj + " (" + unitVal + ")";
-
       lastTestTitle = label;
       activeQuestions = buildTopicQuestions([subj + " — " + unitVal], 20, label);
       userAnswers = new Array(activeQuestions.length).fill(null);
@@ -1002,18 +1164,13 @@
     }
 
     function renderSundayReminder() {
-      const target = getStudentClassTarget();
-      const dayNum = new Date().getDay();
-      const isSat = dayNum === 6;
-      const isSun = dayNum === 0;
-      document.getElementById("sundayDayTag").textContent = isSat
+      const target = getStudentClassTarget(), dayNum = new Date().getDay();
+      document.getElementById("sundayDayTag").textContent = dayNum === 6
         ? "SATURDAY AI ALERT • KAL SUNDAY 100-Q SERIES"
-        : isSun
-          ? "TODAY SUNDAY • 100-QUESTION SERIES LIVE"
-          : "AI REMINDER • HAR SUNDAY 100-Q SERIES";
+        : dayNum === 0 ? "TODAY SUNDAY • 100-QUESTION SERIES LIVE" : "AI REMINDER • HAR SUNDAY 100-Q SERIES";
       document.getElementById("sundayAlertMessage").textContent =
         "AI Assistant: Aapki category (" + target + ") ke liye har Sunday 100 important questions ki series aati hai" +
-        (isSat ? " — kal Sunday hai, taiyar rahein!" : ".") +
+        (dayNum === 6 ? " — kal Sunday hai, taiyar rahein!" : ".") +
         " 85%+ laane par photo aur percentage wala certificate milega.";
     }
 
@@ -1038,9 +1195,7 @@
       const cfg = tabConfig[currentTabKey] || tabConfig.class11;
       const holder = document.getElementById("topicPickerChips");
       holder.innerHTML = "";
-      if (!selectedTopics.length || !cfg.topics.includes(selectedTopics[0])) {
-        selectedTopics = [cfg.topics[0]];
-      }
+      if (!selectedTopics.length || !cfg.topics.includes(selectedTopics[0])) selectedTopics = [cfg.topics[0]];
       cfg.topics.forEach(function (tp) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -1049,12 +1204,8 @@
         btn.textContent = (isSel ? "✓ " : "+ ") + tp;
         btn.onclick = function () {
           if (selectedTopics.includes(tp)) {
-            if (selectedTopics.length > 1) {
-              selectedTopics = selectedTopics.filter(function (x) { return x !== tp; });
-            }
-          } else {
-            selectedTopics.push(tp);
-          }
+            if (selectedTopics.length > 1) selectedTopics = selectedTopics.filter(function (x) { return x !== tp; });
+          } else { selectedTopics.push(tp); }
           renderTopicPicker();
         };
         holder.appendChild(btn);
@@ -1071,108 +1222,63 @@
       document.getElementById("activeTabBadge").textContent = cfg.badge;
       document.getElementById("activeTabDesc").textContent = cfg.desc;
       document.getElementById("cartoonLessonSelect").value = cfg.defaultLesson;
-      loadCartoonLesson();
-      renderTopicPicker();
+      loadCartoonLesson(); renderTopicPicker();
       activeQuestions = quizDatabase[cfg.quizKey].questions;
       lastTestTitle = quizDatabase[cfg.quizKey].label;
       userAnswers = new Array(activeQuestions.length).fill(null);
       currentIndex = 0;
       document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(10);
-      renderQuestion();
+      startTestTimer(10); renderQuestion();
     }
 
     function syncStudentClassToApp() {
       const val = document.getElementById("studentClass").value;
-      const map = {
-        "Class 11th": "class11",
-        "Class 12th": "class12",
-        "Degree (BA / B.Sc)": "degree",
-        "Competitive Exams": "competitive"
-      };
+      const map = { "Class 11th": "class11", "Class 12th": "class12", "Degree (BA / B.Sc)": "degree", "Competitive Exams": "competitive" };
       if (map[val]) selectCategoryTab(map[val]);
       renderSundayReminder();
     }
 
     function buildTopicQuestions(topicsArr, count, titleLabel) {
-      const pool = topicsArr.length ? topicsArr : ["General Practice"];
-      const list = [];
+      const pool = topicsArr.length ? topicsArr : ["General Practice"], list = [];
       for (let i = 0; i < count; i++) {
-        const tp = pool[i % pool.length];
-        const qNum = i + 1;
-        const variant = qNum % 4;
-        if (variant === 1) {
-          list.push({
-            q: "Q" + qNum + ". [" + tp + "] Is topic/unit ka mukhya siddhant ya avdharna kaun si hai?",
-            options: [tp + " ka mool siddhant aur paribhasha", "Koi niyam lagu nahi hota", "Keval bahari katha", "Inmein se koi nahi"],
-            answer: 0
-          });
-        } else if (variant === 2) {
-          list.push({
-            q: "Q" + qNum + ". [" + tp + "] Pariksha mein iska sawal hal karte waqt kya dhyan rakhein?",
-            options: ["Bina padhe tukka lagayein", "Diye gaye maan, concept aur sandarbh check karein", "Formula/niyam bhool jayein", "Sawal chhod dein"],
-            answer: 1
-          });
-        } else if (variant === 3) {
-          list.push({
-            q: "Q" + qNum + ". [" + tp + "] " + titleLabel + " ke liye kaunsa abhyas sabse zaroori hai?",
-            options: ["Concept + Notes + MCQ practice", "Sirf pehla panna dekhna", "Bina revision exam", "Kuch na padhna"],
-            answer: 0
-          });
-        } else {
-          list.push({
-            q: "Q" + qNum + ". [" + tp + "] Samanya galti se bachne ka sahi tareeka kya hai?",
-            options: ["Savdhani se padhna aur revision karna", "Jaldi mein galat vikalp chunna", "Practice na karna", "Dhyan na dena"],
-            answer: 0
-          });
-        }
+        const tp = pool[i % pool.length], qNum = i + 1, variant = qNum % 4;
+        if (variant === 1) list.push({ q: "Q" + qNum + ". [" + tp + "] Is topic/unit ka mukhya siddhant ya avdharna kaun si hai?", options: [tp + " ka mool siddhant aur paribhasha", "Koi niyam lagu nahi hota", "Keval bahari katha", "Inmein se koi nahi"], answer: 0 });
+        else if (variant === 2) list.push({ q: "Q" + qNum + ". [" + tp + "] Pariksha mein iska sawal hal karte waqt kya dhyan rakhein?", options: ["Bina padhe tukka lagayein", "Diye gaye maan, concept aur sandarbh check karein", "Formula/niyam bhool jayein", "Sawal chhod dein"], answer: 1 });
+        else if (variant === 3) list.push({ q: "Q" + qNum + ". [" + tp + "] " + titleLabel + " ke liye kaunsa abhyas sabse zaroori hai?", options: ["Concept + Notes + MCQ practice", "Sirf pehla panna dekhna", "Bina revision exam", "Kuch na padhna"], answer: 0 });
+        else list.push({ q: "Q" + qNum + ". [" + tp + "] Samanya galti se bachne ka sahi tareeka kya hai?", options: ["Savdhani se padhna aur revision karna", "Jaldi mein galat vikalp chunna", "Practice na karna", "Dhyan na dena"], answer: 0 });
       }
       return list;
     }
 
     function startSelectedTopicsTest() {
-      const extra = document.getElementById("customExtraTopic").value.trim();
-      const chosen = selectedTopics.slice();
+      const extra = document.getElementById("customExtraTopic").value.trim(), chosen = selectedTopics.slice();
       if (extra) chosen.push(extra);
-      const count = Math.max(8, chosen.length * 5);
       lastTestTitle = "Custom Topics Test (" + chosen.join(", ") + ")";
-      activeQuestions = buildTopicQuestions(chosen, count, lastTestTitle);
-      userAnswers = new Array(activeQuestions.length).fill(null);
-      currentIndex = 0;
+      activeQuestions = buildTopicQuestions(chosen, Math.max(8, chosen.length * 5), lastTestTitle);
+      userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
       document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      startTestTimer(20);
-      renderQuestion();
+      startTestTimer(20); renderQuestion();
     }
 
     function startSunday100Series() {
       const target = getStudentClassTarget();
-      const keyMap = {
-        "Class 11th": "class11",
-        "Class 12th": "class12",
-        "Degree (BA / B.Sc)": "degree",
-        "Competitive Exams": "competitive"
-      };
+      const keyMap = { "Class 11th": "class11", "Class 12th": "class12", "Degree (BA / B.Sc)": "degree", "Competitive Exams": "competitive" };
       const tabKey = keyMap[target] || currentTabKey;
       selectCategoryTab(tabKey);
-      const topics = tabConfig[tabKey].topics;
       lastTestTitle = "Sunday 100-Question Series (" + target + ")";
-      activeQuestions = buildTopicQuestions(topics, 100, lastTestTitle);
-      userAnswers = new Array(100).fill(null);
-      currentIndex = 0;
+      activeQuestions = buildTopicQuestions(tabConfig[tabKey].topics, 100, lastTestTitle);
+      userAnswers = new Array(100).fill(null); currentIndex = 0;
       document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
       document.getElementById("resultSummaryBox").classList.remove("active");
-      switchScreen("tests");
-      startTestTimer(90);
-      renderQuestion();
+      switchScreen("tests"); startTestTimer(90); renderQuestion();
     }
 
     function updateHomeStats() {
       document.getElementById("statSolved").textContent = totalSolvedCount;
       const doneGoals = goals.filter(function (g) { return g.done; }).length;
-      const pct = goals.length === 0 ? 0 : Math.round((doneGoals / goals.length) * 100);
-      document.getElementById("statGoals").textContent = pct + "%";
+      document.getElementById("statGoals").textContent = (goals.length === 0 ? 0 : Math.round((doneGoals / goals.length) * 100)) + "%";
       document.getElementById("statSaved").textContent = savedQuestions.length;
     }
 
@@ -1180,40 +1286,27 @@
       const topicEl = document.getElementById("goalTopicInput"), topic = topicEl.value.trim();
       if (!topic) { topicEl.focus(); return; }
       goals.push({ id: Date.now(), topic: topic, duration: document.getElementById("goalHoursSelect").value, done: false });
-      topicEl.value = "";
-      saveAndRenderGoals();
+      topicEl.value = ""; saveAndRenderGoals();
     }
 
-    function toggleGoalDone(id) {
-      goals = goals.map(function (g) { if (g.id === id) g.done = !g.done; return g; });
-      saveAndRenderGoals();
-    }
-
-    function deleteGoal(id) {
-      goals = goals.filter(function (g) { return g.id !== id; });
-      saveAndRenderGoals();
-    }
+    function toggleGoalDone(id) { goals = goals.map(function (g) { if (g.id === id) g.done = !g.done; return g; }); saveAndRenderGoals(); }
+    function deleteGoal(id) { goals = goals.filter(function (g) { return g.id !== id; }); saveAndRenderGoals(); }
 
     function saveAndRenderGoals() {
       localStorage.setItem("eduPointGoals", JSON.stringify(goals));
-      const listEl = document.getElementById("goalsList");
-      listEl.innerHTML = "";
+      const listEl = document.getElementById("goalsList"); listEl.innerHTML = "";
       const total = goals.length, completed = goals.filter(function (g) { return g.done; }).length;
       const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
       document.getElementById("goalProgressBar").style.width = pct + "%";
       document.getElementById("goalSummaryText").textContent = completed + " / " + total + " Goals Poore Huye (" + pct + "%)";
       updateHomeStats();
       goals.forEach(function (g) {
-        const div = document.createElement("div");
-        div.className = "list-item" + (g.done ? " done" : "");
-        div.innerHTML = "<div><div style='font-size:13px;font-weight:bold;'>" + (g.done ? "✓ " : "") + g.topic + "</div><div style='font-size:11px;color:#64748b;'>" + g.duration + "</div></div>";
-        const wrap = document.createElement("div");
-        wrap.style.display = "flex"; wrap.style.gap = "6px";
-        const dBtn = document.createElement("button");
-        dBtn.type = "button"; dBtn.className = "btn-green"; dBtn.textContent = g.done ? "Undo" : "Done";
+        const div = document.createElement("div"); div.className = "list-item" + (g.done ? " done" : "");
+        div.innerHTML = "<div><div style='font-size:13px;font-weight:bold;'>" + (g.done ? "✓ " : "") + g.topic + "</div><div style='font-size:11px;color:var(--text-sub);'>" + g.duration + "</div></div>";
+        const wrap = document.createElement("div"); wrap.style.display = "flex"; wrap.style.gap = "6px";
+        const dBtn = document.createElement("button"); dBtn.type = "button"; dBtn.className = "btn-green"; dBtn.textContent = g.done ? "Undo" : "Done";
         dBtn.onclick = function () { toggleGoalDone(g.id); };
-        const xBtn = document.createElement("button");
-        xBtn.type = "button"; xBtn.className = "btn-soft"; xBtn.textContent = "X";
+        const xBtn = document.createElement("button"); xBtn.type = "button"; xBtn.className = "btn-soft"; xBtn.textContent = "X";
         xBtn.onclick = function () { deleteGoal(g.id); };
         wrap.appendChild(dBtn); wrap.appendChild(xBtn); div.appendChild(wrap); listEl.appendChild(div);
       });
@@ -1221,14 +1314,11 @@
 
     function renderSyllabus() {
       localStorage.setItem("eduPointSyllabus", JSON.stringify(syllabus));
-      const el = document.getElementById("syllabusList");
-      el.innerHTML = "";
+      const el = document.getElementById("syllabusList"); el.innerHTML = "";
       syllabus.forEach(function (item) {
-        const row = document.createElement("div");
-        row.className = "list-item" + (item.done ? " done" : "");
+        const row = document.createElement("div"); row.className = "list-item" + (item.done ? " done" : "");
         row.innerHTML = "<span style='font-size:13px;font-weight:bold;'>" + (item.done ? "✓ " : "") + item.label + "</span>";
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = item.done ? "btn-soft" : "btn-green";
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = item.done ? "btn-soft" : "btn-green";
         btn.textContent = item.done ? "Completed" : "Mark Done";
         btn.onclick = function () { item.done = !item.done; renderSyllabus(); };
         row.appendChild(btn); el.appendChild(row);
@@ -1237,8 +1327,7 @@
 
     function startTestTimer(minutes) {
       if (timerInterval) clearInterval(timerInterval);
-      secondsLeft = minutes * 60;
-      updateTimerText();
+      secondsLeft = minutes * 60; updateTimerText();
       timerInterval = setInterval(function () {
         if (secondsLeft > 0) { secondsLeft -= 1; updateTimerText(); }
         else { clearInterval(timerInterval); submitFullTest(); }
@@ -1251,11 +1340,9 @@
     }
 
     function renderPalette() {
-      const pal = document.getElementById("questionPalette");
-      pal.innerHTML = "";
+      const pal = document.getElementById("questionPalette"); pal.innerHTML = "";
       activeQuestions.forEach(function (item, idx) {
-        const b = document.createElement("button");
-        b.type = "button"; b.className = "pal-btn";
+        const b = document.createElement("button"); b.type = "button"; b.className = "pal-btn";
         if (idx === currentIndex) b.classList.add("current");
         if (userAnswers[idx] !== null) b.classList.add(userAnswers[idx] === item.answer ? "ok" : "bad");
         b.textContent = idx + 1;
@@ -1285,44 +1372,35 @@
     }
 
     function renderSavedQuestions() {
-      const el = document.getElementById("savedQuestionsList");
-      el.innerHTML = "";
+      const el = document.getElementById("savedQuestionsList"); el.innerHTML = "";
       if (savedQuestions.length === 0) {
-        el.innerHTML = "<div style='font-size:12px;color:#64748b;margin-top:8px;'>Abhi koi saved ya galat sawal nahi hai.</div>";
+        el.innerHTML = "<div style='font-size:12px;color:var(--text-sub);margin-top:8px;'>Abhi koi saved ya galat sawal nahi hai.</div>";
         return;
       }
       savedQuestions.slice(0, 15).forEach(function (item) {
-        const div = document.createElement("div");
-        div.className = "list-item";
+        const div = document.createElement("div"); div.className = "list-item";
         div.innerHTML = "<div><span class='tag-pill'>" + item.tag + "</span><div style='font-size:13px;font-weight:bold;margin-top:4px;'>" + item.q + "</div><div style='font-size:12px;color:#15803d;margin-top:2px;'>Sahi Uttar: " + item.correctAns + "</div></div>";
         el.appendChild(div);
       });
     }
 
     function clearSavedQuestions() { savedQuestions = []; localStorage.setItem("eduPointSavedQs", "[]"); renderSavedQuestions(); updateHomeStats(); }
-
-    function bookmarkCurrentQuestion() {
-      saveToMistakeOrBookmark(activeQuestions[currentIndex], "BOOKMARKED");
-      alert("Sawal Bookmark list mein save ho gaya!");
-    }
+    function bookmarkCurrentQuestion() { saveToMistakeOrBookmark(activeQuestions[currentIndex], "BOOKMARKED"); alert("Sawal Bookmark list mein save ho gaya!"); }
 
     function renderQuestion() {
       const item = activeQuestions[currentIndex], chosen = userAnswers[currentIndex];
       document.getElementById("quizMeta").textContent = "Sawal " + (currentIndex + 1) + " / " + activeQuestions.length;
       document.getElementById("quizQuestion").textContent = item.q;
-      const optionsDiv = document.getElementById("quizOptions");
-      optionsDiv.innerHTML = "";
+      const optionsDiv = document.getElementById("quizOptions"); optionsDiv.innerHTML = "";
       item.options.forEach(function (opt, idx) {
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "opt-btn"; btn.textContent = opt;
+        const btn = document.createElement("button"); btn.type = "button"; btn.className = "opt-btn"; btn.textContent = opt;
         if (chosen !== null) {
           if (idx === item.answer) btn.classList.add("correct");
           else if (idx === chosen) btn.classList.add("wrong");
         }
         btn.onclick = function () {
           if (userAnswers[currentIndex] !== null) return;
-          userAnswers[currentIndex] = idx;
-          totalSolvedCount += 1;
+          userAnswers[currentIndex] = idx; totalSolvedCount += 1;
           localStorage.setItem("eduPointSolvedCount", String(totalSolvedCount));
           updateHomeStats();
           if (idx !== item.answer) saveToMistakeOrBookmark(item, "MISTAKE");
@@ -1333,30 +1411,23 @@
       recalculateNetScore(); renderPalette();
     }
 
-    function nextQuestion() {
-      if (currentIndex < activeQuestions.length - 1) { currentIndex += 1; renderQuestion(); }
-      else { submitFullTest(); }
-    }
+    function nextQuestion() { if (currentIndex < activeQuestions.length - 1) { currentIndex += 1; renderQuestion(); } else { submitFullTest(); } }
 
     function submitFullTest() {
-      const stats = recalculateNetScore();
-      const attempted = stats.correct + stats.wrong;
+      const stats = recalculateNetScore(), attempted = stats.correct + stats.wrong;
       const pct = activeQuestions.length > 0 ? Math.round((stats.correct / activeQuestions.length) * 100) : 0;
       const acc = attempted === 0 ? 0 : Math.round((stats.correct / attempted) * 100);
       lastPercent = pct;
-
       const box = document.getElementById("resultSummaryBox");
       let html = "<strong>Test Result Report</strong><br/>Total Sawal: " + activeQuestions.length +
         " | Sahi: " + stats.correct + " | Galat: " + stats.wrong +
         "<br/>Net Score: <strong>" + stats.net + "</strong> | Percentage: <strong>" + pct + "%</strong> (Accuracy: " + acc + "%)";
-
       if (pct >= 85) {
         html += "<br/><br/><button type='button' class='btn-green' onclick='openMeritCertificate()'>85%+ Merit Certificate Download / Print Karein</button>";
       } else {
         html += "<br/><span style='font-size:12px;color:#475569;'>85% ya usse upar score laane par Photo + Naam + Percentage wala Certificate unlock hoga!</span>";
       }
-      box.innerHTML = html;
-      box.classList.add("active");
+      box.innerHTML = html; box.classList.add("active");
     }
 
     function openMeritCertificate() {
@@ -1365,34 +1436,24 @@
       const target = prof.classTarget || getStudentClassTarget();
       const dp = localStorage.getItem("eduPointDp") || "";
       const win = window.open("", "_blank");
-      if (!win) {
-        alert("Certificate kholne ke liye browser mein pop-up allow karein.");
-        return;
-      }
-
+      if (!win) { alert("Certificate kholne ke liye browser mein pop-up allow karein."); return; }
       const dpTag = dp
         ? "<img src='" + dp + "' style='width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #d97706;' />"
         : "<div style='width:96px;height:96px;border-radius:50%;background:#eff6ff;color:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;border:3px solid #d97706;margin:0 auto;'>" + name.slice(0, 2).toUpperCase() + "</div>";
-
       win.document.write(
         "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>Merit Certificate — EDUCATIONAL POINT</title>" +
         "<style>body{font-family:Arial,sans-serif;background:#f8fafc;padding:24px;display:flex;flex-direction:column;align-items:center;}" +
-        ".cert{max-width:720px;width:100%;background:#ffffff;border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:18px;padding:28px;text-align:center;box-shadow:0 12px 30px rgba(15,23,42,0.12);}" +
-        ".brand{color:#f97316;font-weight:bold;letter-spacing:1.5px;font-size:14px;}" +
-        "h1{color:#1e3a8a;margin:6px 0 4px;font-size:28px;}" +
-        ".sub{color:#475569;font-size:14px;margin-bottom:18px;}" +
+        ".cert{max-width:720px;width:100%;background:#ffffff;border:8px double #1d4ed8;outline:4px solid #f59e0b;border-radius:18px;padding:28px;text-align:center;}" +
+        ".brand{color:#f97316;font-weight:bold;letter-spacing:1.5px;font-size:14px;} h1{color:#1e3a8a;margin:6px 0 4px;font-size:28px;}" +
         ".student-name{font-size:26px;font-weight:bold;color:#0f172a;margin:12px 0 6px;}" +
         ".pct-box{display:inline-block;background:#fff7ed;border:2px solid #f97316;color:#c2410c;font-size:22px;font-weight:bold;padding:8px 20px;border-radius:999px;margin:10px 0 14px;}" +
-        ".meta{color:#334155;font-size:14px;line-height:1.6;}" +
         ".dl-btn{background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer;margin-bottom:16px;}" +
         "@media print{.dl-btn{display:none;} body{background:#fff;padding:0;}}</style></head><body>" +
         "<button class='dl-btn' onclick='window.print()'>Certificate Download / Save PDF Karein</button>" +
         "<div class='cert'><div class='brand'>EDUCATIONAL POINT • MERIT HONOUR</div>" +
-        "<h1>CERTIFICATE OF EXCELLENCE</h1><div class='sub'>85%+ Score Achievement Award</div>" +
-        dpTag +
-        "<div class='student-name'>" + name + "</div>" +
-        "<div class='pct-box'>Score: " + lastPercent + "%</div>" +
-        "<div class='meta'>Category: <strong>" + target + "</strong><br/>Test: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
+        "<h1>CERTIFICATE OF EXCELLENCE</h1><div style='color:#475569;font-size:14px;margin-bottom:18px;'>85%+ Score Achievement Award</div>" +
+        dpTag + "<div class='student-name'>" + name + "</div><div class='pct-box'>Score: " + lastPercent + "%</div>" +
+        "<div style='color:#334155;font-size:14px;line-height:1.6;'>Category: <strong>" + target + "</strong><br/>Test: <strong>" + lastTestTitle + "</strong><br/>Date: " + new Date().toLocaleDateString("en-IN") + "</div>" +
         "</div></body></html>"
       );
       win.document.close();
@@ -1413,18 +1474,7 @@
     function solveWithAITeacher() {
       const subj = document.getElementById("teacherSubject").value, qText = document.getElementById("doubtInput").value.trim(), ansBox = document.getElementById("aiTeacherAnswer");
       if (!qText) { ansBox.textContent = "Kripya pehle apna sawal likhein."; ansBox.classList.add("active"); return; }
-      const lower = qText.toLowerCase();
-      let explanation = "";
-      if (lower.includes("ohm") || lower.includes("om ka niyam") || lower.includes("pratirodh")) {
-        explanation = "1. Seedha Jawab: Niyat taapmaan par kisi chalak mein behne wali dhara (I), vibhavantar (V) ke anukramanupati hoti hai.\n2. Sutra: V = I × R (R = Pratirodh, matrak Ohm Ω).\n3. Udaharan: Agar R = 5 Ω aur I = 2 A ho, to V = 10 Volt hoga.";
-      } else if (lower.includes("avkalan") || lower.includes("derivative") || lower.includes("samakalan")) {
-        explanation = "1. Seedha Jawab: Avkalan (Derivative) tatkalik dar batata hai, jabki Samakalan (Integration) uski ulta prakriya hai.\n2. Mukhya Sutra: d/dx(xⁿ) = n·xⁿ⁻¹  aur  ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C.";
-      } else if (lower.includes("maulik adhikar") || lower.includes("fundamental rights") || lower.includes("article")) {
-        explanation = "1. Seedha Jawab: Samvidhan ke Bhag-III mein Article 12 se 35 tak Maulik Adhikar diye gaye hain.\n2. Exam Point: Article 32 ko Dr. Ambedkar ne Samvidhan ki aatma kaha.";
-      } else {
-        explanation = "1. Vishay (" + subj + ") & Sawal: \"" + qText + "\"\n2. Step-by-Step Hal:\n   • Pehle diye gaye maan, units aur mukhya niyam ko pehchanein.\n   • Sambandhit formula/siddhant lagakar step-by-step solve karein.\n   • Ant mein unit aur nishkarsh likh kar check karein.";
-      }
-      ansBox.textContent = "AI Teacher (" + subj + "):\n\n" + explanation;
+      ansBox.textContent = "AI Teacher (" + subj + "):\n\n" + buildAnswerForQuestion(qText, subj);
       ansBox.classList.add("active");
     }
 
@@ -1432,7 +1482,7 @@
       const subj = document.getElementById("coachSubject").value, examTarget = document.getElementById("coachExamGoal").value, outBox = document.getElementById("coachStrategyOutput");
       outBox.textContent = "AI Study Coach — " + subj + " (" + examTarget + ")\n\n" +
         "1. Kahan Se Start Karein:\n   • Sabse pehle syllabus ke basic/unit-wise topics ki list banayein aur mool niyam/definitions samjhein.\n\n" +
-        "2. Kaise Padhna Hai (Daily 3-Step Rule):\n   • 40 min: 2D cartoon/notes se concept samjhein aur short notes banayein.\n   • 35 min: Us unit/topic ke MCQ sawal timed mode mein lagayein.\n   • 15 min: Mistake Notebook mein save hue galat sawal revise karein.\n\n" +
+        "2. Kaise Padhna Hai (Daily 3-Step Rule):\n   • 40 min: Animated PDF cards / 2D cartoon se concept samjhein aur short notes banayein.\n   • 35 min: Us unit/topic ke MCQ sawal timed mode mein lagayein.\n   • 15 min: Mistake Notebook mein save hue galat sawal revise karein.\n\n" +
         "3. Kya Karna Hai:\n   • Har Sunday 100-question series dein aur 85%+ target rakhein.";
       outBox.classList.add("active");
     }
@@ -1449,8 +1499,24 @@
       if (!docData) return;
       const win = window.open("", "_blank");
       if (!win) { alert("Browser mein pop-up allow karein taaki Free PDF khul sake."); return; }
-      const itemsHtml = docData.lines.map(function (line) { return "<p style='margin:8px 0;line-height:1.55;font-size:15px;'>" + line + "</p>"; }).join("");
-      win.document.write("<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title><style>body{font-family:Arial,sans-serif;padding:24px;max-width:760px;margin:0 auto;color:#0f172a;} .top{border-bottom:2px solid #1d4ed8;padding-bottom:12px;margin-bottom:18px;} h1{margin:0 0 6px;color:#1e3a8a;font-size:21px;} .print-btn{background:#f97316;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:16px;} @media print{.print-btn{display:none;}}</style></head><body><button class='print-btn' onclick='window.print()'>PDF Save / Print Karein (FREE)</button><div class='top'><h1>" + docData.title + "</h1><p style='color:#475569;font-size:13px;margin:0;'>" + docData.subtitle + "</p></div>" + itemsHtml + "</body></html>");
+      const colors = ["#e0f2fe", "#fef9c3", "#f3e8ff", "#dcfce7"];
+      const cardsHtml = docData.cards.map(function (c, idx) {
+        return "<div style='background:" + colors[idx % colors.length] + ";border:2px solid #cbd5e1;border-radius:16px;padding:14px;'>" +
+          "<div style='font-weight:bold;font-size:13px;color:#0f172a;'>" + c.head + "</div>" +
+          "<div style='font-size:18px;font-weight:bold;color:#1e3a8a;margin:6px 0;'>" + c.eq + "</div>" +
+          "<div style='font-size:12px;color:#334155;line-height:1.45;'>" + c.note + "</div></div>";
+      }).join("");
+      win.document.write(
+        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + docData.title + "</title>" +
+        "<style>body{font-family:Arial,sans-serif;background:#fffbeb;padding:22px;max-width:780px;margin:0 auto;color:#0f172a;}" +
+        ".top{text-align:center;border-bottom:3px dashed #f97316;padding-bottom:12px;margin-bottom:18px;}" +
+        "h1{margin:0 0 6px;color:#1e3a8a;font-size:22px;} .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}" +
+        ".print-btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:bold;cursor:pointer;margin-bottom:14px;}" +
+        "@media print{.print-btn{display:none;}}</style></head><body>" +
+        "<button class='print-btn' onclick='window.print()'>Free PDF Save / Print Karein</button>" +
+        "<div class='top'><h1>" + docData.title + "</h1><div style='color:#475569;font-size:13px;'>" + docData.subtitle + "</div></div>" +
+        "<div class='grid'>" + cardsHtml + "</div></body></html>"
+      );
       win.document.close();
     }
 
@@ -1466,8 +1532,7 @@
       const reader = new FileReader();
       reader.onload = function (e) {
         const imgData = e.target.result;
-        localStorage.setItem("eduPointDp", imgData);
-        applyDpImage(imgData);
+        localStorage.setItem("eduPointDp", imgData); applyDpImage(imgData);
       };
       reader.readAsDataURL(file);
     }
@@ -1500,8 +1565,7 @@
     }
 
     function verifyOtpAndResetPassword() {
-      const enteredOtp = document.getElementById("otpCodeInput").value.trim();
-      const newPass = document.getElementById("newPasswordInput").value.trim();
+      const enteredOtp = document.getElementById("otpCodeInput").value.trim(), newPass = document.getElementById("newPasswordInput").value.trim();
       if (!generatedOtp || enteredOtp !== generatedOtp) { alert("OTP galat hai. Pehle Send OTP dabayein."); return; }
       if (!newPass) { alert("Kripya naya password likhein."); return; }
       const prof = JSON.parse(localStorage.getItem("eduPointProfile") || "{}");
@@ -1510,14 +1574,14 @@
       if (!prof.phone) prof.phone = document.getElementById("phoneInput").value.trim();
       localStorage.setItem("eduPointProfile", JSON.stringify(prof));
       document.getElementById("passwordInput").value = newPass;
-      document.getElementById("otpCodeInput").value = "";
-      document.getElementById("newPasswordInput").value = "";
+      document.getElementById("otpCodeInput").value = ""; document.getElementById("newPasswordInput").value = "";
       document.getElementById("forgotOtpBox").classList.remove("active");
       const st = document.getElementById("profileSavedStatus");
-      st.textContent = "Password safaltapoorvak reset ho gaya hai!";
-      st.classList.add("active");
+      st.textContent = "Password safaltapoorvak reset ho gaya hai!"; st.classList.add("active");
     }
 
+    applySavedTheme();
+    initDraggableTeacherOrb();
     populateDegreeSubjects();
     updateStreak();
     const savedDp = localStorage.getItem("eduPointDp");
@@ -1531,15 +1595,10 @@
       document.getElementById("passwordInput").value = savedProf.password || "";
       document.getElementById("headerSubText").textContent = (savedProf.name || "Student") + " • " + (savedProf.classTarget || "Class 11th");
     }
-    renderSundayReminder();
-    renderTopicPicker();
-    renderCartoonScene(false);
-    saveAndRenderGoals();
-    renderSyllabus();
-    renderSavedQuestions();
+    renderSundayReminder(); renderTopicPicker(); renderCartoonScene(false);
+    saveAndRenderGoals(); renderSyllabus(); renderSavedQuestions();
     userAnswers = new Array(activeQuestions.length).fill(null);
-    startTestTimer(10);
-    renderQuestion();
+    startTestTimer(10); renderQuestion();
   </script>
 </body>
 </html>
