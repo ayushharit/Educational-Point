@@ -127,6 +127,12 @@
       background: #eff6ff; color: var(--brand-blue); border: 1px solid #bfdbfe;
       font-size: 11px; font-weight: bold; padding: 3px 9px; border-radius: 999px;
     }
+    .imp-pill {
+      display: inline-block;
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 999px;
+      margin-bottom: 8px;
+    }
     .card-sub { margin: 0 0 12px; font-size: 13px; color: var(--text-sub); line-height: 1.45; }
 
     .input-group { margin-bottom: 10px; }
@@ -156,7 +162,6 @@
     }
     .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
 
-    /* Competitive Exams Tap Grid */
     .exam-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0;
     }
@@ -164,9 +169,7 @@
       background: var(--bg-soft); color: var(--text-main);
       border: 1.5px solid #cbd5e1; border-radius: 12px;
       padding: 10px; text-align: left; cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .exam-tap-card:hover { transform: translateY(-2px); border-color: var(--brand-orange); }
     .exam-tap-card.active-exam { background: #eff6ff; border-color: var(--brand-blue); }
     body.dark-theme .exam-tap-card.active-exam { background: #172554; }
     .exam-tap-title { font-weight: bold; font-size: 13px; color: var(--brand-blue); }
@@ -223,7 +226,6 @@
     }
     .audio-box-wrap audio { width: 100%; margin-top: 6px; }
 
-    /* 10x Animated Free Book Preview Cards */
     .sample-showcase-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 12px;
     }
@@ -375,7 +377,7 @@
       <button type="button" class="cat-tab-btn" id="tab-competitive" onclick="selectCategoryTab('competitive')">Competition</button>
     </div>
 
-    <!-- SCREEN 1: HOME & ALL COMPETITIVE EXAMS HUB -->
+    <!-- SCREEN 1: HOME -->
     <div class="screen active" id="screen-home">
       <div class="card">
         <h3 class="card-title">
@@ -394,16 +396,13 @@
         </div>
       </div>
 
-      <!-- All Competitive Exams Listed + Tap to Prepare -->
       <div class="card" id="allExamsHubCard">
         <h3 class="card-title">
           <span>All Competitive Exams — Tap Karke Taiyari Karein</span>
           <span class="tag-pill">AI STUDY MATERIAL</span>
         </h3>
         <p class="card-sub">Jis exam ki taiyari karni hai us par tap karein—turant usi exam ka AI study material aur practice test khul jayega.</p>
-
         <div class="exam-grid" id="competitiveExamsGrid"></div>
-
         <div class="answer-box active" id="selectedExamMaterialBox"></div>
         <div class="btn-row">
           <button type="button" class="btn-primary" style="flex:1;" onclick="startSelectedExamPractice()">Is Exam Ka Practice Test Shuru Karein</button>
@@ -411,7 +410,6 @@
         </div>
       </div>
 
-      <!-- Degree (BA / B.Sc) Subject & Unit Test Builder -->
       <div class="card" id="degreeBuilderCard">
         <h3 class="card-title">
           <span>Degree (BA &amp; B.Sc) — Subject &amp; Unit Test</span>
@@ -470,20 +468,20 @@
       </div>
     </div>
 
-    <!-- SCREEN 2: DEDICATED 2D CARTOON STUDIO -->
+    <!-- SCREEN 2: DEDICATED 2D CARTOON STUDIO (IMPORTANCE METER + DEEP HINDI SCRIPT + AUDIO) -->
     <div class="screen" id="screen-cartoon">
       <div class="card">
         <h3 class="card-title">
-          <span>2D Cartoon Studio (Deep Hindi Script &amp; Audio)</span>
-          <span class="tag-pill">ANY TOPIC</span>
+          <span>2D Cartoon Studio (Deep Hindi Voice Script)</span>
+          <span class="tag-pill">IMPORTANCE + DEEP</span>
         </h3>
-        <p class="card-sub">Kisi bhi topic ka naam likhein—har scene ka deep Hindi explanation milega, script copy karke natural voice tool se audio banayein aur yahan play karein.</p>
+        <p class="card-sub">Har scene mein pehle yeh bataya jata hai ki topic/sawal exam ke liye kitna important hai, aur phir gehrai se samjhaya jata hai. Script copy karke natural voice tool se audio banayein aur yahan play karein.</p>
 
         <div class="input-group">
-          <label for="customCartoonTopicInput">Koi Bhi Topic Type Karein</label>
+          <label for="customCartoonTopicInput">Koi Bhi Topic Ya Sawal Type Karein</label>
           <input type="text" id="customCartoonTopicInput" class="field-input" placeholder="Jaise: Om Ka Niyam, Avkalan, Maulik Adhikar, Mansoon..." />
         </div>
-        <button type="button" class="btn-primary" onclick="generateCustomCartoonTopic()">Is Topic Ki Deep Cartoon Script Banayein</button>
+        <button type="button" class="btn-primary" onclick="generateCustomCartoonTopic()">Deep Hindi Voice Script Banayein</button>
 
         <div class="btn-row">
           <button type="button" class="btn-soft" onclick="quickCartoonTopic('Om Ka Niyam (Ohm Law)')">Ohm's Law</button>
@@ -508,6 +506,7 @@
             <span id="cartoonSceneInfo">Scene 1 / 3 • Deep Concept Breakdown</span>
             <span class="cartoon-live-badge" id="cartoonPlayBadge">ACTIVE</span>
           </div>
+          <div class="imp-pill" id="cartoonImportanceBadge">Importance: Bahut Zyada Important</div>
           <div class="cartoon-scene-flex">
             <svg class="cartoon-char" viewBox="0 0 80 80" aria-label="2D Cartoon Teacher">
               <circle cx="40" cy="24" r="14" fill="#fde68a" stroke="#92400e" stroke-width="2" />
@@ -547,7 +546,7 @@
       </div>
     </div>
 
-    <!-- SCREEN 3: TESTS, CUSTOM TOPIC PICKER & 100-Q SERIES -->
+    <!-- SCREEN 3: TESTS -->
     <div class="screen" id="screen-tests">
       <div class="card">
         <h3 class="card-title"><span>Apne Topics Chunein &amp; Test Banayein</span><span class="tag-pill">CUSTOM TOPICS</span></h3>
@@ -660,7 +659,7 @@
           <span>10x Animated Free Books &amp; PDFs</span>
           <span class="tag-pill">EXAMPLES INCLUDED</span>
         </h3>
-        <p class="card-sub">Har book/sheet mein colorful animated cards, clear formulas/niyam/derivations aur real examples hain—tap karke FREE kholein aur save/print karein[span_1](start_span)[span_1](end_span).</p>
+        <p class="card-sub">Har book/sheet mein colorful animated cards, clear formulas/niyam/derivations aur real examples hain—tap karke FREE kholein aur save/print karein.</p>
 
         <div class="sample-showcase-grid">
           <div class="mini-formula-card">
@@ -729,7 +728,7 @@
       </div>
     </div>
 
-    <!-- SCREEN 6: PROFILE, DP UPLOAD, PASSWORD & OTP FORGOT PASSWORD -->
+    <!-- SCREEN 6: PROFILE -->
     <div class="screen" id="screen-profile">
       <div class="card">
         <h3 class="card-title"><span>Student Profile, DP &amp; Password</span></h3>
@@ -871,45 +870,105 @@
         title: "Cartoon Guru: Newton Ke Gati Ke Niyam",
         subTag: "Class 11th • Physics • Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Pehla Niyam (Jadtv)", text: "• Mool Concept: Jab tak kisi vastu par bahya bal na lage, woh apni viram ya ek-saman gati ki avastha mein bani rehti hai.\n• Udaharan: Bus achanak chale to sawari peeche jhukti hai.\n• Exam Point: Jadtv dravyaman par nirbhar karta hai." },
-          { board: "Scene 2 • Doosra Niyam (Bal aur Tvaran)", text: "• Mool Concept: Kisi vastu par lagne wala bal uske dravyaman aur tvaran ke gunanfal ke barabar hota hai.\n• Sutra: Bal barabar dravyaman guna tvaran (SI matrak Newton)." },
-          { board: "Scene 3 • Teesra Niyam & Sawdhani", text: "• Mool Concept: Har kriya ke barabar aur vipreet pratikriya hoti hai.\n• Sawdhani: Kriya aur pratikriya alag-alag vastuon par lagte hain." }
+          {
+            imp: "Importance: Bahut Zyada Important (Exam Favorite)",
+            board: "Scene 1 • Pehla Niyam (Jadtv)",
+            text: "Yeh topic exam ke liye bahut zyada important hai. Jab tak kisi vastu par bahya bal na lage, woh apni viram ya ek-saman gati ki avastha mein bani rehti hai. Udaharan ke liye bus achanak chale to sawari peeche jhukti hai kyunki shareer jadtv ke karan rukna chahta hai."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Numerical Core)",
+            board: "Scene 2 • Doosra Niyam (Bal aur Tvaran)",
+            text: "Numerical aur concept dono ke liye yeh niyam behad zaroori hai. Kisi vastu par lagne wala bal uske dravyaman aur tvaran ke gunanfal ke barabar hota hai. Isko gehrai se samjhein: jitna zyada dravyaman ya tvaran, utna hi zyada bal."
+          },
+          {
+            imp: "Importance: Medium-High Important",
+            board: "Scene 3 • Teesra Niyam & Sawdhani",
+            text: "Yeh bhi exam mein aksar poochha jata hai. Har kriya ke barabar aur vipreet pratikriya hoti hai. Sabse zaroori baat: kriya aur pratikriya alag-alag vastuon par lagte hain, isliye dono ek-doosre ko khatm nahi karte."
+          }
         ]
       },
       c12_phy: {
         title: "Cartoon Guru: Om Ka Niyam & Vidyut Dhara",
         subTag: "Class 12th • Physics • Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Vidyut Dhara (Current)", text: "• Mool Concept: Kisi chalak mein aavesh ke behne ki dar ko vidyut dhara kehte hain.\n• Sutra: Dhara barabar aavesh batta samay (Matrak Ampere)." },
-          { board: "Scene 2 • Om Ka Niyam", text: "• Mool Concept: Niyat taapmaan par vibhavantar behne wali dhara ke anukramanupati hota hai.\n• Sutra: Vibhavantar barabar dhara guna pratirodh (Matrak Ohm)." },
-          { board: "Scene 3 • Series & Parallel", text: "• Series: Resistors seedhe judte hain.\n• Parallel: Kul pratirodh kam ho jata hai." }
+          {
+            imp: "Importance: Bahut Zyada Important (Board & Exam)",
+            board: "Scene 1 • Vidyut Dhara (Current)",
+            text: "Board aur competition dono mein iska basic sawal aata hai. Kisi chalak mein aavesh ke behne ki dar ko vidyut dhara kehte hain. Isko aise samjhein jaise pipe mein paani behta hai, waise hi wire mein charge ka flow hota hai."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Most Expected)",
+            board: "Scene 2 • Om Ka Niyam",
+            text: "Yeh niyam sabse zyada important hai. Niyat taapmaan par kisi chalak ke siron ke beech vibhavantar usmein behne wali dhara ke anukramanupati hota hai. Agar resistance sthir ho to voltage badhne par current bhi badhta hai."
+          },
+          {
+            imp: "Importance: Medium-High Important",
+            board: "Scene 3 • Series & Parallel",
+            text: "Circuit ke sawalon ke liye yeh samajhna zaroori hai. Series mein pratirodh seedhe judte hain aur kul pratirodh badh jata hai, jabki parallel mein kul pratirodh kam ho jata hai."
+          }
         ]
       },
       deg_ba: {
         title: "Cartoon Guru: BA History, Polity & Sahitya",
         subTag: "Degree (BA) • All Arts Subjects • Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Unit Ka Mool Dhaancha", text: "• Mool Concept: Har unit ke mukhya kal, siddhant aur pramukh vicharon ko points mein likhein." },
-          { board: "Scene 2 • Answer & MCQ Taiyari", text: "• Deep Method: Har topic ke liye paribhasha, do mukhya bindu aur ek udaharan taiyar rakhein." },
-          { board: "Scene 3 • Revision Ki Aadat", text: "• Revision Rule: Har unit poore hone ke baad uske mukhya shabdon ka chhota summary chart dohralein." }
+          {
+            imp: "Importance: Bahut Zyada Important (Unit Foundation)",
+            board: "Scene 1 • Unit Ka Mool Dhaancha",
+            text: "Degree ke exam mein yeh approach bahut kaam aati hai. Har unit ke mukhya kal, siddhant aur pramukh vicharon ko alag points mein samjhein taaki long aur short dono sawalon mein clear likh sakein."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Answer Structure)",
+            board: "Scene 2 • Gehrai Se Samajh & Udaharan",
+            text: "Sirf ratne ke bajay har topic ki paribhasha, uske peeche ka kaaran, aur ek udaharan samjhein. Isse answer zyada solid aur yaad rakhne mein aasan hota hai."
+          },
+          {
+            imp: "Importance: Medium Important (Revision)",
+            board: "Scene 3 • Revision Ki Aadat",
+            text: "Exam se pehle har unit ke key terms ka short summary dohrana bahut zaroori hota hai."
+          }
         ]
       },
       deg_bsc: {
         title: "Cartoon Guru: B.Sc Physics, Maths, Chem & Bio",
         subTag: "Degree (B.Sc) • All Science Subjects • Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Definition & Meaning", text: "• Mool Concept: Har unit ke niyam ka arth aur uski bhautik ya rasayanik sthiti samjhein." },
-          { board: "Scene 2 • Derivation & Steps", text: "• Deep Method: Derivation ke har step ka logic samjhein ki agla step kis niyam se aaya." },
-          { board: "Scene 3 • Practice & Accuracy", text: "• Practice Rule: Unit-wise sawal lagate samay sign, power aur unit conversion ka dhyaan dein." }
+          {
+            imp: "Importance: Bahut Zyada Important (Core Concept)",
+            board: "Scene 1 • Definition & Meaning",
+            text: "B.Sc mein har unit ke niyam ka gehra arth aur uski bhautik ya rasayanik sthiti samajhna sabse zaroori hai."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Derivation Steps)",
+            board: "Scene 2 • Derivation & Logic",
+            text: "Derivation ke har step ka kaaran samjhein ki agla step kis niyam ya shart se aaya. Isse bhoolne ka chance kam hota hai."
+          },
+          {
+            imp: "Importance: Medium-High Important",
+            board: "Scene 3 • Practice & Accuracy",
+            text: "Unit-wise sawal hal karte waqt sign, power aur unit conversion par poora dhyaan dein."
+          }
         ]
       },
       comp_polity: {
         title: "Cartoon Guru: Bhartiya Samvidhan & Articles",
         subTag: "Competitive Exams • GS Polity • Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Samvidhan Ka Nirman", text: "• Mool Concept: Samvidhan 26 November 1949 ko angikrit aur 26 January 1950 ko lagu hua." },
-          { board: "Scene 2 • Maulik Adhikar (Bhag III)", text: "• Mool Concept: Bhag-III mein Article 12–35 tak Maulik Adhikar diye gaye hain." },
-          { board: "Scene 3 • Article 32", text: "• Mool Concept: Article 32 ko Dr. Ambedkar ne Samvidhan ki aatma kaha." }
+          {
+            imp: "Importance: Bahut Zyada Important (Every Exam Favorite)",
+            board: "Scene 1 • Samvidhan Ka Nirman & Lagu Hona",
+            text: "Polity mein yeh fact sabse zyada important hai. Bhartiya samvidhan chhabbis november unnis sau unanchas ko angikrit hua aur chhabbis january unnis sau pachas ko poore desh mein lagu hua. Dono tareekhon ka antar exam mein aksar poochha jata hai."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Core Polity)",
+            board: "Scene 2 • Maulik Adhikar (Bhag Teen)",
+            text: "Yeh topic competition ke liye behad important hai. Samvidhan ke bhag teen mein anuchchhed barah se paintis tak nagrikon ke maulik adhikar diye gaye hain."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Star Article)",
+            board: "Scene 3 • Anuchchhed Battis",
+            text: "Anuchchhed battis maulik adhikaron ki raksha ke liye samvidhanik upcharon ka adhikar deta hai, aur ise samvidhan ki aatma kaha gaya hai."
+          }
         ]
       }
     };
@@ -1006,128 +1065,27 @@
     let activeQuestions = quizDatabase.class11.questions, userAnswers = [], currentIndex = 0;
     let secondsLeft = 600, timerInterval = null, lastPercent = 0, lastTestTitle = "Class 11th Test";
 
-    function renderCompetitiveExamsGrid() {
-      const grid = document.getElementById("competitiveExamsGrid");
-      grid.innerHTML = "";
-      competitiveExamsList.forEach(function (ex) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "exam-tap-card" + (selectedExamObj.id === ex.id ? " active-exam" : "");
-        btn.innerHTML = "<div class='exam-tap-title'>" + ex.name + "</div><div class='exam-tap-sub'>" + ex.sub + "</div>";
-        btn.onclick = function () {
-          selectedExamObj = ex;
-          renderCompetitiveExamsGrid();
-          renderSelectedExamMaterial();
-        };
-        grid.appendChild(btn);
-      });
-      renderSelectedExamMaterial();
-    }
-
-    function renderSelectedExamMaterial() {
-      const box = document.getElementById("selectedExamMaterialBox");
-      box.textContent = "Chuna Gaya Exam: " + selectedExamObj.name + "\n" +
-        "• Mukhya Study Material: " + selectedExamObj.focus + "\n" +
-        "• AI Tip: Pehle is exam ke mukhya topics padhein, phir neeche button se practice test ya free book kholein.";
-    }
-
-    function startSelectedExamPractice() {
-      lastTestTitle = selectedExamObj.name + " — AI Practice Test";
-      activeQuestions = buildTopicQuestions([selectedExamObj.name, selectedExamObj.focus], 25, lastTestTitle);
-      userAnswers = new Array(activeQuestions.length).fill(null);
-      currentIndex = 0;
-      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
-      document.getElementById("resultSummaryBox").classList.remove("active");
-      switchScreen("tests");
-      startTestTimer(25);
-      renderQuestion();
-    }
-
-    function openSelectedExamBook() {
-      openFreePdf(selectedExamObj.bookKey || "comp_gov_book");
-    }
-
-    function applySavedTheme() {
-      const isDark = localStorage.getItem("eduPointTheme") === "dark";
-      document.body.classList.toggle("dark-theme", isDark);
-      document.getElementById("themeBtn").textContent = isDark ? "Day Mode" : "Dark Mode";
-    }
-
-    function toggleDayDarkTheme() {
-      const nextDark = !document.body.classList.contains("dark-theme");
-      localStorage.setItem("eduPointTheme", nextDark ? "dark" : "day");
-      applySavedTheme();
-    }
-
-    function buildAnswerForQuestion(qText, subjLabel) {
-      const lower = qText.toLowerCase();
-      if (lower.includes("ohm") || lower.includes("om ka niyam") || lower.includes("pratirodh")) {
-        return "1. Seedha Jawab: Niyat taapmaan par chalak mein behne wali dhara (I), vibhavantar (V) ke anukramanupati hoti hai.\n2. Sutra: V = I × R (Matrak Ohm Ω).\n3. Udaharan: R = 5 Ω, I = 2 A ho to V = 10 V.";
-      }
-      if (lower.includes("avkalan") || lower.includes("derivative") || lower.includes("samakalan")) {
-        return "1. Seedha Jawab: Avkalan tatkalik parivartan dar deta hai aur Samakalan uski ulta prakriya hai.\n2. Sutra: d/dx(xⁿ) = n·xⁿ⁻¹ aur ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C.";
-      }
-      if (lower.includes("maulik adhikar") || lower.includes("fundamental rights") || lower.includes("article")) {
-        return "1. Seedha Jawab: Samvidhan ke Bhag-III mein Article 12–35 tak Maulik Adhikar hain.\n2. Khas Point: Article 32 ko Samvidhan ki aatma kaha gaya hai.";
-      }
-      return "1. Vishay (" + subjLabel + ") & Sawal: \"" + qText + "\"\n2. Step-by-Step Hal:\n   • Pehle diye gaye maan, units aur mukhya niyam ko pehchanein.\n   • Sambandhit formula/siddhant lagakar step-by-step solve karein.\n   • Ant mein unit aur nishkarsh likh kar check karein.";
-    }
-
-    function askFloatingAssistant() {
-      const inp = document.getElementById("floatingDoubtInput"), qText = inp.value.trim(), box = document.getElementById("floatingAssistantReply");
-      if (!qText) { inp.focus(); return; }
-      box.textContent = buildAnswerForQuestion(qText, "Teacher Assistant");
-      box.classList.add("active");
-    }
-
-    function closeAssistantModal() { document.getElementById("assistantModal").classList.remove("active"); }
-
-    function startMicForInput(targetId) {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { alert("Is browser mein Mic speech recognition uplabdh nahi hai, aap type karke poochh sakte hain."); return; }
-      const rec = new SR();
-      rec.lang = "hi-IN";
-      rec.onresult = function (ev) {
-        const spoken = ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
-        if (spoken) {
-          document.getElementById(targetId).value = spoken;
-          if (targetId === "floatingDoubtInput") askFloatingAssistant();
-          else solveWithAITeacher();
-        }
-      };
-      rec.start();
-    }
-
-    function initDraggableTeacherOrb() {
-      const orb = document.getElementById("floatingTeacherOrb"), modal = document.getElementById("assistantModal");
-      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-      orb.addEventListener("pointerdown", function (e) {
-        dragging = true; moved = false;
-        const rect = orb.getBoundingClientRect();
-        startX = e.clientX; startY = e.clientY; origLeft = rect.left; origTop = rect.top;
-        orb.setPointerCapture(e.pointerId);
-      });
-      orb.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        const dx = e.clientX - startX, dy = e.clientY - startY;
-        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
-        const maxX = window.innerWidth - orb.offsetWidth - 8, maxY = window.innerHeight - orb.offsetHeight - 64;
-        orb.style.left = Math.max(8, Math.min(maxX, origLeft + dx)) + "px";
-        orb.style.top = Math.max(8, Math.min(maxY, origTop + dy)) + "px";
-        orb.style.right = "auto"; orb.style.bottom = "auto";
-      });
-      orb.addEventListener("pointerup", function () { dragging = false; if (!moved) modal.classList.toggle("active"); });
-    }
-
     function buildCustomCartoonForTopic(topicName) {
       const clean = topicName.trim();
       return {
         title: "Cartoon Guru: " + clean,
-        subTag: "Custom Topic • Deep Hindi Explanation Script",
+        subTag: "Custom Topic • Importance + Deep Hindi Script",
         scenes: [
-          { board: "Scene 1 • Mool Avdharna (" + clean + ")", text: "• Mool Concept: " + clean + " ko samajhne ke liye sabse pehle iski paribhasha aur mukhya niyam ko dhyan se samjhein.\n• Udaharan: Rozmarra ke udaharan se iska prayog aasani se samjha ja sakta hai." },
-          { board: "Scene 2 • Gehrai Se Samajh & Steps", text: "• Step-by-Step: " + clean + " ke mukhya binduon aur sambandhit niyam/sutra ko kramwar samjhein.\n• Sawdhani: Sahi shart aur unit/sandarbh ka dhyaan rakhein." },
-          { board: "Scene 3 • Exam Point & Revision", text: "• Pariksha Tip: " + clean + " se aane wale mukhya sawalon ko pehle concept ke saath hal karein.\n• Revision: Chhote points mein summary banakar baar-baar dohralein." }
+          {
+            imp: "Importance: Bahut Zyada Important (Concept Base)",
+            board: "1. Importance & Mool Avdharna — " + clean,
+            text: "Yeh topic exam ke liye bahut zyada important hai. " + clean + " ko gehrai se samajhne ke liye sabse pehle iski paribhasha aur mukhya niyam ko dhyan se samjhein. Rozmarra ke udaharan se iska prayog aasani se samjha ja sakta hai."
+          },
+          {
+            imp: "Importance: Bahut Zyada Important (Deep Breakdown)",
+            board: "2. Gehrai Se Samajh & Steps",
+            text: "Ab " + clean + " ko step-by-step dekhein: pehle mool siddhant, phir uske mukhya bindu aur aakhir mein uska prayog. Sawal hal karte waqt niyam aur shart ko dhyan se dekhein."
+          },
+          {
+            imp: "Importance: High / Revision Priority",
+            board: "3. Exam Point & Revision",
+            text: "Exam mein " + clean + " se aane wale sawalon ko pehle concept ke saath hal karein aur chhote points mein revision karte rahein."
+          }
         ]
       };
     }
@@ -1154,6 +1112,7 @@
       document.getElementById("cartoonSubjectTag").textContent = lesson.subTag;
       document.getElementById("cartoonSceneInfo").textContent =
         "Scene " + ((cartoonSceneIdx % lesson.scenes.length) + 1) + " / " + lesson.scenes.length + " • Deep Hindi Lesson";
+      document.getElementById("cartoonImportanceBadge").textContent = sc.imp;
       document.getElementById("cartoonBoardHeading").textContent = sc.board;
       document.getElementById("cartoonDialogue").textContent = sc.text;
     }
@@ -1172,10 +1131,10 @@
 
     function copyCurrentCartoonScript() {
       const lesson = getActiveCartoonLesson(), sc = lesson.scenes[cartoonSceneIdx % lesson.scenes.length];
-      const textToCopy = lesson.title + "\n" + sc.board + "\n" + sc.text;
+      const textToCopy = lesson.title + "\n" + sc.imp + "\n" + sc.board + "\n" + sc.text;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(textToCopy).then(function () {
-          alert("Voice script copy ho gayi! Ab aap ise apne voice tool mein paste kar sakte hain.");
+          alert("Voice script (Importance + Deep explanation) copy ho gayi!");
         }).catch(function () {
           alert("Script copy karne ke liye board text ko long-press karke copy karein.");
         });
@@ -1192,6 +1151,102 @@
       player.src = url; player.play().catch(function () {});
     }
 
+    function renderCompetitiveExamsGrid() {
+      const grid = document.getElementById("competitiveExamsGrid"); grid.innerHTML = "";
+      competitiveExamsList.forEach(function (ex) {
+        const btn = document.createElement("button"); btn.type = "button";
+        btn.className = "exam-tap-card" + (selectedExamObj.id === ex.id ? " active-exam" : "");
+        btn.innerHTML = "<div class='exam-tap-title'>" + ex.name + "</div><div class='exam-tap-sub'>" + ex.sub + "</div>";
+        btn.onclick = function () { selectedExamObj = ex; renderCompetitiveExamsGrid(); renderSelectedExamMaterial(); };
+        grid.appendChild(btn);
+      });
+      renderSelectedExamMaterial();
+    }
+
+    function renderSelectedExamMaterial() {
+      document.getElementById("selectedExamMaterialBox").textContent =
+        "Chuna Gaya Exam: " + selectedExamObj.name + "\n" +
+        "• Mukhya Study Material: " + selectedExamObj.focus + "\n" +
+        "• AI Tip: Pehle is exam ke mukhya topics padhein, phir neeche button se practice test ya free book kholein.";
+    }
+
+    function startSelectedExamPractice() {
+      lastTestTitle = selectedExamObj.name + " — AI Practice Test";
+      activeQuestions = buildTopicQuestions([selectedExamObj.name, selectedExamObj.focus], 25, lastTestTitle);
+      userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
+      document.getElementById("quizCategoryLabel").textContent = lastTestTitle;
+      document.getElementById("resultSummaryBox").classList.remove("active");
+      switchScreen("tests"); startTestTimer(25); renderQuestion();
+    }
+
+    function openSelectedExamBook() { openFreePdf(selectedExamObj.bookKey || "comp_gov_book"); }
+
+    function applySavedTheme() {
+      const isDark = localStorage.getItem("eduPointTheme") === "dark";
+      document.body.classList.toggle("dark-theme", isDark);
+      document.getElementById("themeBtn").textContent = isDark ? "Day Mode" : "Dark Mode";
+    }
+
+    function toggleDayDarkTheme() {
+      const nextDark = !document.body.classList.contains("dark-theme");
+      localStorage.setItem("eduPointTheme", nextDark ? "dark" : "day");
+      applySavedTheme();
+    }
+
+    function buildAnswerForQuestion(qText, subjLabel) {
+      const lower = qText.toLowerCase();
+      if (lower.includes("ohm") || lower.includes("om ka niyam") || lower.includes("pratirodh")) {
+        return "Importance: Bahut Zyada Important\n1. Seedha Jawab: Niyat taapmaan par chalak mein behne wali dhara (I), vibhavantar (V) ke anukramanupati hoti hai.\n2. Sutra: V = I × R (Matrak Ohm Ω).\n3. Udaharan: R = 5 Ω, I = 2 A ho to V = 10 V.";
+      }
+      if (lower.includes("avkalan") || lower.includes("derivative") || lower.includes("samakalan")) {
+        return "Importance: Bahut Zyada Important\n1. Seedha Jawab: Avkalan tatkalik parivartan dar deta hai aur Samakalan uski ulta prakriya hai.\n2. Sutra: d/dx(xⁿ) = n·xⁿ⁻¹ aur ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C.";
+      }
+      if (lower.includes("maulik adhikar") || lower.includes("fundamental rights") || lower.includes("article")) {
+        return "Importance: Bahut Zyada Important\n1. Seedha Jawab: Samvidhan ke Bhag-III mein Article 12–35 tak Maulik Adhikar hain.\n2. Khas Point: Article 32 ko Samvidhan ki aatma kaha gaya hai.";
+      }
+      return "Importance: Exam Oriented\n1. Vishay (" + subjLabel + ") & Sawal: \"" + qText + "\"\n2. Step-by-Step Hal:\n   • Pehle diye gaye maan, units aur mukhya niyam ko pehchanein.\n   • Sambandhit formula/siddhant lagakar step-by-step solve karein.\n   • Ant mein unit aur nishkarsh likh kar check karein.";
+    }
+
+    function askFloatingAssistant() {
+      const inp = document.getElementById("floatingDoubtInput"), qText = inp.value.trim(), box = document.getElementById("floatingAssistantReply");
+      if (!qText) { inp.focus(); return; }
+      box.textContent = buildAnswerForQuestion(qText, "Teacher Assistant"); box.classList.add("active");
+    }
+
+    function closeAssistantModal() { document.getElementById("assistantModal").classList.remove("active"); }
+
+    function startMicForInput(targetId) {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { alert("Is browser mein Mic speech recognition uplabdh nahi hai, aap type karke poochh sakte hain."); return; }
+      const rec = new SR(); rec.lang = "hi-IN";
+      rec.onresult = function (ev) {
+        const spoken = ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : "";
+        if (spoken) {
+          document.getElementById(targetId).value = spoken;
+          if (targetId === "floatingDoubtInput") askFloatingAssistant(); else solveWithAITeacher();
+        }
+      };
+      rec.start();
+    }
+
+    function initDraggableTeacherOrb() {
+      const orb = document.getElementById("floatingTeacherOrb"), modal = document.getElementById("assistantModal");
+      let dragging = false, moved = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+      orb.addEventListener("pointerdown", function (e) {
+        dragging = true; moved = false; const rect = orb.getBoundingClientRect();
+        startX = e.clientX; startY = e.clientY; origLeft = rect.left; origTop = rect.top; orb.setPointerCapture(e.pointerId);
+      });
+      orb.addEventListener("pointermove", function (e) {
+        if (!dragging) return; const dx = e.clientX - startX, dy = e.clientY - startY;
+        if (Math.abs(dx) > 5 || Math.abs(dy) > 5) moved = true;
+        const maxX = window.innerWidth - orb.offsetWidth - 8, maxY = window.innerHeight - orb.offsetHeight - 64;
+        orb.style.left = Math.max(8, Math.min(maxX, origLeft + dx)) + "px";
+        orb.style.top = Math.max(8, Math.min(maxY, origTop + dy)) + "px";
+        orb.style.right = "auto"; orb.style.bottom = "auto";
+      });
+      orb.addEventListener("pointerup", function () { dragging = false; if (!moved) modal.classList.toggle("active"); });
+    }
+
     function populateDegreeSubjects() {
       const course = document.getElementById("degreeCourseSelect").value, list = degreeSubjectsMap[course] || degreeSubjectsMap.BA, sel = document.getElementById("degreeSubjectSelect");
       sel.innerHTML = "";
@@ -1202,8 +1257,7 @@
       const course = document.getElementById("degreeCourseSelect").value, customSubj = document.getElementById("degreeCustomSubject").value.trim();
       const subj = customSubj || document.getElementById("degreeSubjectSelect").value, unitVal = document.getElementById("degreeUnitSelect").value;
       const label = course + " • " + subj + " (" + unitVal + ")";
-      lastTestTitle = label;
-      activeQuestions = buildTopicQuestions([subj + " — " + unitVal], 20, label);
+      lastTestTitle = label; activeQuestions = buildTopicQuestions([subj + " — " + unitVal], 20, label);
       userAnswers = new Array(activeQuestions.length).fill(null); currentIndex = 0;
       document.getElementById("quizCategoryLabel").textContent = label;
       document.getElementById("resultSummaryBox").classList.remove("active");
