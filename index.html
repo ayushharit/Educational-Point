@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EDUCATIONAL POINT — Complete Learning App</title>
+  <title>EDUCATIONAL POINT — Class 11, 12 & Competitive Exams</title>
   <style>
     :root {
       --bg-app: #eef2f6;
@@ -75,16 +76,8 @@
       animation: waveHand 1.6s ease-in-out infinite;
       transform-origin: 70% 70%;
     }
-    .greet-main-text {
-      font-size: 15px;
-      font-weight: 800;
-      color: #1e3a8a;
-    }
-    .greet-sub-text {
-      font-size: 11.5px;
-      color: #475569;
-      margin-top: 2px;
-    }
+    .greet-main-text { font-size: 15.5px; font-weight: 800; color: #1e3a8a; }
+    .greet-sub-text { font-size: 11.5px; color: #475569; margin-top: 2px; }
 
     .screen { display: none; }
     .screen.active { display: block; }
@@ -184,7 +177,7 @@
     <div class="app-header">
       <div>
         <h1>EDUCATIONAL POINT</h1>
-        <p>11th to Competitive Exams • Hindi AI Teacher • Notes • English Tasks</p>
+        <p>11th • 12th • Competitive Exams • Hindi AI Teacher • Notes</p>
       </div>
       <div class="lang-group">
         <button type="button" class="lang-btn active" id="btnLangHi" onclick="setLang('hi')">[ हिंदी ]</button>
@@ -196,22 +189,22 @@
     <div class="animated-greet-banner" id="animatedGreetBanner">
       <div class="greet-icon-badge" id="greetIconBadge">👋</div>
       <div>
-        <div class="greet-main-text" id="greetMainText">Hello Mohit aap kese hoo</div>
-        <div class="greet-sub-text" id="greetSubText">Login / Profile tab mein apna naam daal kar login karein</div>
+        <div class="greet-main-text" id="greetMainText">Hello bachho aap kese hoo</div>
+        <div class="greet-sub-text" id="greetSubText">स्वागत है! आज की पढ़ाई और प्रैक्टिस शुरू करें।</div>
       </div>
     </div>
 
-    <!-- TAB 1: 11TH TO ALL COMPETITIVE EXAMS CHAPTER-WISE TESTS -->
+    <!-- TAB 1: 11TH, 12TH & ALL COMPETITIVE EXAMS CHAPTER-WISE TESTS -->
     <div class="screen active" id="screen-tests">
       <div class="card">
         <div class="card-title">
-          <span>11th से All Competitive Exams — Chapter Tests</span>
-          <span class="pill">CHAPTER-WISE</span>
+          <span>11th, 12th &amp; All Competitive Exams — Chapter Tests</span>
+          <span class="pill">FULL CHAPTERS</span>
         </div>
 
         <div class="grid-3">
           <div class="field-group">
-            <label for="levelSelect">1. Class 11th / Exam</label>
+            <label for="levelSelect">1. Class / Exam</label>
             <select id="levelSelect" class="field-select" onchange="onLevelChange()"></select>
           </div>
           <div class="field-group">
@@ -293,10 +286,11 @@
           <div class="field-group">
             <label for="aiTopicSelect">टॉपिक चुनें</label>
             <select id="aiTopicSelect" class="field-select">
+              <option value="12th संस्कृत — भोजस्यौदार्यम्">12th संस्कृत — भोजस्यौदार्यम्</option>
+              <option value="12th हिन्दी — भारतेन्दु, द्विवेदी व शुक्ल युग">12th हिन्दी — भारतेन्दु, द्विवेदी व शुक्ल युग</option>
               <option value="प्रतिशत (Percentage)">प्रतिशत (Percentage)</option>
               <option value="मौलिक अधिकार">मौलिक अधिकार</option>
               <option value="ओम का नियम (Ohm's Law)">ओम का नियम (Ohm's Law)</option>
-              <option value="संधि व समास">संधि व समास</option>
             </select>
           </div>
           <div class="field-group">
@@ -321,18 +315,19 @@
       </div>
     </div>
 
-    <!-- TAB 3: COMPETITIVE EXAM NOTES & AI NOTES GENERATOR -->
+    <!-- TAB 3: 12TH & COMPETITIVE EXAM NOTES LIBRARY -->
     <div class="screen" id="screen-notes">
       <div class="card">
         <div class="card-title">
-          <span>प्रतियोगी परीक्षा नोट्स लाइब्रेरी</span>
+          <span>12th Class &amp; प्रतियोगी परीक्षा नोट्स लाइब्रेरी</span>
           <span class="pill" id="notesBadgeCount">0 Notes</span>
         </div>
         <div class="grid-2">
           <div class="field-group">
-            <label for="noteExamFilter">परीक्षा</label>
+            <label for="noteExamFilter">क्लास / परीक्षा</label>
             <select id="noteExamFilter" class="field-select" onchange="renderNotes()">
-              <option value="ALL">सभी परीक्षाएँ</option>
+              <option value="ALL">सभी (12th + Competitive Exams)</option>
+              <option value="Class 12">Class 12 Board (All Subjects)</option>
               <option value="SSC">SSC (CGL/CHSL/MTS/GD/CPO)</option>
               <option value="Railway">Railway (NTPC/Group D/ALP/Tech)</option>
               <option value="Banking">Banking (IBPS/SBI/RBI)</option>
@@ -346,15 +341,18 @@
             <label for="noteSubjectFilter">विषय</label>
             <select id="noteSubjectFilter" class="field-select" onchange="renderNotes()">
               <option value="ALL">सभी विषय</option>
+              <option value="सामान्य हिंदी व संस्कृत">सामान्य हिंदी व संस्कृत</option>
+              <option value="अंग्रेजी (English)">अंग्रेजी (English)</option>
+              <option value="भौतिक विज्ञान (Physics)">भौतिक विज्ञान (Physics)</option>
+              <option value="रसायन विज्ञान (Chemistry)">रसायन विज्ञान (Chemistry)</option>
+              <option value="गणित (Mathematics)">गणित (Mathematics)</option>
+              <option value="जीव विज्ञान (Biology)">जीव विज्ञान (Biology)</option>
               <option value="सामान्य ज्ञान">सामान्य ज्ञान</option>
               <option value="भारतीय संविधान">भारतीय संविधान</option>
-              <option value="गणित">गणित</option>
-              <option value="सामान्य विज्ञान">सामान्य विज्ञान</option>
-              <option value="हिंदी व्याकरण">हिंदी व्याकरण</option>
             </select>
           </div>
         </div>
-        <input type="text" id="noteSearchBox" class="field-input" oninput="renderNotes()" placeholder="नोट्स खोजें..." />
+        <input type="text" id="noteSearchBox" class="field-input" oninput="renderNotes()" placeholder="नोट्स खोजें (जैसे: 12th, भोजस्यौदार्यम्, English, Physics)..." />
         <div id="notesCardsBox"></div>
       </div>
 
@@ -366,11 +364,11 @@
         <div class="grid-2">
           <div class="field-group">
             <label for="genTopicField">टॉपिक</label>
-            <input type="text" id="genTopicField" class="field-input" value="भारतीय अर्थव्यवस्था व बजट" />
+            <input type="text" id="genTopicField" class="field-input" value="Class 12 English — The Last Lesson Summary" />
           </div>
           <div class="field-group">
             <label for="genSubjField">विषय</label>
-            <input type="text" id="genSubjField" class="field-input" value="सामान्य ज्ञान" />
+            <input type="text" id="genSubjField" class="field-input" value="अंग्रेजी (English)" />
           </div>
         </div>
         <button type="button" class="btn-primary" onclick="generateAiNoteCard()">AI नोट्स बनाएँ व लाइब्रेरी में जोड़ें</button>
@@ -409,8 +407,8 @@
           <span class="pill">WELCOME GREETING</span>
         </div>
         <div class="field-group">
-          <label for="loginNameInput">Student ka Naam (Jaise: Mohit)</label>
-          <input type="text" id="loginNameInput" class="field-input" placeholder="Apna naam likhein (jaise: Mohit)" />
+          <label for="loginNameInput">Student ka Naam (Login ke baad aapke naam se Hello aayega)</label>
+          <input type="text" id="loginNameInput" class="field-input" placeholder="Apna naam likhein" />
         </div>
         <div class="field-group">
           <label for="loginPhoneInput">Mobile Number</label>
@@ -432,13 +430,28 @@
 
   <script>
     const LEVELS = [
-      "Class 11", "SSC", "UPSC", "Railway", "Banking", "Police", "Defence",
+      "Class 12", "Class 11", "SSC", "UPSC", "Railway", "Banking", "Police", "Defence",
       "NDA", "CDS", "JEE", "NEET", "CUET", "CTET", "UPTET",
       "UPSSSC PET", "State PCS", "Polytechnic", "ITI", "Other Entrance Exams"
     ];
 
     const SUBJECTS = {
-      "Class 11": ["भौतिक विज्ञान (Physics)", "रसायन विज्ञान (Chemistry)", "गणित (Mathematics)", "जीव विज्ञान (Biology)", "सामान्य हिंदी"],
+      "Class 12": [
+        "भौतिक विज्ञान (Physics)",
+        "रसायन विज्ञान (Chemistry)",
+        "गणित (Mathematics)",
+        "जीव विज्ञान (Biology)",
+        "सामान्य हिंदी व संस्कृत",
+        "अंग्रेजी (English)"
+      ],
+      "Class 11": [
+        "भौतिक विज्ञान (Physics)",
+        "रसायन विज्ञान (Chemistry)",
+        "गणित (Mathematics)",
+        "जीव विज्ञान (Biology)",
+        "सामान्य हिंदी",
+        "अंग्रेजी (English)"
+      ],
       "SSC": ["सामान्य जागरूकता (GS)", "गणित (Quant)", "तर्कशक्ति (Reasoning)", "सामान्य हिंदी / English"],
       "UPSC": ["भारतीय राजव्यवस्था एवं संविधान", "इतिहास", "भूगोल", "अर्थव्यवस्था"],
       "Railway": ["सामान्य विज्ञान", "सामान्य ज्ञान", "गणित", "रीजनिंग"],
@@ -459,14 +472,98 @@
       "Other Entrance Exams": ["सामान्य योग्यता", "विषय ज्ञान", "सामान्य जागरूकता"]
     };
 
-    const CLASS11_PHY_CH = [
-      { hi: "मात्रक और मापन", en: "Units and Measurements" },
-      { hi: "सरल रेखा में गति", en: "Motion in a Straight Line" },
-      { hi: "समतल में गति", en: "Motion in a Plane" },
-      { hi: "गति के नियम", en: "Laws of Motion" },
-      { hi: "कार्य, ऊर्जा और शक्ति", en: "Work, Energy and Power" },
-      { hi: "गुरुत्वाकर्षण", en: "Gravitation" }
-    ];
+    const FULL_CHAPTERS = {
+      "Class 12||भौतिक विज्ञान (Physics)": [
+        { hi: "विद्युत आवेश तथा क्षेत्र", en: "Electric Charges and Fields" },
+        { hi: "स्थिरवैद्युत विभव तथा धारिता", en: "Electrostatic Potential and Capacitance" },
+        { hi: "विद्युत धारा", en: "Current Electricity" },
+        { hi: "गतिमान आवेश और चुंबकत्व", en: "Moving Charges and Magnetism" },
+        { hi: "चुंबकत्व एवं द्रव्य", en: "Magnetism and Matter" },
+        { hi: "विद्युतचुंबकीय प्रेरण", en: "Electromagnetic Induction" },
+        { hi: "प्रत्यावर्ती धारा", en: "Alternating Current" },
+        { hi: "विद्युतचुंबकीय तरंगें", en: "Electromagnetic Waves" },
+        { hi: "किरण प्रकाशिकी एवं प्रकाशिक यंत्र", en: "Ray Optics and Optical Instruments" },
+        { hi: "तरंग प्रकाशिकी", en: "Wave Optics" },
+        { hi: "विकिरण तथा द्रव्य की द्वैत प्रकृति", en: "Dual Nature of Radiation and Matter" },
+        { hi: "परमाणु", en: "Atoms" },
+        { hi: "नाभिक", en: "Nuclei" },
+        { hi: "अर्धचालक इलेक्ट्रॉनिकी", en: "Semiconductor Electronics" }
+      ],
+      "Class 12||रसायन विज्ञान (Chemistry)": [
+        { hi: "विलयन", en: "Solutions" },
+        { hi: "वैद्युतरसायन", en: "Electrochemistry" },
+        { hi: "रासायनिक बलगतिकी", en: "Chemical Kinetics" },
+        { hi: "d एवं f ब्लॉक के तत्व", en: "The d- and f-Block Elements" },
+        { hi: "उपसहसंयोजन यौगिक", en: "Coordination Compounds" },
+        { hi: "हैलोऐल्केन तथा हैलोऐरीन", en: "Haloalkanes and Haloarenes" },
+        { hi: "ऐल्कोहॉल, फ़ीनॉल एवं ईथर", en: "Alcohols, Phenols and Ethers" },
+        { hi: "ऐल्डिहाइड, कीटोन एवं कार्बोक्सिलिक अम्ल", en: "Aldehydes, Ketones and Carboxylic Acids" },
+        { hi: "ऐमीन", en: "Amines" },
+        { hi: "जैव-अणु", en: "Biomolecules" }
+      ],
+      "Class 12||गणित (Mathematics)": [
+        { hi: "संबंध एवं फलन", en: "Relations and Functions" },
+        { hi: "प्रतिलोम त्रिकोणमितीय फलन", en: "Inverse Trigonometric Functions" },
+        { hi: "आव्यूह", en: "Matrices" },
+        { hi: "सारणिक", en: "Determinants" },
+        { hi: "सांतत्य तथा अवकलनीयता", en: "Continuity and Differentiability" },
+        { hi: "अवकलज के अनुप्रयोग", en: "Application of Derivatives" },
+        { hi: "समाकलन", en: "Integrals" },
+        { hi: "समाकलनों के अनुप्रयोग", en: "Application of Integrals" },
+        { hi: "अवकल समीकरण", en: "Differential Equations" },
+        { hi: "सदिश बीजगणित", en: "Vector Algebra" },
+        { hi: "त्रि-विमीय ज्यामिति", en: "Three Dimensional Geometry" },
+        { hi: "रैखिक प्रोग्रामन", en: "Linear Programming" },
+        { hi: "प्रायिकता", en: "Probability" }
+      ],
+      "Class 12||जीव विज्ञान (Biology)": [
+        { hi: "पुष्पी पादपों में लैंगिक जनन", en: "Sexual Reproduction in Flowering Plants" },
+        { hi: "मानव जनन", en: "Human Reproduction" },
+        { hi: "जनन स्वास्थ्य", en: "Reproductive Health" },
+        { hi: "वंशागति तथा विविधता के सिद्धांत", en: "Principles of Inheritance and Variation" },
+        { hi: "वंशागति के आणविक आधार", en: "Molecular Basis of Inheritance" },
+        { hi: "विकास", en: "Evolution" },
+        { hi: "मानव स्वास्थ्य तथा रोग", en: "Human Health and Disease" },
+        { hi: "मानव कल्याण में सूक्ष्म जीव", en: "Microbes in Human Welfare" },
+        { hi: "जैव प्रौद्योगिकी - सिद्धांत व प्रक्रम", en: "Biotechnology: Principles and Processes" },
+        { hi: "जैव प्रौद्योगिकी एवं उसके उपयोग", en: "Biotechnology and its Applications" },
+        { hi: "जीव और समष्टियाँ", en: "Organisms and Populations" },
+        { hi: "पारितंत्र", en: "Ecosystem" },
+        { hi: "जैव विविधता एवं संरक्षण", en: "Biodiversity and Conservation" }
+      ],
+      "Class 12||सामान्य हिंदी व संस्कृत": [
+        { hi: "गद्य — राष्ट्र का स्वरूप (वासुदेवशरण अग्रवाल)", en: "Prose: Rashtra Ka Swaroop" },
+        { hi: "गद्य — अशोक के फूल (हजारीप्रसाद द्विवेदी)", en: "Prose: Ashok Ke Phool" },
+        { hi: "गद्य — भाषा और आधुनिकता (प्रो. जी. सुन्दर रेड्डी)", en: "Prose: Bhasha Aur Adhunikta" },
+        { hi: "गद्य — निंदा रस (हरिशंकर परसाई)", en: "Prose: Ninda Ras" },
+        { hi: "काव्य — पवन दूतिका, कैकेयी का अनुताप, श्रद्धा-मनु", en: "Poetry: Pawan Dutika, Kaikeyi Ka Anutap, Shraddha-Manu" },
+        { hi: "काव्य — नौका विहार, अभिनव-मनुष्य, हिरोशिमा", en: "Poetry: Nauka Vihar, Abhinav Manushya, Hiroshima" },
+        { hi: "कथा साहित्य — ध्रुवयात्रा, पंचलाइट, लाटी, बहादुर", en: "Story: Dhruvayatra, Panchlight, Lati, Bahadur" },
+        { hi: "संस्कृत खण्ड — भोजस्यौदार्यम् (सन्दर्भ व अनुवाद)", en: "Sanskrit: Bhojasyoudaryam" },
+        { hi: "साहित्य इतिहास — भारतेन्दु, द्विवेदी, शुक्ल युग व 14 विधाएँ", en: "History of Hindi Prose & 14 Genres" },
+        { hi: "काव्य सौन्दर्य — रस, छन्द, अलंकार, मुहावरे व पत्र-निबन्ध", en: "Grammar: Ras, Chhand, Alankar, Idioms & Essays" }
+      ],
+      "Class 12||अंग्रेजी (English)": [
+        { hi: "Flamingo — The Last Lesson (अंतिम पाठ)", en: "Flamingo: The Last Lesson" },
+        { hi: "Flamingo — Lost Spring (खोया हुआ वसंत)", en: "Flamingo: Lost Spring" },
+        { hi: "Flamingo — Deep Water (गहरा पानी)", en: "Flamingo: Deep Water" },
+        { hi: "Flamingo — The Rattrap (चूहेदानी)", en: "Flamingo: The Rattrap" },
+        { hi: "Flamingo — Indigo (नील आंदोलन)", en: "Flamingo: Indigo" },
+        { hi: "Poetry — My Mother at Sixty-Six & Keeping Quiet", en: "Poetry: My Mother at Sixty-Six & Keeping Quiet" },
+        { hi: "Poetry — A Thing of Beauty & Aunt Jennifer's Tigers", en: "Poetry: A Thing of Beauty & Aunt Jennifer's Tigers" },
+        { hi: "Vistas — The Third Level, The Tiger King & On the Face of It", en: "Vistas: The Third Level, The Tiger King & On the Face of It" },
+        { hi: "Grammar — Narration, Synthesis, Transformation & Syntax", en: "Grammar: Narration, Synthesis, Transformation & Syntax" },
+        { hi: "Reading & Writing — Unseen Passage, Letter & Article Writing", en: "Reading & Writing: Unseen Passage, Letter & Article" }
+      ],
+      "Class 11||भौतिक विज्ञान (Physics)": [
+        { hi: "मात्रक और मापन", en: "Units and Measurements" },
+        { hi: "सरल रेखा में गति", en: "Motion in a Straight Line" },
+        { hi: "समतल में गति", en: "Motion in a Plane" },
+        { hi: "गति के नियम", en: "Laws of Motion" },
+        { hi: "कार्य, ऊर्जा और शक्ति", en: "Work, Energy and Power" },
+        { hi: "गुरुत्वाकर्षण", en: "Gravitation" }
+      ]
+    };
 
     const ENGLISH_DAYS = {
       1: { words: "Open (खोलना), Close (बंद करना), Help (मदद), Listen (सुनना), Speak (बोलना)", lines: ["1. Please open the door.", "2. Please close the book.", "3. Can you help me?", "4. Listen to me carefully.", "5. I want to speak English."] },
@@ -478,24 +575,42 @@
       7: { words: "Easy (आसान), Hard (कठिन), Happy (खुश), Tired (थका हुआ), Sure (पक्का)", lines: ["1. English is easy.", "2. I am happy today.", "3. I am a little tired.", "4. Yes, I am sure.", "5. I can speak English."] }
     };
 
-    let notesData = JSON.parse(localStorage.getItem("epNotesStoreV2") || "null") || [
-      { id: "1", exam: "SSC", subject: "गणित", topic: "प्रतिशत (Percentage) शॉर्ट नोट्स", body: "सूत्र: (प्राप्त ÷ कुल) × 100। उदाहरण: 80 में से 20 = 25%।" },
-      { id: "2", exam: "UPSC & State", subject: "भारतीय संविधान", topic: "मौलिक अधिकार (अनुच्छेद 12–35)", body: "भाग-3 में मौलिक अधिकार; अनुच्छेद 32 संवैधानिक उपचार का अधिकार।" },
-      { id: "3", exam: "Railway", subject: "सामान्य विज्ञान", topic: "ओम का नियम (V = I × R)", body: "स्थिर ताप पर विभवान्तर धारा के समानुपाती होता है।" },
-      { id: "4", exam: "Other Exams", subject: "हिंदी व्याकरण", topic: "संधि व समास", body: "वर्णों का मेल संधि (विद्या + आलय = विद्यालय); शब्दों का मेल समास।" }
+    let notesData = JSON.parse(localStorage.getItem("epNotesStoreV3") || "null") || [
+      { id: "c12_1", exam: "Class 12", subject: "सामान्य हिंदी व संस्कृत", topic: "12th संस्कृत — भोजस्यौदार्यम् (सन्दर्भ, शब्दार्थ व अनुवाद)", body: "राजा भोज ने दरिद्र कवि को 'शिव, शिव' कहकर प्रत्येक अक्षर पर एक लाख मुद्राएँ दीं। सीता व कालिदास के प्रभात वर्णन के श्लोक बोर्ड परीक्षा के लिए अत्यंत महत्वपूर्ण हैं।" },
+      { id: "c12_2", exam: "Class 12", subject: "सामान्य हिंदी व संस्कृत", topic: "12th हिन्दी — भारतेन्दु, द्विवेदी, शुक्ल युग व 14 विधाएँ", body: "भारतेन्दु युग (1868–1900), द्विवेदी युग (1900–1922, सरस्वती पत्रिका 1903), शुक्ल युग (1919–1938), शुक्लोत्तर युग (1938+)। प्रमुख विधाएँ: उपन्यास, कहानी, निबन्ध, रेखाचित्र, संस्मरण, जीवनी, आत्मकथा, नाटक, एकांकी।" },
+      { id: "c12_3", exam: "Class 12", subject: "अंग्रेजी (English)", topic: "12th English — Flamingo & Vistas Important Summary", body: "The Last Lesson (M. Hamel & Franz - importance of mother tongue), Lost Spring (Saheb & Mukesh), Deep Water (William Douglas overcoming fear), The Tiger King." },
+      { id: "c12_4", exam: "Class 12", subject: "भौतिक विज्ञान (Physics)", topic: "12th Physics — All Key Formulas (Ch 1 to 14)", body: "कूलॉम नियम F = k·q1·q2/r², ओम नियम V = I·R, फैराडे नियम e = -dΦ/dt, लेंस सूत्र 1/f = 1/v - 1/u, आइंस्टीन समीकरण Kmax = hν - Φ0।" },
+      { id: "c12_5", exam: "Class 12", subject: "रसायन विज्ञान (Chemistry)", topic: "12th Chemistry — Solutions, Electrochemistry & Organic", body: "राउल्ट का नियम, नेर्न्स्ट समीकरण, प्रथम कोटि अभिक्रिया t1/2 = 0.693/k, ऐल्डोल संघनन व कैनिजारो अभिक्रिया।" },
+      { id: "c12_6", exam: "Class 12", subject: "गणित (Mathematics)", topic: "12th Maths — Calculus, Matrices & Vector Notes", body: "d/dx(sin x) = cos x, ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C, सारणिक |A|, सदिश गुणनफल a·b = |a||b|cosθ।" },
+      { id: "c12_7", exam: "Class 12", subject: "जीव विज्ञान (Biology)", topic: "12th Biology — Genetics, Biotech & Ecology", body: "मेंडल के आनुवंशिकता नियम, DNA प्रतिकृति, PCR व पुनर्योगज DNA तकनीक, पारितंत्र में ऊर्जा प्रवाह (10% नियम)।" },
+      { id: "comp_1", exam: "SSC", subject: "गणित (Mathematics)", topic: "प्रतिशत (Percentage) शॉर्ट नोट्स", body: "सूत्र: (प्राप्त ÷ कुल) × 100। उदाहरण: 80 में से 20 = 25%।" },
+      { id: "comp_2", exam: "UPSC & State", subject: "भारतीय संविधान", topic: "मौलिक अधिकार (अनुच्छेद 12–35)", body: "भाग-3 में मौलिक अधिकार; अनुच्छेद 32 संवैधानिक उपचार का अधिकार।" }
     ];
 
     let lang = "hi", rQs = [], rAns = [], rIdx = 0, rMeta = null, aiLastText = "", retryNum = 0;
 
     function applyStudentGreeting(nameStr) {
-      const clean = (nameStr || "").trim() || "Mohit";
-      document.getElementById("greetMainText").textContent = "Hello " + clean + " aap kese hoo";
-      document.getElementById("greetSubText").textContent = "स्वागत है " + clean + "! आज की पढ़ाई और प्रैक्टिस शुरू करें।";
+      const clean = (nameStr || "").trim();
+      if (!clean || clean.toLowerCase() === "mohit") {
+        document.getElementById("greetMainText").textContent = "Hello bachho aap kese hoo";
+        document.getElementById("greetSubText").textContent = "स्वागत है! आज की पढ़ाई और प्रैक्टिस शुरू करें।";
+      } else {
+        document.getElementById("greetMainText").textContent = "Hello " + clean + " aap kese hoo";
+        document.getElementById("greetSubText").textContent = "स्वागत है " + clean + "! आज की पढ़ाई और प्रैक्टिस शुरू करें।";
+      }
     }
 
     function loginWithStudentName() {
-      const nm = document.getElementById("loginNameInput").value.trim() || "Mohit";
+      const nm = document.getElementById("loginNameInput").value.trim();
       const ph = document.getElementById("loginPhoneInput").value.trim();
+      if (!nm) {
+        localStorage.removeItem("epLoggedStudent");
+        applyStudentGreeting("");
+        const st = document.getElementById("loginStatusBox");
+        st.textContent = "Hello bachho aap kese hoo";
+        st.classList.add("active");
+        return;
+      }
       localStorage.setItem("epLoggedStudent", JSON.stringify({ name: nm, phone: ph }));
       applyStudentGreeting(nm);
       const st = document.getElementById("loginStatusBox");
@@ -531,7 +646,8 @@
     }
 
     function getChapters(lv, subj) {
-      if (lv === "Class 11" && subj.indexOf("Physics") !== -1) return CLASS11_PHY_CH;
+      const k = lv + "||" + subj;
+      if (FULL_CHAPTERS[k]) return FULL_CHAPTERS[k];
       return [
         { hi: subj + " — अध्याय 1: मूल अवधारणाएँ", en: subj + " — Chapter 1: Core Concepts" },
         { hi: subj + " — अध्याय 2: प्रमुख नियम एवं सिद्धांत", en: subj + " — Chapter 2: Key Rules & Principles" },
@@ -634,7 +750,7 @@
       const tp = document.getElementById("aiQuestionInput").value.trim() || document.getElementById("aiTopicSelect").value;
       aiLastText = notUnderstood
         ? ("आइए '" + tp + "' को और आसान हिंदी में नए उदाहरण से समझते हैं (#" + retryNum + "):\nमान लीजिए 10 वस्तुओं में से 2 वस्तुएँ अलग हैं, तो 2/10 = 20%। कठिन शब्द: Concept = अवधारणा, Example = उदाहरण।")
-        : ("नमस्ते! '" + tp + "' को बिल्कुल बेसिक से आसान हिंदी में समझते हैं:\nपहले नियम को छोटे भाग में बाँटें और अभ्यास करें। कठिन शब्द: Definition = परिभाषा, Revision = दोहराव।");
+        : ("नमस्ते बच्चों! '" + tp + "' को बिल्कुल बेसिक से आसान हिंदी में समझते हैं:\nपहले नियम को छोटे भाग में बाँटें और अभ्यास करें। कठिन शब्द: Definition = परिभाषा, Revision = दोहराव।");
       const out = document.getElementById("aiTeacherOutput");
       out.textContent = aiLastText;
       out.classList.add("active");
@@ -659,7 +775,7 @@
       const list = notesData.filter(function (n) {
         if (ex !== "ALL" && n.exam !== ex) return false;
         if (sb !== "ALL" && n.subject !== sb) return false;
-        if (q && (n.topic + " " + n.body + " " + n.exam).toLowerCase().indexOf(q) === -1) return false;
+        if (q && (n.topic + " " + n.body + " " + n.exam + " " + n.subject).toLowerCase().indexOf(q) === -1) return false;
         return true;
       });
       document.getElementById("notesBadgeCount").textContent = list.length + " Notes";
@@ -677,8 +793,8 @@
       const tp = document.getElementById("genTopicField").value.trim() || "मुख्य टॉपिक";
       const sb = document.getElementById("genSubjField").value.trim() || "सामान्य ज्ञान";
       const body = "• आसान हिंदी नोट्स: '" + tp + "' के मुख्य नियम व बिंदु समझें।\n• कठिन शब्द: Concept = अवधारणा, Practice = अभ्यास।";
-      notesData.unshift({ id: String(Date.now()), exam: "SSC", subject: sb, topic: tp, body: body });
-      localStorage.setItem("epNotesStoreV2", JSON.stringify(notesData));
+      notesData.unshift({ id: String(Date.now()), exam: "Class 12", subject: sb, topic: tp, body: body });
+      localStorage.setItem("epNotesStoreV3", JSON.stringify(notesData));
       renderNotes();
       const out = document.getElementById("genNoteResult");
       out.textContent = "AI Generated Notes (" + tp + ")\n" + body;
@@ -701,11 +817,12 @@
     }
 
     const savedStudent = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
-    if (savedStudent && savedStudent.name) {
+    if (savedStudent && savedStudent.name && savedStudent.name.toLowerCase() !== "mohit") {
       document.getElementById("loginNameInput").value = savedStudent.name;
       applyStudentGreeting(savedStudent.name);
     } else {
-      applyStudentGreeting("Mohit");
+      localStorage.removeItem("epLoggedStudent");
+      applyStudentGreeting("");
     }
     initLevels();
     renderNotes();
