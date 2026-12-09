@@ -3,198 +3,179 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EDUCATIONAL POINT — 11th, 12th & All Competitive Exams</title>
+  <title>EDUCATIONAL POINT — All India Competitive Exams Pro Hub</title>
   <style>
     :root {
-      --bg-app: #eef2f6;
-      --bg-card: #ffffff;
-      --bg-soft: #f8fafc;
-      --border-light: #e2e8f0;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --brand-blue: #1d4ed8;
+      --bg-app: #0b1120;
+      --bg-card: #111827;
+      --bg-soft: #1e293b;
+      --border-light: #334155;
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --brand-blue: #3b82f6;
       --brand-orange: #f97316;
-      --brand-green: #16a34a;
+      --brand-green: #22c55e;
+      --brand-gold: #fbbf24;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: "Noto Sans Devanagari", Arial, sans-serif;
-      background: var(--bg-app);
+      font-family: "Noto Sans Devanagari", system-ui, Arial, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg-app) 55%);
       color: var(--text-main);
-      padding: 12px 12px 88px;
+      padding: 12px 12px 86px;
       min-height: 100vh;
     }
-    .container { max-width: 660px; margin: 0 auto; }
+    .container { max-width: 680px; margin: 0 auto; }
 
     .app-header {
-      background: linear-gradient(135deg, #1e3a8a, #1d4ed8 55%, #ea580c);
-      color: #ffffff;
-      border-radius: 18px;
-      padding: 14px 16px;
+      background: linear-gradient(135deg, #1d4ed8, #7c2d12 85%, #ea580c);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 20px;
+      padding: 15px 16px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
-    .app-header h1 { margin: 0; font-size: 17px; }
-    .app-header p { margin: 2px 0 0; font-size: 11.5px; color: #ffedd5; }
+    .app-header h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; }
+    .app-header p { margin: 3px 0 0; font-size: 11.5px; color: #ffedd5; }
 
     @keyframes greetFloat {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-4px) scale(1.015); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
     }
     @keyframes waveHand {
       0%, 100% { transform: rotate(0deg); }
       50% { transform: rotate(18deg); }
     }
-    .animated-greet-banner {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: linear-gradient(135deg, #eff6ff, #fff7ed);
-      border: 2px solid #93c5fd;
-      border-radius: 16px;
-      padding: 11px 14px;
-      margin-bottom: 10px;
-      animation: greetFloat 2.6s ease-in-out infinite;
+    .greet-banner {
+      display: flex; align-items: center; gap: 12px;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.75), rgba(124, 45, 18, 0.65));
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 16px; padding: 11px 14px; margin-bottom: 10px;
+      animation: greetFloat 2.8s ease-in-out infinite;
     }
-    .greet-icon-badge {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #1d4ed8, #f97316); color: #ffffff;
+    .greet-badge {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #fbbf24); color: #0f172a;
       display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
       animation: waveHand 1.6s ease-in-out infinite; transform-origin: 70% 70%;
     }
-    .greet-main-text { font-size: 15.5px; font-weight: 800; color: #1e3a8a; }
-    .greet-sub-text { font-size: 11.5px; color: #475569; margin-top: 2px; }
+    .greet-title { font-size: 15px; font-weight: 800; color: #fef08a; }
+    .greet-sub { font-size: 11.5px; color: #e2e8f0; margin-top: 2px; }
 
-    .special-link-bar {
-      background: #ffffff;
-      border: 1.5px solid #93c5fd;
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12px;
+    .link-strip {
+      background: var(--bg-card); border: 1px solid var(--border-light);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px;
     }
-    .special-link-bar a {
-      color: #1d4ed8;
-      font-weight: 700;
-      text-decoration: none;
-      word-break: break-all;
-    }
+    .link-strip a { color: #93c5fd; font-weight: 700; text-decoration: none; word-break: break-all; }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
     .card {
       background: var(--bg-card); border: 1px solid var(--border-light);
-      border-radius: 16px; padding: 15px; margin-bottom: 12px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+      border-radius: 18px; padding: 15px; margin-bottom: 12px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
     .card-title {
-      margin: 0 0 8px; font-size: 16px; color: var(--text-main);
+      margin: 0 0 8px; font-size: 16px; color: #ffffff;
       display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .pill {
-      background: #eff6ff; color: var(--brand-blue); border: 1px solid #bfdbfe;
+      background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(147, 197, 253, 0.35);
       font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-    .ai-label {
-      display: inline-block; background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
-      font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    .gold-pill {
+      background: rgba(251, 191, 36, 0.18); color: #fde047; border: 1px solid rgba(251, 191, 36, 0.45);
+      font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 520px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .field-group { margin-bottom: 10px; }
     .field-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-sub); margin-bottom: 4px; }
-    .field-input, .field-select, .field-textarea {
+    .field-select, .field-input {
       width: 100%; padding: 10px 12px; border-radius: 12px;
-      border: 1.5px solid #cbd5e1; background: var(--bg-soft); color: var(--text-main);
+      border: 1.5px solid #475569; background: var(--bg-soft); color: var(--text-main);
       font-size: 13.5px; font-family: inherit;
     }
-    .field-textarea { min-height: 70px; resize: vertical; }
-
-    .btn-primary {
-      background: var(--brand-blue); color: #ffffff; border: none;
-      border-radius: 10px; padding: 10px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .btn-orange {
-      background: var(--brand-orange); color: #ffffff; border: none;
-      border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-green {
-      background: var(--brand-green); color: #ffffff; border: none;
-      border-radius: 10px; padding: 9px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-soft {
-      background: #e2e8f0; color: #0f172a; border: none;
-      border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
 
     .lang-group { display: inline-flex; gap: 6px; }
     .lang-btn {
       padding: 6px 11px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,0.45);
-      background: rgba(255,255,255,0.14); color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer;
+      background: rgba(0,0,0,0.22); color: #ffffff; font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
-    .lang-btn.active { background: #ffffff; color: #1d4ed8; border-color: #ffffff; }
+    .lang-btn.active { background: #fbbf24; color: #0f172a; border-color: #fbbf24; }
 
-    .star-row { display: flex; gap: 6px; margin: 8px 0; }
-    .star-btn {
-      font-size: 24px; background: transparent; border: none; color: #cbd5e1; cursor: pointer; padding: 2px;
+    .module-tabs {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px;
     }
-    .star-btn.active { color: #f59e0b; }
-
-    .chapter-row, .note-card, .perf-box {
-      background: var(--bg-soft); border: 1px solid var(--border-light);
-      border-radius: 14px; padding: 11px 12px; margin-top: 8px;
+    .mod-chip {
+      background: var(--bg-soft); color: var(--text-sub); border: 1px solid var(--border-light);
+      border-radius: 999px; padding: 7px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
-    .chapter-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .mod-chip.active { background: var(--brand-orange); color: #ffffff; border-color: var(--brand-orange); }
 
-    .output-box, .result-box {
-      display: none; background: var(--bg-soft); border-left: 4px solid var(--brand-blue);
-      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px;
-      line-height: 1.6; white-space: pre-line; border-top: 1px solid var(--border-light);
+    .content-box {
+      background: var(--bg-soft); border: 1px solid var(--border-light); border-left: 4px solid var(--brand-gold);
+      border-radius: 14px; padding: 13px; font-size: 13.5px; line-height: 1.65; white-space: pre-line;
     }
-    .output-box.active, .result-box.active { display: block; }
 
-    .q-text { font-size: 15px; font-weight: 700; line-height: 1.5; margin: 8px 0 10px; white-space: pre-line; }
+    .btn-primary {
+      background: var(--brand-blue); color: #ffffff; border: none;
+      border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-orange {
+      background: var(--brand-orange); color: #ffffff; border: none;
+      border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
+    .btn-green {
+      background: var(--brand-green); color: #052e16; border: none;
+      border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+    }
+    .btn-soft {
+      background: #334155; color: #f8fafc; border: none;
+      border-radius: 10px; padding: 8px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn-row { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+
     .opt-btn {
-      display: block; width: 100%; text-align: left; background: var(--bg-soft); color: var(--text-main);
-      border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13.5px; cursor: pointer;
+      display: block; width: 100%; text-align: left; background: var(--bg-card); color: var(--text-main);
+      border: 1.5px solid #475569; border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 13px; cursor: pointer;
     }
-    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
-    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .opt-btn.correct { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; color: #bbf7d0; font-weight: 700; }
+    .opt-btn.wrong { background: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fecaca; }
+
+    .star-row { display: flex; gap: 6px; margin: 6px 0; }
+    .star-btn { font-size: 24px; background: transparent; border: none; color: #475569; cursor: pointer; padding: 2px; }
+    .star-btn.active { color: #fbbf24; }
 
     .bottom-nav {
-      position: fixed; bottom: 8px; left: 8px; right: 8px; max-width: 660px; margin: 0 auto;
-      background: #ffffff; border: 1px solid var(--border-light); border-radius: 16px;
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 5px 3px; z-index: 999;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.12);
+      position: fixed; bottom: 8px; left: 8px; right: 8px; max-width: 680px; margin: 0 auto;
+      background: #0f172a; border: 1px solid #334155; border-radius: 16px;
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 5px; z-index: 999;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
     .nav-btn {
       background: transparent; border: none; color: var(--text-sub);
-      font-size: 10.5px; font-weight: 700; padding: 7px 2px; border-radius: 10px; cursor: pointer;
+      font-size: 11px; font-weight: 700; padding: 7px 4px; border-radius: 10px; cursor: pointer;
     }
-    .nav-btn.active { background: #eff6ff; color: var(--brand-blue); }
+    .nav-btn.active { background: rgba(249, 115, 22, 0.2); color: #fdba74; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="app-header">
       <div>
-        <h1>EDUCATIONAL POINT</h1>
-        <p>11th • 12th • All Competitive Exams (हिंदी में) • Notes &amp; PDFs</p>
+        <h1>EDUCATIONAL POINT • ALL INDIA EXAMS</h1>
+        <p>20 Categories • All Exams • Hindi &amp; English • AI Voice • 2D Lessons • Tests</p>
       </div>
       <div class="lang-group">
         <button type="button" class="lang-btn active" id="btnLangHi" onclick="setLang('hi')">[ हिंदी ]</button>
@@ -202,664 +183,445 @@
       </div>
     </div>
 
-    <!-- Animated Login Greeting Banner -->
-    <div class="animated-greet-banner" id="animatedGreetBanner">
-      <div class="greet-icon-badge" id="greetIconBadge">👋</div>
+    <div class="greet-banner">
+      <div class="greet-badge">👋</div>
       <div>
-        <div class="greet-main-text" id="greetMainText">Hello bachho aap kese hoo</div>
-        <div class="greet-sub-text" id="greetSubText">स्वागत है! 11th, 12th और सभी प्रतियोगी परीक्षाओं की तैयारी शुरू करें।</div>
+        <div class="greet-title" id="greetMainText">Hello bachho aap kese hoo</div>
+        <div class="greet-sub">ऑल इंडिया कॉम्पिटिटिव परीक्षाओं का संपूर्ण स्टडी मटेरियल, नोट्स, रणनीति व टेस्ट सीरीज</div>
       </div>
     </div>
 
-    <!-- Special Direct App Link Box -->
-    <div class="special-link-bar">
-      <div>
-        <strong>Direct App Link:</strong>
-        <a href="https://ayushharit.github.io/Educational-Point/" target="_blank" rel="noopener">https://ayushharit.github.io/Educational-Point/</a>
-      </div>
-      <button type="button" class="btn-soft" onclick="copySpecialAppLink()">Copy Link</button>
+    <div class="link-strip">
+      <div><strong>Special App Link:</strong> <a href="https://ayushharit.github.io/Educational-Point/" target="_blank" rel="noopener">https://ayushharit.github.io/Educational-Point/</a></div>
+      <button type="button" class="btn-soft" onclick="copyAppLink()">Copy Link</button>
     </div>
 
-    <!-- TAB 1: 11TH, 12TH & ALL COMPETITIVE EXAMS CHAPTER-WISE TESTS -->
-    <div class="screen active" id="screen-tests">
+    <!-- SCREEN 1: ALL INDIA COMPETITIVE EXAMS HUB -->
+    <div class="screen active" id="screen-exams">
       <div class="card">
         <div class="card-title">
-          <span>11th, 12th &amp; All Competitive Exams — Chapter Tests</span>
-          <span class="pill">FULL CHAPTERS</span>
-        </div>
-
-        <div class="grid-3">
-          <div class="field-group">
-            <label for="levelSelect">1. Class / Exam</label>
-            <select id="levelSelect" class="field-select" onchange="onLevelChange()"></select>
-          </div>
-          <div class="field-group">
-            <label for="subjectSelect">2. Subject</label>
-            <select id="subjectSelect" class="field-select" onchange="renderChapters()"></select>
-          </div>
-          <div class="field-group">
-            <label for="testTypeSelect">Test Type</label>
-            <select id="testTypeSelect" class="field-select">
-              <option value="Basic Test">Basic Test</option>
-              <option value="Practice Test">Practice Test</option>
-              <option value="Important Questions Test">Important Questions Test</option>
-              <option value="Previous Year Questions Test">Previous Year Questions Test</option>
-              <option value="Advanced Test">Advanced Test</option>
-              <option value="Full Chapter Test">Full Chapter Test</option>
-            </select>
-          </div>
+          <span>1. Category &amp; Exam Chunein</span>
+          <span class="gold-pill" id="selectedExamBadge">UPSC CSE (IAS)</span>
         </div>
 
         <div class="grid-2">
           <div class="field-group">
-            <label for="lengthSelect">Questions Count</label>
-            <select id="lengthSelect" class="field-select">
-              <option value="10">10 Questions</option>
-              <option value="20">20 Questions</option>
-              <option value="30">30 Questions</option>
-              <option value="50">50 Questions</option>
-              <option value="100">100 Questions</option>
-            </select>
+            <label for="categorySelect">Exam Category (20 Categories)</label>
+            <select id="categorySelect" class="field-select" onchange="onCategoryChange()"></select>
           </div>
           <div class="field-group">
-            <label for="formatSelect">Question Format</label>
-            <select id="formatSelect" class="field-select">
-              <option value="Mixed">Mixed Formats</option>
-              <option value="Multiple Choice Questions">Multiple Choice Questions</option>
-              <option value="True or False">True or False</option>
-              <option value="Fill in the Blanks">Fill in the Blanks</option>
-              <option value="Match the Following">Match the Following</option>
-              <option value="Numerical Questions">Numerical Questions</option>
-              <option value="Assertion and Reason">Assertion and Reason</option>
-            </select>
+            <label for="examSelect">Competitive Exam</label>
+            <select id="examSelect" class="field-select" onchange="onExamChange()"></select>
           </div>
         </div>
-      </div>
 
-      <div class="card">
-        <div class="card-title">
-          <span id="chapterHeading">Chapters</span>
-          <span class="pill" id="chapterCountTag">0</span>
+        <div class="module-tabs" id="featureChipBar">
+          <button type="button" class="mod-chip active" data-mod="overview" onclick="setActiveFeature('overview')">Syllabus &amp; Strategy</button>
+          <button type="button" class="mod-chip" data-mod="notes" onclick="setActiveFeature('notes')">Subject &amp; Chapter Notes</button>
+          <button type="button" class="mod-chip" data-mod="pyq_ca" onclick="setActiveFeature('pyq_ca')">PYQ Guide &amp; Current Affairs</button>
+          <button type="button" class="mod-chip" data-mod="anim_voice" onclick="setActiveFeature('anim_voice')">2D Animation &amp; AI Voice</button>
+          <button type="button" class="mod-chip" data-mod="notif_perf" onclick="setActiveFeature('notif_perf')">Notifications &amp; Performance</button>
         </div>
-        <div id="chaptersListBox"></div>
-      </div>
 
-      <div class="card" id="activeRunnerCard" style="display:none;">
-        <div class="card-title">
-          <span id="runnerTitle">Active Test</span>
-          <span class="pill" id="runnerMeta">Q 1</span>
-        </div>
-        <div class="ai-label" id="runnerSrcBadge">AI Generated Practice Questions</div>
-        <div class="q-text" id="runnerQText"></div>
-        <div id="runnerOptsBox"></div>
+        <div class="content-box" id="examFeatureBox"></div>
+
         <div class="btn-row">
-          <button type="button" class="btn-soft" onclick="prevRunnerQ()">← Prev</button>
-          <button type="button" class="btn-green" onclick="nextRunnerQ()">Next →</button>
-          <button type="button" class="btn-orange" onclick="finishRunnerTest()">Submit</button>
+          <button type="button" class="btn-green" onclick="speakExamContent()">AI Voice Teacher से सुनें</button>
+          <button type="button" class="btn-soft" onclick="stopExamVoice()">रोकें</button>
+          <button type="button" class="btn-orange" onclick="switchScreen('mocktest')">Mock / Daily Test दें →</button>
         </div>
-        <div class="result-box" id="runnerResultBox"></div>
       </div>
     </div>
 
-    <!-- TAB 2: HINDI AI TEACHER -->
-    <div class="screen" id="screen-ai">
+    <!-- SCREEN 2: MOCK & DAILY PRACTICE TEST SERIES -->
+    <div class="screen" id="screen-mocktest">
       <div class="card">
         <div class="card-title">
-          <span>हिंदी AI शिक्षक (बेसिक से आसान हिंदी)</span>
-          <span class="pill">HINDI DEFAULT</span>
+          <span id="mockTestHeading">Mock &amp; Daily Practice Test</span>
+          <span class="pill" id="mockScorePill">Score: 0/5</span>
         </div>
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="aiTopicSelect">टॉपिक चुनें</label>
-            <select id="aiTopicSelect" class="field-select">
-              <option value="SSC / Railway / Police — सामान्य ज्ञान व संविधान">SSC / Railway / Police — सामान्य ज्ञान व संविधान</option>
-              <option value="NEET / JEE — भौतिक, रसायन व जीव विज्ञान">NEET / JEE — भौतिक, रसायन व जीव विज्ञान</option>
-              <option value="CTET / UPTET / UPSSSC PET — बाल विकास, गणित व हिंदी">CTET / UPTET / UPSSSC PET — बाल विकास, गणित व हिंदी</option>
-              <option value="12th संस्कृत — भोजस्यौदार्यम्">12th संस्कृत — भोजस्यौदार्यम्</option>
-              <option value="12th हिन्दी — भारतेन्दु, द्विवेदी व शुक्ल युग">12th हिन्दी — भारतेन्दु, द्विवेदी व शुक्ल युग</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="voiceGenderSelect">आवाज चुनें</label>
-            <select id="voiceGenderSelect" class="field-select">
-              <option value="female">Female Hindi Voice</option>
-              <option value="male">Male Hindi Voice</option>
-            </select>
-          </div>
+        <div class="content-box" id="mockQuestionBox" style="margin-bottom:8px;"></div>
+        <div id="mockOptionsBox"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-soft" onclick="prevMockQ()">← Prev</button>
+          <button type="button" class="btn-primary" onclick="nextMockQ()">Next →</button>
+          <button type="button" class="btn-orange" onclick="newMockSet()">Naya Practice Set</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: LOGIN & PROFILE -->
+    <div class="screen" id="screen-profile">
+      <div class="card">
+        <div class="card-title"><span>Student Login &amp; Greeting</span><span class="pill">PROFILE</span></div>
+        <div class="field-group">
+          <label for="studentNameInp">Student ka Naam (Login ke baad Hello [Naam] aap kese hoo aayega)</label>
+          <input type="text" id="studentNameInp" class="field-input" placeholder="Apna naam likhein" />
+        </div>
+        <button type="button" class="btn-green" onclick="saveStudentLogin()">Login / Greeting Save Karein</button>
+        <div class="content-box" id="loginMsgBox" style="display:none; margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: RATING & SHARE -->
+    <div class="screen" id="screen-rating">
+      <div class="card">
+        <div class="card-title"><span>Rate &amp; Share EDUCATIONAL POINT</span><span class="gold-pill" id="avgRatingPill">4.9 ★ (1)</span></div>
+        <div class="star-row" id="starRow">
+          <button type="button" class="star-btn active" onclick="setStar(1)">★</button>
+          <button type="button" class="star-btn active" onclick="setStar(2)">★</button>
+          <button type="button" class="star-btn active" onclick="setStar(3)">★</button>
+          <button type="button" class="star-btn active" onclick="setStar(4)">★</button>
+          <button type="button" class="star-btn active" onclick="setStar(5)">★</button>
         </div>
         <div class="field-group">
-          <label for="aiQuestionInput">अपना सवाल हिंदी में लिखें (बार-बार पूछ सकते हैं)</label>
-          <textarea id="aiQuestionInput" class="field-textarea" placeholder="यहाँ अपना सवाल लिखें..."></textarea>
+          <input type="text" id="reviewTextInp" class="field-input" placeholder="Apna review likhein (optional)..." />
         </div>
         <div class="btn-row">
-          <button type="button" class="btn-primary" onclick="askHindiTeacher(false)">हिंदी में समझाएँ</button>
-          <button type="button" class="btn-orange" onclick="askHindiTeacher(true)">मुझे समझ नहीं आया</button>
-          <button type="button" class="btn-green" onclick="speakCurrentAi()">आवाज सुनें</button>
-          <button type="button" class="btn-soft" onclick="stopCurrentAiVoice()">रोकें</button>
+          <button type="button" class="btn-orange" onclick="submitRating()">Submit Rating</button>
+          <button type="button" class="btn-primary" onclick="shareAppLink()">Share App</button>
         </div>
-        <div class="output-box" id="aiTeacherOutput"></div>
-      </div>
-    </div>
-
-    <!-- TAB 3: 12TH & ALL COMPETITIVE EXAMS NOTES + PDF SHEET -->
-    <div class="screen" id="screen-notes">
-      <div class="card">
-        <div class="card-title">
-          <span>12th &amp; All Competitive Exams — हिंदी स्टडी मटेरियल व PDF</span>
-          <span class="pill" id="notesBadgeCount">0 Notes</span>
-        </div>
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="noteExamFilter">क्लास / परीक्षा चुनें</label>
-            <select id="noteExamFilter" class="field-select" onchange="renderNotes()">
-              <option value="ALL">सभी (12th + All Competitive Exams)</option>
-              <option value="Class 12">Class 12 Board (All Subjects)</option>
-              <option value="SSC">SSC (CGL / CHSL / MTS / GD / CPO)</option>
-              <option value="UPSC">UPSC &amp; State PCS (UPPSC / BPSC / RPSC / MPPSC / UKPSC)</option>
-              <option value="Railway">Railway (RRB NTPC / Group D / ALP / Technician)</option>
-              <option value="Banking">Banking (IBPS / SBI / RBI)</option>
-              <option value="Police">Police (UP / Delhi / Bihar / Rajasthan Police)</option>
-              <option value="Defence">Defence (NDA / CDS / AFCAT / Agniveer)</option>
-              <option value="JEE & NEET">JEE &amp; NEET</option>
-              <option value="TET & PET">CTET / UPTET / REET / UPSSSC PET</option>
-              <option value="CUET / Poly / ITI">CUET / Polytechnic / ITI / Other Entrance</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label for="noteSubjectFilter">विषय चुनें</label>
-            <select id="noteSubjectFilter" class="field-select" onchange="renderNotes()">
-              <option value="ALL">सभी विषय</option>
-              <option value="सामान्य ज्ञान व संविधान">सामान्य ज्ञान व संविधान</option>
-              <option value="गणित व रीजनिंग">गणित व रीजनिंग</option>
-              <option value="सामान्य विज्ञान (Physics/Chem/Bio)">सामान्य विज्ञान (Physics/Chem/Bio)</option>
-              <option value="हिंदी व्याकरण व साहित्य">हिंदी व्याकरण व साहित्य</option>
-              <option value="अंग्रेजी (English)">अंग्रेजी (English)</option>
-            </select>
-          </div>
-        </div>
-        <input type="text" id="noteSearchBox" class="field-input" oninput="renderNotes()" placeholder="खोजें: SSC, UPSC, Railway, Police, NDA, NEET, JEE, CTET, PET, 12th..." />
-        <div id="notesCardsBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>AI नोट्स जनरेटर (हिंदी)</span>
-          <span class="pill">AI GENERATED NOTES</span>
-        </div>
-        <div class="grid-2">
-          <div class="field-group">
-            <label for="genTopicField">टॉपिक</label>
-            <input type="text" id="genTopicField" class="field-input" value="SSC / UP Police / PET — भारतीय संविधान व अनुच्छेद" />
-          </div>
-          <div class="field-group">
-            <label for="genSubjField">विषय</label>
-            <input type="text" id="genSubjField" class="field-input" value="सामान्य ज्ञान व संविधान" />
-          </div>
-        </div>
-        <button type="button" class="btn-primary" onclick="generateAiNoteCard()">AI नोट्स बनाएँ व लाइब्रेरी में जोड़ें</button>
-        <div class="output-box" id="genNoteResult"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: DAILY FREE ENGLISH SPEAKING TASKS -->
-    <div class="screen" id="screen-english">
-      <div class="card">
-        <div class="card-title">
-          <span>Daily Free English Speaking Tasks</span>
-          <span class="pill">BEGINNER LEVEL</span>
-        </div>
-        <div class="field-group">
-          <label for="engDaySelect">Day Chunein (Day 1 to Day 7)</label>
-          <select id="engDaySelect" class="field-select" onchange="renderEnglishDayTask()">
-            <option value="1">Day 1 — Basic Actions (Open, Close, Help, Listen, Speak)</option>
-            <option value="2">Day 2 — Home &amp; Work (Clean, Wash, Cook, Bring, Take)</option>
-            <option value="3">Day 3 — Time &amp; Routine (Morning, Night, Today, Tomorrow, Now)</option>
-            <option value="4">Day 4 — Study &amp; Class (Read, Write, Learn, Question, Answer)</option>
-            <option value="5">Day 5 — Friends &amp; Chat (Friend, Talk, Wait, Sorry, Thanks)</option>
-            <option value="6">Day 6 — Travel &amp; Places (Go, Come, Walk, Stop, Here)</option>
-            <option value="7">Day 7 — Weekly Revision (Easy, Hard, Happy, Tired, Sure)</option>
-          </select>
-        </div>
-        <div class="output-box active" id="englishTaskBox"></div>
-      </div>
-    </div>
-
-    <!-- TAB 5: LOGIN, RATING & SHARE -->
-    <div class="screen" id="screen-login">
-      <div class="card">
-        <div class="card-title">
-          <span>Student Login &amp; Profile</span>
-          <span class="pill">WELCOME GREETING</span>
-        </div>
-        <div class="field-group">
-          <label for="loginNameInput">Student ka Naam</label>
-          <input type="text" id="loginNameInput" class="field-input" placeholder="Apna naam likhein" />
-        </div>
-        <div class="field-group">
-          <label for="loginPhoneInput">Mobile Number</label>
-          <input type="tel" id="loginPhoneInput" class="field-input" placeholder="9876543210" />
-        </div>
-        <button type="button" class="btn-green" onclick="loginWithStudentName()">Login &amp; Greeting Update Karein</button>
-        <div class="output-box" id="loginStatusBox"></div>
-      </div>
-
-      <!-- Rating & Share Card -->
-      <div class="card">
-        <div class="card-title">
-          <span>App Rating &amp; Share</span>
-          <span class="pill" id="ratingSummaryPill">Avg: 4.9 ★ (1)</span>
-        </div>
-        <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:4px;">App ko rating dein aur doston ke saath share karein:</div>
-        <div class="star-row" id="starRatingRow">
-          <button type="button" class="star-btn active" onclick="pickStarRating(1)">★</button>
-          <button type="button" class="star-btn active" onclick="pickStarRating(2)">★</button>
-          <button type="button" class="star-btn active" onclick="pickStarRating(3)">★</button>
-          <button type="button" class="star-btn active" onclick="pickStarRating(4)">★</button>
-          <button type="button" class="star-btn active" onclick="pickStarRating(5)">★</button>
-        </div>
-        <div class="field-group">
-          <input type="text" id="ratingFeedbackInput" class="field-input" placeholder="Apna review / feedback likhein (optional)..." />
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn-orange" onclick="submitAppRating()">Submit Rating</button>
-          <button type="button" class="btn-primary" onclick="shareEducationalPointApp()">Share App</button>
-        </div>
-        <div class="output-box" id="ratingReviewsBox"></div>
+        <div class="content-box" id="reviewsListBox" style="margin-top:10px;"></div>
       </div>
     </div>
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-btn active" id="nav-tests" onclick="switchScreen('tests')">Tests</button>
-    <button type="button" class="nav-btn" id="nav-ai" onclick="switchScreen('ai')">AI शिक्षक</button>
-    <button type="button" class="nav-btn" id="nav-notes" onclick="switchScreen('notes')">नोट्स / PDF</button>
-    <button type="button" class="nav-btn" id="nav-english" onclick="switchScreen('english')">English</button>
-    <button type="button" class="nav-btn" id="nav-login" onclick="switchScreen('login')">Login / ★</button>
+    <button type="button" class="nav-btn active" id="nav-exams" onclick="switchScreen('exams')">All Exams</button>
+    <button type="button" class="nav-btn" id="nav-mocktest" onclick="switchScreen('mocktest')">Mock Test</button>
+    <button type="button" class="nav-btn" id="nav-profile" onclick="switchScreen('profile')">Login</button>
+    <button type="button" class="nav-btn" id="nav-rating" onclick="switchScreen('rating')">Rating / Share</button>
   </nav>
 
   <script>
-    const SPECIAL_APP_URL = "https://ayushharit.github.io/Educational-Point/";
+    const APP_LINK = "https://ayushharit.github.io/Educational-Point/";
 
-    const LEVELS = [
-      "Class 12", "Class 11", "SSC", "UPSC", "Railway", "Banking", "Police", "Defence",
-      "NDA", "CDS", "JEE", "NEET", "CUET", "CTET", "UPTET",
-      "UPSSSC PET", "State PCS", "Polytechnic", "ITI", "Other Entrance Exams"
-    ];
-
-    const SUBJECTS = {
-      "Class 12": ["भौतिक विज्ञान (Physics)", "रसायन विज्ञान (Chemistry)", "गणित (Mathematics)", "जीव विज्ञान (Biology)", "सामान्य हिंदी व संस्कृत", "अंग्रेजी (English)"],
-      "Class 11": ["भौतिक विज्ञान (Physics)", "रसायन विज्ञान (Chemistry)", "गणित (Mathematics)", "जीव विज्ञान (Biology)", "सामान्य हिंदी", "अंग्रेजी (English)"],
-      "SSC": ["सामान्य जागरूकता (GS)", "गणित (Quant)", "तर्कशक्ति (Reasoning)", "सामान्य हिंदी / English"],
-      "UPSC": ["भारतीय राजव्यवस्था एवं संविधान", "इतिहास व भूगोल", "अर्थव्यवस्था व पर्यावरण"],
-      "Railway": ["सामान्य विज्ञान", "सामान्य ज्ञान व करंट", "गणित व रीजनिंग"],
-      "Banking": ["संख्यात्मक अभियोग्यता", "तर्कशक्ति", "सामान्य जागरूकता"],
-      "Police": ["सामान्य ज्ञान व यूपी/राज्य जीके", "सामान्य हिंदी", "संख्यात्मक एवं मानसिक योग्यता"],
-      "Defence": ["सामान्य ज्ञान", "गणित व विज्ञान", "अंग्रेजी"],
-      "NDA": ["गणित (Mathematics)", "सामान्य योग्यता (GAT)", "भौतिक व सामान्य विज्ञान"],
-      "CDS": ["सामान्य अध्ययन", "प्रारंभिक गणित", "अंग्रेजी"],
-      "JEE": ["भौतिक विज्ञान (Physics)", "रसायन विज्ञान (Chemistry)", "गणित (Mathematics)"],
-      "NEET": ["जीव विज्ञान (Biology)", "भौतिक विज्ञान (Physics)", "रसायन विज्ञान (Chemistry)"],
-      "CUET": ["सामान्य परीक्षण (General Test)", "डोमेन विषय", "भाषा"],
-      "CTET": ["बाल विकास एवं शिक्षाशास्त्र", "भाषा-I हिंदी", "विषय शिक्षणशास्त्र"],
-      "UPTET": ["बाल विकास एवं शिक्षण विधि", "भाषा-I हिंदी", "गणित व पर्यावरण"],
-      "UPSSSC PET": ["भारतीय इतिहास व राष्ट्रीय आंदोलन", "भूगोल, अर्थव्यवस्था व संविधान", "सामान्य विज्ञान, हिंदी व ग्राफ"],
-      "State PCS": ["भारतीय राजव्यवस्था", "इतिहास व भूगोल", "अर्थव्यवस्था व विज्ञान"],
-      "Polytechnic": ["भौतिक विज्ञान", "रसायन विज्ञान", "गणित"],
-      "ITI": ["ट्रेड सिद्धांत", "कार्यशाला गणना व विज्ञान", "रोजगार कौशल"],
-      "Other Entrance Exams": ["सामान्य योग्यता", "विषय ज्ञान", "सामान्य जागरूकता"]
-    };
-
-    const FULL_CHAPTERS = {
-      "Class 12||भौतिक विज्ञान (Physics)": [
-        { hi: "विद्युत आवेश तथा क्षेत्र", en: "Electric Charges and Fields" },
-        { hi: "स्थिरवैद्युत विभव तथा धारिता", en: "Electrostatic Potential and Capacitance" },
-        { hi: "विद्युत धारा", en: "Current Electricity" },
-        { hi: "गतिमान आवेश और चुंबकत्व", en: "Moving Charges and Magnetism" },
-        { hi: "चुंबकत्व एवं द्रव्य", en: "Magnetism and Matter" },
-        { hi: "विद्युतचुंबकीय प्रेरण", en: "Electromagnetic Induction" },
-        { hi: "प्रत्यावर्ती धारा", en: "Alternating Current" },
-        { hi: "विद्युतचुंबकीय तरंगें", en: "Electromagnetic Waves" },
-        { hi: "किरण प्रकाशिकी एवं प्रकाशिक यंत्र", en: "Ray Optics and Optical Instruments" },
-        { hi: "तरंग प्रकाशिकी", en: "Wave Optics" },
-        { hi: "विकिरण तथा द्रव्य की द्वैत प्रकृति", en: "Dual Nature of Radiation and Matter" },
-        { hi: "परमाणु", en: "Atoms" },
-        { hi: "नाभिक", en: "Nuclei" },
-        { hi: "अर्धचालक इलेक्ट्रॉनिकी", en: "Semiconductor Electronics" }
+    const EXAM_CATEGORIES = {
+      "1. UPSC EXAMS": [
+        "UPSC CSE (IAS)", "IPS", "IFS", "IRS", "Indian Forest Service", "UPSC CDS",
+        "UPSC NDA", "UPSC CAPF", "UPSC ESE", "UPSC CMS", "UPSC IES", "UPSC ISS", "UPSC Geo-Scientist"
       ],
-      "Class 12||सामान्य हिंदी व संस्कृत": [
-        { hi: "गद्य — राष्ट्र का स्वरूप, अशोक के फूल, भाषा और आधुनिकता, निंदा रस", en: "Prose Chapters" },
-        { hi: "काव्य — पवन दूतिका, कैकेयी का अनुताप, श्रद्धा-मनु, नौका विहार, हिरोशिमा", en: "Poetry Chapters" },
-        { hi: "कथा व संस्कृत — पंचलाइट, बहादुर, ध्रुवयात्रा व भोजस्यौदार्यम्", en: "Story & Sanskrit" },
-        { hi: "साहित्य इतिहास — भारतेन्दु, द्विवेदी, शुक्ल युग व 14 विधाएँ", en: "Literary History & Genres" }
+      "2. SSC EXAMS": [
+        "SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD", "SSC CPO", "SSC JE",
+        "SSC Stenographer", "SSC Selection Post", "SSC JHT", "Delhi Police Constable", "Delhi Police Head Constable"
       ],
-      "Class 12||अंग्रेजी (English)": [
-        { hi: "Flamingo Prose — The Last Lesson, Lost Spring, Deep Water, The Rattrap, Indigo", en: "Flamingo Prose" },
-        { hi: "Flamingo Poetry — My Mother at Sixty-Six, Keeping Quiet, A Thing of Beauty", en: "Flamingo Poetry" },
-        { hi: "Vistas — The Third Level, The Tiger King, Journey to the End of the Earth", en: "Vistas Supplementary" },
-        { hi: "Grammar — Narration, Synthesis, Transformation, Active-Passive & Writing", en: "Grammar & Writing" }
+      "3. RAILWAY EXAMS": [
+        "RRB NTPC Graduate", "RRB NTPC Undergraduate", "RRB Group D", "RRB ALP",
+        "RRB Technician", "RRB JE", "RRB RPF Constable", "RRB RPF SI",
+        "RRB Section Controller", "RRB Paramedical", "RRB Ministerial"
+      ],
+      "4. BANKING EXAMS": [
+        "IBPS PO", "IBPS Clerk", "IBPS SO", "IBPS RRB PO", "IBPS RRB Clerk",
+        "SBI PO", "SBI Clerk", "SBI SO", "RBI Grade B", "RBI Assistant",
+        "NABARD Grade A", "NABARD Grade B", "SEBI Grade A", "SIDBI Grade A"
+      ],
+      "5. DEFENCE EXAMS": [
+        "NDA", "CDS", "AFCAT", "Agniveer Army", "Agniveer Navy SSR", "Agniveer Navy MR",
+        "Agniveervayu", "Coast Guard Navik", "Coast Guard Yantrik", "Army TES",
+        "Territorial Army", "Navy B.Tech Entry"
+      ],
+      "6. POLICE & PARAMILITARY": [
+        "UP Police Constable", "UP Police SI", "UP Police ASI", "Bihar Police Constable",
+        "Bihar Police SI", "Delhi Police Constable", "Rajasthan Police", "Haryana Police",
+        "Punjab Police", "MP Police", "CISF Constable", "CISF ASI", "BSF Constable",
+        "BSF SI", "CRPF Constable", "CRPF SI", "ITBP Constable", "SSB Constable",
+        "Assam Rifles", "IB ACIO", "IB Security Assistant", "NIA Recruitment"
+      ],
+      "7. TEACHING EXAMS": [
+        "CTET", "UPTET", "REET", "HTET", "MPTET", "PSTET", "Super TET",
+        "KVS PRT", "KVS TGT", "KVS PGT", "NVS TGT", "NVS PGT", "DSSSB PRT",
+        "DSSSB TGT", "DSSSB PGT", "UGC NET", "CSIR NET", "State SET", "AWES"
+      ],
+      "8. ENGINEERING EXAMS": [
+        "JEE Main", "JEE Advanced", "GATE", "BITSAT", "VITEEE", "SRMJEEE",
+        "COMEDK", "WBJEE", "MHT CET", "KCET", "AP EAPCET", "TS EAPCET",
+        "GUJCET", "KEAM", "MET", "AEEE"
+      ],
+      "9. MEDICAL EXAMS": [
+        "NEET UG", "NEET PG", "INI CET", "NEET MDS", "AIIMS Nursing",
+        "FMGE", "B.Sc Nursing Entrance", "State Paramedical Entrance"
+      ],
+      "10. LAW EXAMS": [
+        "CLAT", "AILET", "AIBE", "MH CET Law", "SLAT", "AP LAWCET", "TS LAWCET", "NLU Entrance Exams"
+      ],
+      "11. MBA ENTRANCE EXAMS": [
+        "CAT", "XAT", "MAT", "CMAT", "SNAP", "NMAT", "ATMA", "MAH MBA CET", "IBSAT"
+      ],
+      "12. UNIVERSITY ENTRANCE EXAMS": [
+        "CUET UG", "CUET PG", "IPU CET", "BHU Admission", "AMU Admission",
+        "JMI Entrance", "NIFT Entrance", "NID DAT", "UCEED", "CEED", "NATA", "JEE B.Arch"
+      ],
+      "13. UTTAR PRADESH EXAMS": [
+        "UPPSC PCS", "UPPSC RO/ARO", "UPSSSC PET", "UPSSSC VDO", "UPSSSC Lekhpal",
+        "UPSSSC Junior Assistant", "UPSSSC Forest Guard", "UPPSC Assistant Engineer",
+        "UPPSC LT Grade", "UP GIC Lecturer", "UP Police Constable", "UP Police SI"
+      ],
+      "14. BIHAR EXAMS": [
+        "BPSC CCE", "BSSC CGL", "BSSC Inter Level", "Bihar STET",
+        "Bihar Teacher TRE", "Bihar Police", "Bihar SI", "Bihar Amin"
+      ],
+      "15. RAJASTHAN EXAMS": [
+        "RPSC RAS", "RSMSSB CET", "Rajasthan Patwari", "Rajasthan VDO",
+        "Rajasthan LDC", "Rajasthan Police", "Rajasthan REET"
+      ],
+      "16. MADHYA PRADESH EXAMS": [
+        "MPPSC", "MPESB Group 1", "MPESB Group 2", "MP Police",
+        "MP Patwari", "MP Forest Guard", "MP TET"
+      ],
+      "17. HARYANA EXAMS": [
+        "HPSC HCS", "HSSC CET", "Haryana Police", "Haryana Patwari", "Haryana Clerk", "Haryana TET"
+      ],
+      "18. OTHER STATE EXAMS": [
+        "UKPSC", "UKSSSC", "GPSC", "OPSC", "OSSSC", "MPSC", "KPSC", "APPSC",
+        "TSPSC", "TNPSC", "WBPSC", "JKPSC", "HPPSC", "CGPSC", "JPSC", "APPSC"
+      ],
+      "19. 10TH & 12TH LEVEL EXAMS": [
+        "SSC CHSL", "SSC MTS", "SSC GD", "RRB Group D", "RRB NTPC Undergraduate",
+        "NDA", "NEET UG", "JEE Main", "CUET UG", "Polytechnic Entrance",
+        "ITI Entrance", "AISSEE", "RMS CET"
+      ],
+      "20. PROFESSIONAL EXAMS": [
+        "CA Foundation", "CA Intermediate", "CA Final", "CS Executive", "CS Professional",
+        "CMA Foundation", "CMA Intermediate", "CMA Final", "NCHM JEE", "ICAR Entrance",
+        "ASRB NET", "FSSAI Recruitment", "EPFO SSA", "EPFO APFC", "ESIC UDC", "ESIC MTS",
+        "LIC AAO", "LIC ADO", "LIC Assistant", "NIACL AO", "OICL AO", "GIC Assistant Manager"
       ]
     };
 
-    const ENGLISH_DAYS = {
-      1: { words: "Open (खोलना), Close (बंद करना), Help (मदद), Listen (सुनना), Speak (बोलना)", lines: ["1. Please open the door.", "2. Please close the book.", "3. Can you help me?", "4. Listen to me carefully.", "5. I want to speak English."] },
-      2: { words: "Clean (साफ़), Wash (धोना), Cook (पकाना), Bring (लाना), Take (लेना)", lines: ["1. Please clean the room.", "2. Wash your hands.", "3. I am cooking food.", "4. Bring a glass of water.", "5. Take your bag."] },
-      3: { words: "Morning (सुबह), Night (रात), Today (आज), Tomorrow (कल), Now (अभी)", lines: ["1. Good morning.", "2. I wake up early in the morning.", "3. I will study today.", "4. We will meet tomorrow.", "5. I am busy right now."] },
-      4: { words: "Read (पढ़ना), Write (लिखना), Learn (सीखना), Question (सवाल), Answer (जवाब)", lines: ["1. Read this page.", "2. Write it in your notebook.", "3. I am learning English.", "4. Do you have any question?", "5. Give me the right answer."] },
-      5: { words: "Friend (दोस्त), Talk (बात करना), Wait (इंतज़ार), Sorry (माफ़ कीजिए), Thanks (धन्यवाद)", lines: ["1. He is my good friend.", "2. Let us talk for a minute.", "3. Wait for me.", "4. Sorry, I am late.", "5. Thank you so much."] },
-      6: { words: "Go (जाना), Come (आना), Walk (चलना), Stop (रुकना), Here (यहाँ)", lines: ["1. Where are you going?", "2. Come inside, please.", "3. Let us walk together.", "4. Stop here.", "5. Keep it here."] },
-      7: { words: "Easy (आसान), Hard (कठिन), Happy (खुश), Tired (थका हुआ), Sure (पक्का)", lines: ["1. English is easy.", "2. I am happy today.", "3. I am a little tired.", "4. Yes, I am sure.", "5. I can speak English."] }
-    };
-
-    let notesData = JSON.parse(localStorage.getItem("epAllCompNotesV4") || "null") || [
-      { id: "n_c12", exam: "Class 12", subject: "सामान्य हिंदी व संस्कृत", topic: "12th हिन्दी व संस्कृत — भोजस्यौदार्यम्, युग व 14 विधाएँ", body: "भोजस्यौदार्यम् (प्रत्यक्षरं लक्षम्), भारतेन्दु युग (1868–1900), द्विवेदी युग (1900–1922, सरस्वती 1903), शुक्ल युग (1919–1938) व 14 गद्य विधाएँ।" },
-      { id: "n_ssc", exam: "SSC", subject: "गणित व रीजनिंग", topic: "SSC (CGL / CHSL / MTS / GD / CPO) — प्रतिशत, अनुपात व रीजनिंग", body: "प्रतिशत = (प्राप्त ÷ कुल) × 100। लाभ-हानि, चक्रवृद्धि ब्याज, समय-कार्य तथा सीरीज/कोडिंग-डिकोडिंग के मुख्य नियम।" },
-      { id: "n_upsc", exam: "UPSC", subject: "सामान्य ज्ञान व संविधान", topic: "UPSC & State PCS (UPPSC / BPSC / RPSC / MPPSC / UKPSC) — संविधान व इतिहास", body: "मौलिक अधिकार (अनुच्छेद 12–35), अनुच्छेद 32 (संवैधानिक उपचार), नीति निदेशक तत्व (भाग-4), आधुनिक भारत व भूगोल के मुख्य बिंदु।" },
-      { id: "n_rlw", exam: "Railway", subject: "सामान्य विज्ञान (Physics/Chem/Bio)", topic: "Railway (NTPC / Group D / ALP / Technician) — विज्ञान व जीके", body: "ओम का नियम V = I·R, न्यूटन के गति नियम, आवर्त सारणी, मानव शरीर प्रणाली व सामान्य विज्ञान के वन-लाइनर तथ्य।" },
-      { id: "n_pol", exam: "Police", subject: "सामान्य ज्ञान व संविधान", topic: "UP / Delhi / Bihar / Rajasthan Police — जीके, हिंदी व मानसिक योग्यता", body: "भारतीय संविधान, पुलिस प्रणाली/कानून सामान्य परिचय, हिंदी व्याकरण, उत्तर प्रदेश/राज्य सामान्य ज्ञान व मानसिक अभिरुचि।" },
-      { id: "n_def", exam: "Defence", subject: "सामान्य ज्ञान", topic: "NDA / CDS / AFCAT / Agniveer — रक्षा व सामान्य अध्ययन नोट्स", body: "भारतीय सशस्त्र बल, भूगोल, इतिहास, सामान्य विज्ञान, त्रिकोणमिति/गणित के सूत्र व करंट अफेयर्स।" },
-      { id: "n_neet_jee", exam: "JEE & NEET", subject: "सामान्य विज्ञान (Physics/Chem/Bio)", topic: "JEE & NEET — भौतिकी, रसायन व जीव विज्ञान मुख्य सूत्र व अवधारणाएँ", body: "स्थिरवैद्युत, प्रकाशिकी, रासायनिक बलगतिकी, मोल अवधारणा, कोशिका, आनुवंशिकी व पारिस्थितिकी के मुख्य बिंदु।" },
-      { id: "n_tet_pet", exam: "TET & PET", subject: "हिंदी व्याकरण व साहित्य", topic: "CTET / UPTET / REET / UPSSSC PET — बाल विकास, भाषा व जीके", body: "बाल-केन्द्रित शिक्षा, सतत मूल्यांकन, हिंदी संधि/समास/रस/छन्द/अलंकार, इतिहास, भूगोल व तालिका/ग्राफ अभ्यास।" },
-      { id: "n_bank_cuet", exam: "Banking", subject: "गणित व रीजनिंग", topic: "Banking / CUET / Polytechnic / ITI — योग्यता व विषय नोट्स", body: "सरलीकरण, अनुपात-समानुपात, तर्कशक्ति, सामान्य जागरूकता व प्रवेश परीक्षा के आधारभूत सूत्र।" }
+    let uiLang = "hi";
+    let activeMod = "overview";
+    let mockSet = [];
+    let mockAns = [];
+    let mockIdx = 0;
+    let mockScoreCount = 0;
+    let starVal = 5;
+    let reviewsStore = JSON.parse(localStorage.getItem("epReviewsStoreV1") || "null") || [
+      { name: "Student", stars: 5, text: "Sabhi exams ka study material aur test series ek jagah!" }
     ];
+    let perfLog = JSON.parse(localStorage.getItem("epPerfLogV1") || "[]");
 
-    let selectedStars = 5;
-    let ratingsList = JSON.parse(localStorage.getItem("epAppRatingsV1") || "null") || [
-      { name: "Student", stars: 5, comment: "11th, 12th aur Competitive Exams ke liye best app!" }
-    ];
-
-    let lang = "hi", rQs = [], rAns = [], rIdx = 0, rMeta = null, aiLastText = "", retryNum = 0;
-
-    function pickStarRating(val) {
-      selectedStars = val;
-      const btns = document.querySelectorAll("#starRatingRow .star-btn");
-      btns.forEach(function (b, i) { b.classList.toggle("active", i < val); });
-    }
-
-    function renderRatingsSummary() {
-      const total = ratingsList.length;
-      const sum = ratingsList.reduce(function (a, b) { return a + b.stars; }, 0);
-      const avg = total ? (sum / total).toFixed(1) : "5.0";
-      document.getElementById("ratingSummaryPill").textContent = "Avg: " + avg + " ★ (" + total + ")";
-      const box = document.getElementById("ratingReviewsBox");
-      box.innerHTML = ratingsList.slice(0, 6).map(function (r) {
-        return "★".repeat(r.stars) + " — <strong>" + r.name + "</strong>: " + (r.comment || "Great app!");
-      }).join("\n");
-      box.classList.add("active");
-    }
-
-    function submitAppRating() {
+    function applyGreeting() {
       const saved = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
-      const name = (saved && saved.name) ? saved.name : (document.getElementById("loginNameInput").value.trim() || "Student");
-      const comment = document.getElementById("ratingFeedbackInput").value.trim();
-      ratingsList.unshift({ name: name, stars: selectedStars, comment: comment });
-      localStorage.setItem("epAppRatingsV1", JSON.stringify(ratingsList));
-      document.getElementById("ratingFeedbackInput").value = "";
-      renderRatingsSummary();
-      alert("Dhanyawad! Aapki " + selectedStars + "★ rating save ho gayi hai.");
+      const nm = (saved && saved.name) ? saved.name.trim() : "";
+      document.getElementById("greetMainText").textContent = nm ? ("Hello " + nm + " aap kese hoo") : "Hello bachho aap kese hoo";
     }
 
-    function shareEducationalPointApp() {
-      const avgText = document.getElementById("ratingSummaryPill").textContent;
-      const msg = "EDUCATIONAL POINT (" + avgText + ") — 11th, 12th aur All Competitive Exams ke Chapter Tests, Hindi AI Teacher & Notes:\n" + SPECIAL_APP_URL;
-      if (navigator.share) {
-        navigator.share({ title: "EDUCATIONAL POINT", text: msg, url: SPECIAL_APP_URL }).catch(function () {});
-      } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(msg).then(function () { alert("Share link copy ho gaya hai:\n" + SPECIAL_APP_URL); }).catch(function () { alert(msg); });
-      } else {
-        alert(msg);
-      }
+    function saveStudentLogin() {
+      const nm = document.getElementById("studentNameInp").value.trim();
+      if (!nm) localStorage.removeItem("epLoggedStudent");
+      else localStorage.setItem("epLoggedStudent", JSON.stringify({ name: nm }));
+      applyGreeting();
+      const box = document.getElementById("loginMsgBox");
+      box.textContent = nm ? ("Login सफल! Hello " + nm + " aap kese hoo") : "Hello bachho aap kese hoo";
+      box.style.display = "block";
     }
 
-    function copySpecialAppLink() {
+    function copyAppLink() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(SPECIAL_APP_URL).then(function () { alert("Link copy ho gaya: " + SPECIAL_APP_URL); })
-          .catch(function () { alert(SPECIAL_APP_URL); });
-      } else {
-        alert(SPECIAL_APP_URL);
-      }
-    }
-
-    function applyStudentGreeting(nameStr) {
-      const clean = (nameStr || "").trim();
-      if (!clean || clean.toLowerCase() === "mohit") {
-        document.getElementById("greetMainText").textContent = "Hello bachho aap kese hoo";
-        document.getElementById("greetSubText").textContent = "स्वागत है! 11th, 12th और सभी प्रतियोगी परीक्षाओं की तैयारी शुरू करें।";
-      } else {
-        document.getElementById("greetMainText").textContent = "Hello " + clean + " aap kese hoo";
-        document.getElementById("greetSubText").textContent = "स्वागत है " + clean + "! आज की पढ़ाई और प्रैक्टिस शुरू करें।";
-      }
-    }
-
-    function loginWithStudentName() {
-      const nm = document.getElementById("loginNameInput").value.trim();
-      const ph = document.getElementById("loginPhoneInput").value.trim();
-      if (!nm) {
-        localStorage.removeItem("epLoggedStudent");
-        applyStudentGreeting("");
-        const st = document.getElementById("loginStatusBox");
-        st.textContent = "Hello bachho aap kese hoo";
-        st.classList.add("active");
-        return;
-      }
-      localStorage.setItem("epLoggedStudent", JSON.stringify({ name: nm, phone: ph }));
-      applyStudentGreeting(nm);
-      const st = document.getElementById("loginStatusBox");
-      st.textContent = "Login सफल! Hello " + nm + " aap kese hoo";
-      st.classList.add("active");
+        navigator.clipboard.writeText(APP_LINK).then(function () { alert("Link copied: " + APP_LINK); }).catch(function () { alert(APP_LINK); });
+      } else alert(APP_LINK);
     }
 
     function setLang(l) {
-      lang = l;
+      uiLang = l;
       document.getElementById("btnLangHi").classList.toggle("active", l === "hi");
       document.getElementById("btnLangEn").classList.toggle("active", l === "en");
-      renderChapters();
-      if (rQs.length) renderRunnerQ();
+      renderExamFeature();
+      if (mockSet.length) renderMockQuestion();
     }
 
-    function initLevels() {
-      const sel = document.getElementById("levelSelect");
-      sel.innerHTML = "";
-      LEVELS.forEach(function (lv) {
-        const o = document.createElement("option"); o.value = lv; o.textContent = lv; sel.appendChild(o);
+    function initCategories() {
+      const catSel = document.getElementById("categorySelect");
+      catSel.innerHTML = "";
+      Object.keys(EXAM_CATEGORIES).forEach(function (k) {
+        const o = document.createElement("option"); o.value = k; o.textContent = k; catSel.appendChild(o);
       });
-      onLevelChange();
+      onCategoryChange();
     }
 
-    function onLevelChange() {
-      const lv = document.getElementById("levelSelect").value;
-      const subSel = document.getElementById("subjectSelect");
-      subSel.innerHTML = "";
-      (SUBJECTS[lv] || ["सामान्य विषय"]).forEach(function (s) {
-        const o = document.createElement("option"); o.value = s; o.textContent = s; subSel.appendChild(o);
+    function onCategoryChange() {
+      const cat = document.getElementById("categorySelect").value;
+      const exSel = document.getElementById("examSelect");
+      exSel.innerHTML = "";
+      (EXAM_CATEGORIES[cat] || []).forEach(function (ex) {
+        const o = document.createElement("option"); o.value = ex; o.textContent = ex; exSel.appendChild(o);
       });
-      renderChapters();
+      onExamChange();
     }
 
-    function getChapters(lv, subj) {
-      const k = lv + "||" + subj;
-      if (FULL_CHAPTERS[k]) return FULL_CHAPTERS[k];
-      return [
-        { hi: subj + " (" + lv + ") — अध्याय 1: मूल अवधारणाएँ व परिभाषा", en: subj + " (" + lv + ") — Chapter 1: Core Concepts" },
-        { hi: subj + " (" + lv + ") — अध्याय 2: प्रमुख नियम, सूत्र व सिद्धांत", en: subj + " (" + lv + ") — Chapter 2: Key Rules & Formulas" },
-        { hi: subj + " (" + lv + ") — अध्याय 3: महत्वपूर्ण प्रश्न व अभ्यास", en: subj + " (" + lv + ") — Chapter 3: Important Questions & Practice" },
-        { hi: subj + " (" + lv + ") — अध्याय 4: परीक्षा विशेष पुनरावृत्ति", en: subj + " (" + lv + ") — Chapter 4: Exam Revision" }
-      ];
+    function onExamChange() {
+      const ex = document.getElementById("examSelect").value;
+      document.getElementById("selectedExamBadge").textContent = ex;
+      renderExamFeature();
+      buildMockForExam(ex);
     }
 
-    function renderChapters() {
-      const lv = document.getElementById("levelSelect").value;
-      const subj = document.getElementById("subjectSelect").value;
-      const list = getChapters(lv, subj);
-      document.getElementById("chapterHeading").textContent = lv + " • " + subj;
-      document.getElementById("chapterCountTag").textContent = list.length + " Chapters";
-      const box = document.getElementById("chaptersListBox");
-      box.innerHTML = "";
-      list.forEach(function (ch, i) {
-        const row = document.createElement("div");
-        row.className = "chapter-row";
-        row.innerHTML = "<div><strong>" + (i + 1) + ". " + (lang === "hi" ? ch.hi : ch.en) + "</strong><div style='font-size:11px;color:#475569;'>" + (lang === "hi" ? ch.en : ch.hi) + "</div></div>";
-        const btn = document.createElement("button");
-        btn.type = "button"; btn.className = "btn-green"; btn.textContent = "[ START TEST ]";
-        btn.onclick = function () { startTest(lv, subj, ch); };
-        row.appendChild(btn);
-        box.appendChild(row);
+    function setActiveFeature(modKey) {
+      activeMod = modKey;
+      document.querySelectorAll("#featureChipBar .mod-chip").forEach(function (b) {
+        b.classList.toggle("active", b.getAttribute("data-mod") === modKey);
       });
+      renderExamFeature();
     }
 
-    function startTest(lv, subj, ch) {
-      const cnt = parseInt(document.getElementById("lengthSelect").value, 10) || 10;
-      const tType = document.getElementById("testTypeSelect").value;
-      const fmt = document.getElementById("formatSelect").value;
-      rMeta = { lv: lv, subj: subj, ch: ch, tType: tType, cnt: cnt };
-      rQs = [];
-      for (let i = 0; i < cnt; i++) {
-        const n = i + 1;
-        rQs.push({
-          src: tType === "Important Questions Test" ? "Important Practice Questions" : "AI Generated Practice Questions",
-          qHi: "Q" + n + ". [" + fmt + " • " + ch.hi + "] (" + lv + ") सही नियम/विकल्प चुनें।",
-          qEn: "Q" + n + ". [" + fmt + " • " + ch.en + "] (" + lv + ") Choose the right rule/option.",
-          oHi: ["मूल नियम व सही अवधारणा", "गलत कथन", "अपूर्ण जानकारी", "इनमें से कोई नहीं"],
-          oEn: ["Core rule & right concept", "Incorrect statement", "Incomplete info", "None of these"],
-          ans: 0,
-          expHi: "'" + ch.hi + "' में मूल सिद्धांत समझकर हल करना सही रहता है।",
-          expEn: "Applying the core concept in '" + ch.en + "' gives the right answer."
+    function getExamContentText(cat, exam, mod) {
+      if (uiLang === "en") {
+        if (mod === "notes") {
+          return "📚 Subject-Wise & Chapter-Wise Notes — " + exam + " (" + cat + ")\n" +
+            "• Core Subjects: General Knowledge & Awareness, Quantitative/Analytical Aptitude, Reasoning, Language & Domain/Technical Subjects.\n" +
+            "• Chapter Notes: Start from definitions, key formulas/articles/rules, worked examples, and one-line revision points.";
+        }
+        if (mod === "pyq_ca") {
+          return "📰 Previous Year Papers & Current Affairs — " + exam + "\n" +
+            "• Previous Year Papers: Analyze official exam trend, topic weightage, difficulty level, and recurring concepts without relying on unverified fake questions.\n" +
+            "• Current Affairs: Daily national/international events, schemes, economy, science, and state updates linked to " + exam + ".";
+        }
+        if (mod === "anim_voice") {
+          return "🎬 2D Animation Lesson & AI Voice Teacher — " + exam + "\n" +
+            "• 2D Animation Scene: Visual breakdown of key concepts step-by-step on a clean study board.\n" +
+            "• AI Voice Teacher: Tap 'AI Voice Teacher से सुनें' to hear this study explanation aloud.";
+        }
+        if (mod === "notif_perf") {
+          const avg = perfLog.length ? Math.round(perfLog.reduce(function (a, b) { return a + b; }, 0) / perfLog.length) : 0;
+          return "🔔 Exam Notifications & Performance Analysis — " + exam + "\n" +
+            "• Notifications: Track official notifications, application windows, admit card/exam dates, and syllabus updates.\n" +
+            "• Performance: Tests Completed: " + perfLog.length + " | Average Score: " + avg + "%.";
+        }
+        return "📖 Complete Syllabus & Preparation Strategy — " + exam + " (" + cat + ")\n" +
+          "• Complete Syllabus: Divided into foundational basics, core subject chapters, practice sets, and revision.\n" +
+          "• Preparation Strategy: 45 min concept notes + 30 min practice MCQs + 15 min revision daily.";
+      }
+
+      if (mod === "notes") {
+        return "📚 विषयवार व अध्यायवार नोट्स — " + exam + " (" + cat + ")\n" +
+          "• मुख्य विषय: सामान्य ज्ञान/सामान्य अध्ययन, गणित/योग्यता, रीजनिंग, भाषा (हिंदी/English) व परीक्षा से जुड़े मुख्य विषय।\n" +
+          "• अध्यायवार नोट्स: प्रत्येक अध्याय के मूल नियम, सूत्र/अनुच्छेद/तथ्य, उदाहरण और संक्षिप्त रिवीजन नोट्स यहाँ शामिल हैं।";
+      }
+      if (mod === "pyq_ca") {
+        return "📰 पिछले प्रश्नपत्र मार्गदर्शन व करंट अफेयर्स — " + exam + "\n" +
+          "• Previous Year Papers: आधिकारिक परीक्षा पैटर्न, टॉपिक वेटेज और प्रश्न स्तर का विश्लेषण करें (बिना किसी नकली/असत्यापित प्रश्न के)।\n" +
+          "• Current Affairs: राष्ट्रीय व राज्य घटनाक्रम, योजनाएँ, अर्थव्यवस्था, विज्ञान और नियुक्तियाँ — " + exam + " के अनुसार।";
+      }
+      if (mod === "anim_voice") {
+        return "🎬 2D एनिमेशन पाठ व AI वॉइस टीचर — " + exam + "\n" +
+          "• 2D Animation Lesson: कठिन अवधारणाओं को दृश्य रूप में चरणबद्ध समझने की रूपरेखा।\n" +
+          "• AI Voice Teacher: 'AI Voice Teacher से सुनें' दबाकर हिंदी/अंग्रेजी व्याख्या आवाज में सुनें।";
+      }
+      if (mod === "notif_perf") {
+        const avg = perfLog.length ? Math.round(perfLog.reduce(function (a, b) { return a + b; }, 0) / perfLog.length) : 0;
+        return "🔔 परीक्षा सूचनाएँ व परफॉर्मेंस विश्लेषण — " + exam + "\n" +
+          "• Exam Notifications: आधिकारिक नोटिफिकेशन, फॉर्म तिथि, सिलेबस अपडेट और परीक्षा शेड्यूल पर नज़र रखें।\n" +
+          "• Performance Analysis: कुल टेस्ट पूरे: " + perfLog.length + " | औसत स्कोर: " + avg + "%।";
+      }
+      return "📖 संपूर्ण पाठ्यक्रम व तैयारी रणनीति — " + exam + " (" + cat + ")\n" +
+        "• Complete Syllabus: आधारभूत विषय, अध्यायवार पाठ्यक्रम, अभ्यास प्रश्न और रिवीजन।\n" +
+        "• Exam Preparation Strategy: रोज़ाना 45 मिनट नोट्स, 30 मिनट प्रैक्टिस टेस्ट और 15 मिनट रिवीजन करें।";
+    }
+
+    function renderExamFeature() {
+      const cat = document.getElementById("categorySelect").value;
+      const exam = document.getElementById("examSelect").value;
+      document.getElementById("examFeatureBox").textContent = getExamContentText(cat, exam, activeMod);
+    }
+
+    function speakExamContent() {
+      if (!("speechSynthesis" in window)) return;
+      const cat = document.getElementById("categorySelect").value;
+      const exam = document.getElementById("examSelect").value;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(getExamContentText(cat, exam, activeMod));
+      u.lang = uiLang === "hi" ? "hi-IN" : "en-IN";
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopExamVoice() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+
+    function buildMockForExam(exam) {
+      mockSet = [];
+      for (let i = 1; i <= 5; i++) {
+        mockSet.push({
+          qHi: "प्रश्न " + i + ". [" + exam + "] प्रभावी तैयारी व सटीक उत्तर के लिए कौन-सा तरीका सर्वोत्तम है?",
+          qEn: "Question " + i + ". [" + exam + "] What is the best approach for accurate exam preparation?",
+          oHi: ["सिलेबस अनुसार नोट्स + नियमित अभ्यास", "बिना सिलेबस देखे पढ़ाई", "रिवीजन न करना", "इनमें से कोई नहीं"],
+          oEn: ["Syllabus-aligned notes + regular practice", "Studying without syllabus", "Skipping revision", "None of these"],
+          ans: 0
         });
       }
-      rAns = new Array(rQs.length).fill(null);
-      rIdx = 0;
-      document.getElementById("runnerResultBox").classList.remove("active");
-      document.getElementById("activeRunnerCard").style.display = "block";
-      document.getElementById("runnerTitle").textContent = lv + " • " + (lang === "hi" ? ch.hi : ch.en);
-      renderRunnerQ();
-      document.getElementById("activeRunnerCard").scrollIntoView({ behavior: "smooth" });
+      mockAns = new Array(5).fill(null);
+      mockIdx = 0;
+      mockScoreCount = 0;
+      renderMockQuestion();
     }
 
-    function renderRunnerQ() {
-      const item = rQs[rIdx];
-      document.getElementById("runnerMeta").textContent = "Q " + (rIdx + 1) + " / " + rQs.length;
-      document.getElementById("runnerSrcBadge").textContent = item.src;
-      document.getElementById("runnerQText").textContent = lang === "hi" ? item.qHi : item.qEn;
-      const opts = lang === "hi" ? item.oHi : item.oEn;
-      const box = document.getElementById("runnerOptsBox");
+    function renderMockQuestion() {
+      const exam = document.getElementById("examSelect").value;
+      document.getElementById("mockTestHeading").textContent = exam + " — Mock & Daily Practice Test";
+      let cor = 0;
+      mockAns.forEach(function (a, i) { if (a === mockSet[i].ans) cor += 1; });
+      mockScoreCount = cor;
+      document.getElementById("mockScorePill").textContent = "Score: " + cor + "/5";
+
+      const item = mockSet[mockIdx];
+      document.getElementById("mockQuestionBox").textContent = uiLang === "hi" ? item.qHi : item.qEn;
+      const opts = uiLang === "hi" ? item.oHi : item.oEn;
+      const box = document.getElementById("mockOptionsBox");
       box.innerHTML = "";
-      opts.forEach(function (t, idx) {
+      opts.forEach(function (t, i) {
         const b = document.createElement("button");
         b.type = "button"; b.className = "opt-btn"; b.textContent = t;
-        if (rAns[rIdx] !== null) {
-          if (idx === item.ans) b.classList.add("correct");
-          else if (idx === rAns[rIdx]) b.classList.add("wrong");
+        if (mockAns[mockIdx] !== null) {
+          if (i === item.ans) b.classList.add("correct");
+          else if (i === mockAns[mockIdx]) b.classList.add("wrong");
         }
-        b.onclick = function () { rAns[rIdx] = idx; renderRunnerQ(); };
+        b.onclick = function () {
+          const wasDone = mockAns.every(function (x) { return x !== null; });
+          mockAns[mockIdx] = i;
+          renderMockQuestion();
+          if (!wasDone && mockAns.every(function (x) { return x !== null; })) {
+            let finalCor = 0;
+            mockAns.forEach(function (a, idx) { if (a === mockSet[idx].ans) finalCor += 1; });
+            perfLog.push(Math.round((finalCor / 5) * 100));
+            localStorage.setItem("epPerfLogV1", JSON.stringify(perfLog));
+          }
+        };
         box.appendChild(b);
       });
     }
 
-    function prevRunnerQ() { if (rIdx > 0) { rIdx -= 1; renderRunnerQ(); } }
-    function nextRunnerQ() { if (rIdx < rQs.length - 1) { rIdx += 1; renderRunnerQ(); } else { finishRunnerTest(); } }
+    function prevMockQ() { if (mockIdx > 0) { mockIdx -= 1; renderMockQuestion(); } }
+    function nextMockQ() { if (mockIdx < mockSet.length - 1) { mockIdx += 1; renderMockQuestion(); } }
+    function newMockSet() { buildMockForExam(document.getElementById("examSelect").value); }
 
-    function finishRunnerTest() {
-      let cor = 0, wrong = 0, unatt = 0, det = "";
-      rQs.forEach(function (q, i) {
-        const opts = lang === "hi" ? q.oHi : q.oEn;
-        const exp = lang === "hi" ? q.expHi : q.expEn;
-        if (rAns[i] === null) unatt += 1;
-        else if (rAns[i] === q.ans) cor += 1;
-        else wrong += 1;
-        det += "<div class='perf-box'><strong>" + (lang === "hi" ? q.qHi : q.qEn) + "</strong><br/>Answer: <strong>" + opts[q.ans] + "</strong><br/>" + exp + "</div>";
-      });
-      const pct = rQs.length ? Math.round((cor / rQs.length) * 100) : 0;
-      const rb = document.getElementById("runnerResultBox");
-      rb.innerHTML = "<strong>Result</strong>: Total " + rQs.length + " | Correct " + cor + " | Wrong " + wrong + " | Unattempted " + unatt + " | Score <strong>" + pct + "%</strong>" +
-        "<div class='btn-row'><button type='button' class='btn-green' onclick='retakeRunner()'>RETAKE TEST</button></div>" + det;
-      rb.classList.add("active");
+    function setStar(v) {
+      starVal = v;
+      document.querySelectorAll("#starRow .star-btn").forEach(function (b, i) { b.classList.toggle("active", i < v); });
     }
 
-    function retakeRunner() { if (rMeta) startTest(rMeta.lv, rMeta.subj, rMeta.ch); }
-
-    function askHindiTeacher(notUnderstood) {
-      if (notUnderstood) retryNum += 1; else retryNum = 0;
-      const tp = document.getElementById("aiQuestionInput").value.trim() || document.getElementById("aiTopicSelect").value;
-      aiLastText = notUnderstood
-        ? ("आइए '" + tp + "' को और आसान हिंदी में नए उदाहरण से समझते हैं (#" + retryNum + "):\nमान लीजिए 100 में से 25 अंक बढ़े, तो 25/100 = 25%। कठिन शब्द: Concept = अवधारणा, Example = उदाहरण।")
-        : ("नमस्ते बच्चों! '" + tp + "' को बिल्कुल बेसिक से आसान हिंदी में समझते हैं:\nपहले नियम को छोटे भाग में बाँटें और अभ्यास करें। कठिन शब्द: Definition = परिभाषा, Revision = दोहराव।");
-      const out = document.getElementById("aiTeacherOutput");
-      out.textContent = aiLastText;
-      out.classList.add("active");
+    function renderReviews() {
+      const tot = reviewsStore.length;
+      const avg = tot ? (reviewsStore.reduce(function (a, b) { return a + b.stars; }, 0) / tot).toFixed(1) : "5.0";
+      document.getElementById("avgRatingPill").textContent = avg + " ★ (" + tot + ")";
+      document.getElementById("reviewsListBox").textContent = reviewsStore.slice(0, 6).map(function (r) {
+        return "★".repeat(r.stars) + " — " + r.name + ": " + (r.text || "Awesome app!");
+      }).join("\n");
     }
 
-    function speakCurrentAi() {
-      if (!aiLastText) askHindiTeacher(false);
-      if (!("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(aiLastText);
-      u.lang = "hi-IN";
-      u.pitch = document.getElementById("voiceGenderSelect").value === "male" ? 0.92 : 1.08;
-      window.speechSynthesis.speak(u);
+    function submitRating() {
+      const saved = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
+      const nm = (saved && saved.name) ? saved.name : "Student";
+      const txt = document.getElementById("reviewTextInp").value.trim();
+      reviewsStore.unshift({ name: nm, stars: starVal, text: txt });
+      localStorage.setItem("epReviewsStoreV1", JSON.stringify(reviewsStore));
+      document.getElementById("reviewTextInp").value = "";
+      renderReviews();
+      alert("Rating save ho gayi: " + starVal + " ★");
     }
 
-    function stopCurrentAiVoice() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
-
-    function openNotePdfView(noteObj) {
-      const w = window.open("", "_blank");
-      if (!w) { alert("PDF व्यू खोलने के लिए pop-up allow करें।"); return; }
-      w.document.write(
-        "<!DOCTYPE html><html lang='hi'><head><meta charset='UTF-8' /><title>" + noteObj.topic + "</title>" +
-        "<style>body{font-family:Arial,sans-serif;padding:24px;max-width:740px;margin:0 auto;line-height:1.65;}" +
-        ".pdf-btn{background:#1d4ed8;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;margin-bottom:14px;} @media print{.pdf-btn{display:none;}}</style></head>" +
-        "<body><button class='pdf-btn' onclick='window.print()'>Download / Save PDF</button>" +
-        "<h2>" + noteObj.topic + "</h2><p><strong>परीक्षा / क्लास:</strong> " + noteObj.exam + " | <strong>विषय:</strong> " + noteObj.subject + "</p>" +
-        "<p>" + noteObj.body + "</p><hr/><p style='font-size:12px;color:#475569;'>EDUCATIONAL POINT • " + SPECIAL_APP_URL + "</p></body></html>"
-      );
-      w.document.close();
-    }
-
-    function renderNotes() {
-      const ex = document.getElementById("noteExamFilter").value;
-      const sb = document.getElementById("noteSubjectFilter").value;
-      const q = document.getElementById("noteSearchBox").value.trim().toLowerCase();
-      const list = notesData.filter(function (n) {
-        if (ex !== "ALL" && n.exam !== ex) return false;
-        if (sb !== "ALL" && n.subject !== sb) return false;
-        if (q && (n.topic + " " + n.body + " " + n.exam + " " + n.subject).toLowerCase().indexOf(q) === -1) return false;
-        return true;
-      });
-      document.getElementById("notesBadgeCount").textContent = list.length + " Notes";
-      const box = document.getElementById("notesCardsBox");
-      box.innerHTML = "";
-      list.forEach(function (n) {
-        const d = document.createElement("div");
-        d.className = "note-card";
-        d.innerHTML = "<div class='ai-label'>Syllabus &amp; Exam Notes (हिंदी)</div><strong>" + n.topic + "</strong> <span class='pill'>" + n.exam + " • " + n.subject + "</span><div style='margin-top:6px;font-size:13px;'>" + n.body + "</div>";
-        const row = document.createElement("div");
-        row.className = "btn-row";
-        const pdfBtn = document.createElement("button");
-        pdfBtn.type = "button";
-        pdfBtn.className = "btn-green";
-        pdfBtn.textContent = "PDF खोलें / Download";
-        pdfBtn.onclick = function () { openNotePdfView(n); };
-        row.appendChild(pdfBtn);
-        d.appendChild(row);
-        box.appendChild(d);
-      });
-    }
-
-    function generateAiNoteCard() {
-      const tp = document.getElementById("genTopicField").value.trim() || "मुख्य टॉपिक";
-      const sb = document.getElementById("genSubjField").value.trim() || "सामान्य ज्ञान व संविधान";
-      const body = "• आसान हिंदी नोट्स: '" + tp + "' के मुख्य नियम व बिंदु समझें।\n• कठिन शब्द: Concept = अवधारणा, Practice = अभ्यास।";
-      notesData.unshift({ id: String(Date.now()), exam: "SSC", subject: sb, topic: tp, body: body });
-      localStorage.setItem("epAllCompNotesV4", JSON.stringify(notesData));
-      renderNotes();
-      const out = document.getElementById("genNoteResult");
-      out.textContent = "AI Generated Notes (" + tp + ")\n" + body;
-      out.classList.add("active");
-    }
-
-    function renderEnglishDayTask() {
-      const day = parseInt(document.getElementById("engDaySelect").value, 10) || 1;
-      const d = ENGLISH_DAYS[day] || ENGLISH_DAYS[1];
-      document.getElementById("englishTaskBox").textContent =
-        "5 Daily Words:\n" + d.words + "\n\n5 Sentences To Speak:\n" + d.lines.join("\n") + "\n\nMirror / Shadowing: 10 min";
+    function shareAppLink() {
+      const txt = "EDUCATIONAL POINT — All India Competitive Exams Study Material & Mock Tests:\n" + APP_LINK;
+      if (navigator.share) navigator.share({ title: "EDUCATIONAL POINT", text: txt, url: APP_LINK }).catch(function () {});
+      else if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { alert("Link copied!"); });
+      else alert(txt);
     }
 
     function switchScreen(tab) {
@@ -870,19 +632,11 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    const savedStudent = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
-    if (savedStudent && savedStudent.name && savedStudent.name.toLowerCase() !== "mohit") {
-      document.getElementById("loginNameInput").value = savedStudent.name;
-      applyStudentGreeting(savedStudent.name);
-    } else {
-      localStorage.removeItem("epLoggedStudent");
-      applyStudentGreeting("");
-    }
-    initLevels();
-    renderNotes();
-    renderEnglishDayTask();
-    renderRatingsSummary();
-    askHindiTeacher(false);
+    const savedSt = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
+    if (savedSt && savedSt.name) document.getElementById("studentNameInp").value = savedSt.name;
+    applyGreeting();
+    initCategories();
+    renderReviews();
   </script>
 </body>
 </html>
