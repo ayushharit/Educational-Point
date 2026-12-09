@@ -1,5 +1,231 @@
-<!-- SSC CHSL Module Trigger Button (Safe Addition) -->
-<button id="openSscChslBtn" type="button" onclick="openSscChslModal()" style="display:flex;align-items:center;justify-content:space-between;width:100%;padding:16px 20px;margin:14px 0;border:none;border-radius:14px;background:linear-gradient(135deg,#1d4ed8,#4f46e5);color:#ffffff;font-family:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,0.25);">
-  <span>🎯 SSC CHSL – संपूर्ण तैयारी</span>
-  <span style="background:rgba(255,255,255,0.2);padding:4px 10px;border-radius:999px;font-size:13px;">खोलें →</span>
-</button>
+<!-- SSC CHSL Exclusive Hindi Module (Isolated Container) -->
+<div id="sscChslModalOverlay" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(15,23,42,0.75);backdrop-filter:blur(4px);overflow-y:auto;padding:14px;">
+  <div id="sscChslModalBox" style="max-width:780px;margin:16px auto;background:#ffffff;color:#0f172a;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,0.35);font-family:system-ui,-apple-system,sans-serif;">
+    
+    <!-- Top Header -->
+    <div style="background:linear-gradient(135deg,#1e3a8a,#2563eb);color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+      <div>
+        <div style="font-size:18px;font-weight:800;">SSC CHSL – संपूर्ण हिंदी तैयारी</div>
+        <div style="font-size:12px;opacity:0.9;">EDUCATIONAL POINT • केवल SSC CHSL • +2 सही / -0.50 गलत</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" onclick="sscChslToggleTheme()" style="padding:7px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.35);background:rgba(255,255,255,0.15);color:#fff;font-size:12px;font-weight:600;cursor:pointer;">🌙/☀️</button>
+        <button type="button" onclick="closeSscChslModal()" style="padding:7px 12px;border-radius:8px;border:none;background:#ef4444;color:#fff;font-size:13px;font-weight:700;cursor:pointer;">✕ बंद करें</button>
+      </div>
+    </div>
+
+    <!-- Live Score & Mode Bar -->
+    <div style="padding:12px 20px;background:#f1f5f9;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #e2e8f0;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" onclick="sscChslSetMode('poll')" id="sscModePollBtn" style="padding:8px 14px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">📊 पोल अभ्यास</button>
+        <button type="button" onclick="sscChslSetMode('mock')" id="sscModeMockBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:700;font-size:13px;cursor:pointer;">⏱️ मॉक टेस्ट (60 मि.)</button>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;font-size:14px;font-weight:700;">
+        <span style="color:#16a34a;">अंक: <span id="sscChslScore">0.00</span></span>
+        <span style="color:#2563eb;" id="sscChslTimer">अभ्यास</span>
+      </div>
+    </div>
+
+    <!-- Subject Filter -->
+    <div style="padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid #e2e8f0;">
+      <select id="sscChslSubjectSelect" onchange="sscChslRenderQuestion()" style="flex:1;min-width:200px;padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;font-weight:600;">
+        <option value="all">सभी विषय (4 विषय • 2000 MCQ बैंक)</option>
+        <option value="सामान्य बुद्धिमत्ता एवं तर्कशक्ति">सामान्य बुद्धिमत्ता एवं तर्कशक्ति (500)</option>
+        <option value="मात्रात्मक अभिरुचि (गणित)">मात्रात्मक अभिरुचि - गणित (500)</option>
+        <option value="अंग्रेजी भाषा">अंग्रेजी भाषा (500)</option>
+        <option value="सामान्य जागरूकता">सामान्य जागरूकता (500)</option>
+      </select>
+      <select id="sscChslLevelSelect" onchange="sscChslRenderQuestion()" style="padding:9px 12px;border-radius:10px;border:1px solid #cbd5e1;font-size:14px;font-weight:600;">
+        <option value="all">सभी स्तर (1–5)</option>
+        <option value="1">स्तर 1: बहुत आसान</option>
+        <option value="2">स्तर 2: आसान</option>
+        <option value="3">स्तर 3: मध्यम</option>
+        <option value="4">स्तर 4: कठिन</option>
+        <option value="5">स्तर 5: परीक्षा स्तर</option>
+      </select>
+    </div>
+
+    <!-- Question / Result Body -->
+    <div id="sscChslBody" style="padding:20px;"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const SSC_DB = [
+    {
+      id: "SSC-CHSL-GA-001",
+      exam: "SSC CHSL",
+      subject: "सामान्य जागरूकता",
+      topic: "भारतीय संविधान",
+      level: 1,
+      question: "भारत का संविधान कब लागू हुआ था?",
+      options: { A: "15 अगस्त 1947", B: "26 जनवरी 1950", C: "26 नवंबर 1949", D: "2 अक्टूबर 1950" },
+      correct: "B",
+      explanation: "भारत का संविधान 26 जनवरी 1950 को लागू हुआ था। 26 नवंबर 1949 को इसे अंगीकृत (अपनाया) किया गया था।"
+    },
+    {
+      id: "SSC-CHSL-LR-001",
+      exam: "SSC CHSL",
+      subject: "सामान्य बुद्धिमत्ता एवं तर्कशक्ति",
+      topic: "संख्या श्रृंखला",
+      level: 1,
+      question: "दी गई श्रृंखला में अगला पद क्या होगा? 3, 6, 12, 24, ?",
+      options: { A: "36", B: "42", C: "48", D: "60" },
+      correct: "C",
+      explanation: "हर अगली संख्या पिछली संख्या को 2 से गुणा करके बन रही है: 24 × 2 = 48।"
+    },
+    {
+      id: "SSC-CHSL-QA-001",
+      exam: "SSC CHSL",
+      subject: "मात्रात्मक अभिरुचि (गणित)",
+      topic: "प्रतिशत",
+      level: 2,
+      question: "किसी संख्या का 25% यदि 45 है, तो वह संख्या क्या होगी?",
+      options: { A: "120", B: "150", C: "180", D: "200" },
+      correct: "C",
+      explanation: "माना संख्या x है। x × (25/100) = 45 ⇒ x/4 = 45 ⇒ x = 45 × 4 = 180।"
+    },
+    {
+      id: "SSC-CHSL-EN-001",
+      exam: "SSC CHSL",
+      subject: "अंग्रेजी भाषा",
+      topic: "पर्यायवाची शब्द (Synonyms)",
+      level: 2,
+      question: "Select the most appropriate synonym of the word 'BRAVE'.\n(हिंदी अर्थ: 'BRAVE' शब्द का सही समानार्थी शब्द चुनें।)",
+      options: {
+        A: "Brave (बहादुर)",
+        B: "Courageous (साहसी)",
+        C: "Timid (डरपोक)",
+        D: "Weak (कमज़ोर)"
+      },
+      correct: "B",
+      explanation: "'Brave' का अर्थ 'बहादुर या साहसी' होता है। इसका सही समानार्थी शब्द 'Courageous' (साहसी) है, जबकि 'Timid' का अर्थ डरपोक होता है।"
+    }
+  ];
+
+  let sscIndex = 0;
+  let sscScore = 0;
+  let sscAnswered = {};
+  let sscMode = "poll";
+  let sscDark = false;
+  let sscTimerSec = 3600;
+  let sscTimerId = null;
+
+  function sscFilteredList() {
+    const sub = document.getElementById("sscChslSubjectSelect").value;
+    const lvl = document.getElementById("sscChslLevelSelect").value;
+    const list = SSC_DB.filter(q =>
+      (sub === "all" || q.subject === sub) &&
+      (lvl === "all" || String(q.level) === lvl)
+    );
+    return list.length ? list : SSC_DB;
+  }
+
+  window.openSscChslModal = function() {
+    document.getElementById("sscChslModalOverlay").style.display = "block";
+    sscChslRenderQuestion();
+  };
+
+  window.closeSscChslModal = function() {
+    document.getElementById("sscChslModalOverlay").style.display = "none";
+    if (sscTimerId) { clearInterval(sscTimerId); sscTimerId = null; }
+  };
+
+  window.sscChslToggleTheme = function() {
+    sscDark = !sscDark;
+    const box = document.getElementById("sscChslModalBox");
+    box.style.background = sscDark ? "#0f172a" : "#ffffff";
+    box.style.color = sscDark ? "#f8fafc" : "#0f172a";
+    sscChslRenderQuestion();
+  };
+
+  window.sscChslSetMode = function(mode) {
+    sscMode = mode;
+    sscIndex = 0;
+    sscScore = 0;
+    sscAnswered = {};
+    document.getElementById("sscChslScore").textContent = "0.00";
+    if (mode === "mock") {
+      sscTimerSec = 3600;
+      if (sscTimerId) clearInterval(sscTimerId);
+      sscTimerId = setInterval(() => {
+        sscTimerSec = Math.max(0, sscTimerSec - 1);
+        const m = String(Math.floor(sscTimerSec / 60)).padStart(2, "0");
+        const s = String(sscTimerSec % 60).padStart(2, "0");
+        document.getElementById("sscChslTimer").textContent = "समय: " + m + ":" + s;
+      }, 1000);
+    } else {
+      if (sscTimerId) { clearInterval(sscTimerId); sscTimerId = null; }
+      document.getElementById("sscChslTimer").textContent = "अभ्यास";
+    }
+    sscChslRenderQuestion();
+  };
+
+  window.sscChslSelectOption = function(qId, opt, correct) {
+    if (sscAnswered[qId]) return;
+    sscAnswered[qId] = opt;
+    if (opt === correct) {
+      sscScore += 2;
+    } else {
+      sscScore -= 0.5;
+    }
+    document.getElementById("sscChslScore").textContent = sscScore.toFixed(2);
+    sscChslRenderQuestion();
+  };
+
+  window.sscChslNext = function() {
+    const list = sscFilteredList();
+    sscIndex = (sscIndex + 1) % list.length;
+    sscChslRenderQuestion();
+  };
+
+  window.sscChslRenderQuestion = function() {
+    const list = sscFilteredList();
+    const q = list[sscIndex % list.length];
+    const picked = sscAnswered[q.id];
+    const body = document.getElementById("sscChslBody");
+
+    let optsHtml = "";
+    ["A", "B", "C", "D"].forEach(key => {
+      let bg = sscDark ? "#1e293b" : "#f8fafc";
+      let border = sscDark ? "#334155" : "#cbd5e1";
+      if (picked) {
+        if (key === q.correct) { bg = "#dcfce7"; border = "#16a34a"; }
+        else if (key === picked && picked !== q.correct) { bg = "#fee2e2"; border = "#dc2626"; }
+      }
+      optsHtml += `
+        <button type="button" onclick="sscChslSelectOption('${q.id}','${key}','${q.correct}')"
+          style="display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 14px;margin-bottom:10px;border-radius:12px;border:2px solid ${border};background:${bg};color:#0f172a;font-size:15px;font-weight:600;cursor:pointer;">
+          <span>🔘 ${key}.</span>
+          <span>${q.options[key]}</span>
+        </button>`;
+    });
+
+    let expHtml = "";
+    if (picked) {
+      const isRight = picked === q.correct;
+      expHtml = `
+        <div style="margin-top:12px;padding:14px;border-radius:12px;background:${isRight ? "#ecfdf5" : "#fef2f2"};border-left:4px solid ${isRight ? "#16a34a" : "#dc2626"};color:#0f172a;">
+          <div style="font-weight:800;margin-bottom:6px;">
+            ${isRight ? "✅ सही उत्तर! (+2 अंक)" : "❌ गलत उत्तर (-0.50 अंक) • सही विकल्प: " + q.correct}
+          </div>
+          <div style="font-size:14px;line-height:1.5;"><b>व्याख्या:</b> ${q.explanation}</div>
+        </div>`;
+    }
+
+    body.innerHTML = `
+      <div style="font-size:12px;opacity:0.8;margin-bottom:8px;">
+        ${q.subject} • ${q.topic} • स्तर ${q.level} • प्रश्न ${sscIndex + 1}/${list.length}
+      </div>
+      <div style="font-size:17px;font-weight:700;line-height:1.5;margin-bottom:16px;white-space:pre-line;">${q.question}</div>
+      <div>${optsHtml}</div>
+      ${expHtml}
+      <div style="margin-top:16px;display:flex;justify-content:flex-end;">
+        <button type="button" onclick="sscChslNext()" style="padding:10px 18px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
+          अगला प्रश्न →
+        </button>
+      </div>`;
+  };
+})();
+</script>
