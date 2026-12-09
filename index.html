@@ -149,6 +149,12 @@
     }
     .lang-btn.active { background: #ffffff; color: #1d4ed8; border-color: #ffffff; }
 
+    .star-row { display: flex; gap: 6px; margin: 8px 0; }
+    .star-btn {
+      font-size: 24px; background: transparent; border: none; color: #cbd5e1; cursor: pointer; padding: 2px;
+    }
+    .star-btn.active { color: #f59e0b; }
+
     .chapter-row, .note-card, .perf-box {
       background: var(--bg-soft); border: 1px solid var(--border-light);
       border-radius: 14px; padding: 11px 12px; margin-top: 8px;
@@ -418,7 +424,7 @@
       </div>
     </div>
 
-    <!-- TAB 5: LOGIN / PROFILE -->
+    <!-- TAB 5: LOGIN, RATING & SHARE -->
     <div class="screen" id="screen-login">
       <div class="card">
         <div class="card-title">
@@ -426,7 +432,7 @@
           <span class="pill">WELCOME GREETING</span>
         </div>
         <div class="field-group">
-          <label for="loginNameInput">Student ka Naam (Login ke baad aapke naam se Hello aayega)</label>
+          <label for="loginNameInput">Student ka Naam</label>
           <input type="text" id="loginNameInput" class="field-input" placeholder="Apna naam likhein" />
         </div>
         <div class="field-group">
@@ -436,6 +442,30 @@
         <button type="button" class="btn-green" onclick="loginWithStudentName()">Login &amp; Greeting Update Karein</button>
         <div class="output-box" id="loginStatusBox"></div>
       </div>
+
+      <!-- Rating & Share Card -->
+      <div class="card">
+        <div class="card-title">
+          <span>App Rating &amp; Share</span>
+          <span class="pill" id="ratingSummaryPill">Avg: 4.9 ★ (1)</span>
+        </div>
+        <div style="font-size:12.5px; color:var(--text-sub); margin-bottom:4px;">App ko rating dein aur doston ke saath share karein:</div>
+        <div class="star-row" id="starRatingRow">
+          <button type="button" class="star-btn active" onclick="pickStarRating(1)">★</button>
+          <button type="button" class="star-btn active" onclick="pickStarRating(2)">★</button>
+          <button type="button" class="star-btn active" onclick="pickStarRating(3)">★</button>
+          <button type="button" class="star-btn active" onclick="pickStarRating(4)">★</button>
+          <button type="button" class="star-btn active" onclick="pickStarRating(5)">★</button>
+        </div>
+        <div class="field-group">
+          <input type="text" id="ratingFeedbackInput" class="field-input" placeholder="Apna review / feedback likhein (optional)..." />
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-orange" onclick="submitAppRating()">Submit Rating</button>
+          <button type="button" class="btn-primary" onclick="shareEducationalPointApp()">Share App</button>
+        </div>
+        <div class="output-box" id="ratingReviewsBox"></div>
+      </div>
     </div>
   </div>
 
@@ -444,7 +474,7 @@
     <button type="button" class="nav-btn" id="nav-ai" onclick="switchScreen('ai')">AI शिक्षक</button>
     <button type="button" class="nav-btn" id="nav-notes" onclick="switchScreen('notes')">नोट्स / PDF</button>
     <button type="button" class="nav-btn" id="nav-english" onclick="switchScreen('english')">English</button>
-    <button type="button" class="nav-btn" id="nav-login" onclick="switchScreen('login')">Login</button>
+    <button type="button" class="nav-btn" id="nav-login" onclick="switchScreen('login')">Login / ★</button>
   </nav>
 
   <script>
@@ -532,7 +562,53 @@
       { id: "n_bank_cuet", exam: "Banking", subject: "गणित व रीजनिंग", topic: "Banking / CUET / Polytechnic / ITI — योग्यता व विषय नोट्स", body: "सरलीकरण, अनुपात-समानुपात, तर्कशक्ति, सामान्य जागरूकता व प्रवेश परीक्षा के आधारभूत सूत्र।" }
     ];
 
+    let selectedStars = 5;
+    let ratingsList = JSON.parse(localStorage.getItem("epAppRatingsV1") || "null") || [
+      { name: "Student", stars: 5, comment: "11th, 12th aur Competitive Exams ke liye best app!" }
+    ];
+
     let lang = "hi", rQs = [], rAns = [], rIdx = 0, rMeta = null, aiLastText = "", retryNum = 0;
+
+    function pickStarRating(val) {
+      selectedStars = val;
+      const btns = document.querySelectorAll("#starRatingRow .star-btn");
+      btns.forEach(function (b, i) { b.classList.toggle("active", i < val); });
+    }
+
+    function renderRatingsSummary() {
+      const total = ratingsList.length;
+      const sum = ratingsList.reduce(function (a, b) { return a + b.stars; }, 0);
+      const avg = total ? (sum / total).toFixed(1) : "5.0";
+      document.getElementById("ratingSummaryPill").textContent = "Avg: " + avg + " ★ (" + total + ")";
+      const box = document.getElementById("ratingReviewsBox");
+      box.innerHTML = ratingsList.slice(0, 6).map(function (r) {
+        return "★".repeat(r.stars) + " — <strong>" + r.name + "</strong>: " + (r.comment || "Great app!");
+      }).join("\n");
+      box.classList.add("active");
+    }
+
+    function submitAppRating() {
+      const saved = JSON.parse(localStorage.getItem("epLoggedStudent") || "null");
+      const name = (saved && saved.name) ? saved.name : (document.getElementById("loginNameInput").value.trim() || "Student");
+      const comment = document.getElementById("ratingFeedbackInput").value.trim();
+      ratingsList.unshift({ name: name, stars: selectedStars, comment: comment });
+      localStorage.setItem("epAppRatingsV1", JSON.stringify(ratingsList));
+      document.getElementById("ratingFeedbackInput").value = "";
+      renderRatingsSummary();
+      alert("Dhanyawad! Aapki " + selectedStars + "★ rating save ho gayi hai.");
+    }
+
+    function shareEducationalPointApp() {
+      const avgText = document.getElementById("ratingSummaryPill").textContent;
+      const msg = "EDUCATIONAL POINT (" + avgText + ") — 11th, 12th aur All Competitive Exams ke Chapter Tests, Hindi AI Teacher & Notes:\n" + SPECIAL_APP_URL;
+      if (navigator.share) {
+        navigator.share({ title: "EDUCATIONAL POINT", text: msg, url: SPECIAL_APP_URL }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(function () { alert("Share link copy ho gaya hai:\n" + SPECIAL_APP_URL); }).catch(function () { alert(msg); });
+      } else {
+        alert(msg);
+      }
+    }
 
     function copySpecialAppLink() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -805,6 +881,7 @@
     initLevels();
     renderNotes();
     renderEnglishDayTask();
+    renderRatingsSummary();
     askHindiTeacher(false);
   </script>
 </body>
