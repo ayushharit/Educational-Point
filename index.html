@@ -233,12 +233,17 @@
     }
     .audio-box-wrap audio { width: 100%; margin-top: 6px; }
 
+    @keyframes cardFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
     .sample-showcase-grid {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 10px 0 12px;
     }
     .mini-formula-card {
       border-radius: 16px; padding: 12px; color: #0f172a;
       border: 2px solid rgba(15, 23, 42, 0.14);
+      animation: cardFloat 3s ease-in-out infinite;
     }
     .mini-formula-card:nth-child(1) { background: linear-gradient(145deg, #e0f2fe, #bae6fd); }
     .mini-formula-card:nth-child(2) { background: linear-gradient(145deg, #fef9c3, #fde047); }
@@ -712,38 +717,47 @@
       <div class="card">
         <h3 class="card-title">
           <span>Syllabus-Filled Animated Books</span>
-          <span class="tag-pill">FULL EXAMPLES</span>
+          <span class="tag-pill">12TH HINDI + ALL</span>
         </h3>
-        <p class="card-sub">Har book syllabus ke mutabik poori bhari gayi hai—colorful animated cards, formulas/niyam/rules aur examples ke saath. Kisi bhi book par tap karke kholein.</p>
+        <p class="card-sub">Har book syllabus ke mutabik poori bhari gayi hai—colorful animated cards, 12th Hindi/Sanskrit paths, formulas/niyam aur examples ke saath.</p>
 
         <div class="sample-showcase-grid">
           <div class="mini-formula-card">
-            <div class="mini-fc-head">Newton 2nd Law</div>
-            <div class="mini-fc-eq">F = m × a</div>
-            <div class="mini-fc-sub">Ex: 2 kg × 5 m/s² = 10 N</div>
+            <div class="mini-fc-head">12th Sanskrit • भोजस्यौदार्यम्</div>
+            <div class="mini-fc-eq">प्रत्यक्षरं लक्षम्</div>
+            <div class="mini-fc-sub">Ex: "शिव, शिव" पर हर अक्षर मुद्रा व दरिद्र कवि प्रसंग</div>
           </div>
           <div class="mini-formula-card">
-            <div class="mini-fc-head">Ohm's Law</div>
-            <div class="mini-fc-eq">V = I × R</div>
-            <div class="mini-fc-sub">Ex: 2 A × 5 Ω = 10 V</div>
+            <div class="mini-fc-head">12th हिन्दी • गद्य की 14 विधाएँ</div>
+            <div class="mini-fc-eq">उपन्यास • एकांकी</div>
+            <div class="mini-fc-sub">Ex: नाटक (अनेक अंक) बनाम एकांकी (एक अंक), रिपोर्ताज, डायरी</div>
           </div>
           <div class="mini-formula-card">
-            <div class="mini-fc-head">Calculus Power</div>
-            <div class="mini-fc-eq">d/dx(x³) = 3x²</div>
-            <div class="mini-fc-sub">Ex: Power aage, ghat -1</div>
+            <div class="mini-fc-head">12th हिन्दी • भारतेन्दु व द्विवेदी</div>
+            <div class="mini-fc-eq">सरस्वती (1903)</div>
+            <div class="mini-fc-sub">Ex: हरिश्चन्द्र (1868–1900), महावीरप्रसाद द्विवेदी, शुक्ल युग</div>
           </div>
           <div class="mini-formula-card">
-            <div class="mini-fc-head">Kinetic Energy</div>
-            <div class="mini-fc-eq">KE = ½ mv²</div>
-            <div class="mini-fc-sub">Ex: ½ × 2 × 3² = 9 J</div>
+            <div class="mini-fc-head">12th हिन्दी • 100 अंक पाठ्यक्रम</div>
+            <div class="mini-fc-eq">गद्य • काव्य • कथा</div>
+            <div class="mini-fc-sub">Ex: राष्ट्र का स्वरूप, पंचलाइट, बहादुर, रश्मिरथी</div>
           </div>
         </div>
 
         <div class="input-group">
-          <input type="text" id="pdfSearchInput" class="field-input" oninput="filterPdfCards()" placeholder="Search karein: ssc, upsssc, railway, police, neet, jee, tet, derivation, niyam, hindi, english..." />
+          <input type="text" id="pdfSearchInput" class="field-input" oninput="filterPdfCards()" placeholder="Search karein: bhoj, sanskrit, vidha, bhartendu, dwivedi, shukla, 100, ssc, derivation..." />
         </div>
 
         <div id="pdfLibraryList">
+          <div class="list-row pdf-card-item" data-search="12th hindi sanskrit bhoj bhojsyaudaryam bhartendu dwivedi shukla gadya ka vikas vidha 100">
+            <div>
+              <span class="tag-pill">12TH HINDI &amp; SANSKRIT COMPLETE BOOK</span>
+              <div style="font-weight:bold; font-size:14px; margin-top:4px;">12th Hindi — भोजस्यौदार्यम्, गद्य परिचय, 14 विधाएँ, भारतेन्दु, द्विवेदी, शुक्ल युग व 100 अंक पाठ्यक्रम</div>
+              <div style="font-size:12px; color:var(--text-sub);">सन्दर्भ-अनुवाद, शब्दार्थ, प्रथम चार आचार्य, युग विभाजन, विधा अन्तर व पाठ्य-पुस्तक सूची</div>
+            </div>
+            <button type="button" class="btn-green" onclick="openFreePdf('class12_hindi_syllabus')">Open Book</button>
+          </div>
+
           <div class="list-row pdf-card-item" data-search="derivations niyam laws physics chemistry maths examples syllabus">
             <div>
               <span class="tag-pill">SYLLABUS BOOK • DERIVATIONS &amp; NIYAM</span>
@@ -906,7 +920,7 @@
         badge: "12TH", heading: "Class 12th — Board Hub",
         desc: "Class 12th ke board topics, 2D cartoon scenes aur important MCQs ke liye dedicated tab.",
         defaultLesson: "c12_phy", quizKey: "class12",
-        topics: ["Current Electricity", "Electrostatics & Optics", "Relations & Functions", "Calculus (Derivatives & Integrals)"]
+        topics: ["12th Hindi & Sanskrit (भोजस्यौदार्यम् / युग)", "Current Electricity & Optics", "Relations & Functions", "Calculus (Derivatives & Integrals)"]
       },
       degree: {
         badge: "BA / B.SC", heading: "Degree (BA & B.Sc) — Subject & Unit Hub",
@@ -983,10 +997,12 @@
       class12: {
         label: "Class 12th Board Test",
         questions: [
-          { q: "[Class 12 • Physics] Vidyut Aavesh ka SI matrak kya hai?", options: ["Ampere", "Volt", "Coulomb", "Ohm"], answer: 2 },
-          { q: "[Class 12 • Maths] d/dx (sin x) ka avkalan kya hota hai?", options: ["-cos x", "cos x", "tan x", "sec x"], answer: 1 },
-          { q: "[Class 12 • Physics] Om ke niyam ke anusar V barabar hota hai:", options: ["I / R", "I × R", "R / I", "I + R"], answer: 1 },
-          { q: "[Class 12 • Maths] Yadi A ek 2×2 Identity Matrix hai, to |A| kya hoga?", options: ["0", "1", "2", "4"], answer: 1 }
+          { q: "[Class 12 • हिन्दी] 'वर्ण रत्नाकर' के रचनाकार कौन हैं?", options: ["मथुरानाथ शुक्ल", "रामप्रसाद निरंजनी", "दौलतराम", "ज्योतिरीश्वर ठाकुर"], answer: 3 },
+          { q: "[Class 12 • हिन्दी] आधुनिक हिन्दी गद्य साहित्य के जनक/प्रवर्तक माने जाते हैं:", options: ["आचार्य रामचन्द्र शुक्ल", "पं. लल्लूलाल", "भारतेन्दु हरिश्चन्द्र", "इंशा अल्ला खाँ"], answer: 2 },
+          { q: "[Class 12 • हिन्दी] 'भाषा योगवाशिष्ठ' के लेखक कौन हैं?", options: ["मुंशी सदासुखलाल", "लल्लूलाल", "रामप्रसाद निरंजनी", "स्वामी दयानन्द सरस्वती"], answer: 2 },
+          { q: "[Class 12 • हिन्दी] 'गोदान' में गद्य की कौन-सी विधा है?", options: ["कहानी", "उपन्यास", "एकांकी", "जीवनी"], answer: 1 },
+          { q: "[Class 12 • संस्कृत] 'भोजस्यौदार्यम्' पाठ में राजा भोज ने कवि को प्रत्येक अक्षर पर कितनी मुद्राएँ दीं?", options: ["एक सहस्र", "एक लक्ष (लाख)", "दस सहस्र", "सौ मुद्राएँ"], answer: 1 },
+          { q: "[Class 12 • Physics] Om ke niyam ke anusar V barabar hota hai:", options: ["I / R", "I × R", "R / I", "I + R"], answer: 1 }
         ]
       },
       competitive: {
@@ -1001,6 +1017,62 @@
     };
 
     const pdfContentMap = {
+      class12_hindi_syllabus: {
+        title: "12th हिन्दी व संस्कृत — भोजस्यौदार्यम्, गद्य परिचय, 14 विधाएँ, भारतेन्दु, द्विवेदी व शुक्ल युग",
+        subtitle: "Complete Board Syllabus Animated Cards • सन्दर्भ-अनुवाद, शब्दार्थ, विधाएँ व पाठ्यक्रम",
+        cards: [
+          {
+            head: "1. संस्कृत • भोजस्यौदार्यम् (द्वारपाल व कवि प्रसंग — 7 अंक)",
+            eq: "कौपीनावशेषो विद्वान् द्वारि वर्तते",
+            note: "सन्दर्भ: 'भोजस्यौदार्यम्' पाठ से। अनुवाद: द्वारपाल ने कहा—द्वार पर लँगोटी मात्र शेष विद्वान् खड़ा है। राजा भोज के प्रवेश देने पर दरिद्रता नाश की प्रसन्नता से कवि ने हर्षाश्रु बहाए।"
+          },
+          {
+            head: "2. संस्कृत • भोजस्यौदार्यम् (खील / लाजा श्लोक)",
+            eq: "अये लाजानुच्चैः पथि वचनमाकर्ण्य...",
+            note: "भावार्थ: मार्ग पर 'खील लो' सुनकर दीन पत्नी ने बच्चे के कान बंद कर दिए और अश्रुपूर्ण दृष्टि डाली। राजा ने 'शिव, शिव' कहकर प्रत्यक्षर लक्ष (लाख) मुद्राएँ दीं।"
+          },
+          {
+            head: "3. संस्कृत • भोजस्यौदार्यम् (शिव-पार्वती व प्रभात वर्णन)",
+            eq: "अर्द्ध दानववैरिणा गिरिजयाप्यर्द्ध...",
+            note: "प्रसंग: ब्राह्मण ने शिव का अर्द्धभाग विष्णु व पार्वती द्वारा लिए जाने का वर्णन किया; आगे सीता (विरलविरलाः स्थूलास्ताराः...) व कालिदास (अभूत् प्राची पिङ्गा...) ने प्रभात का वर्णन किया।"
+          },
+          {
+            head: "4. हिन्दी गद्य-साहित्य का परिचय व कालक्रम",
+            eq: "आदिकाल → आधुनिक काल (1850+)",
+            note: "गद्य: व्याकरण के नियमों में बँधी व्यावहारिक भाषा (विचार प्रधान); पद्य: छन्द, लय व अलंकार युक्त (भाव प्रधान)। कालक्रम: आदिकाल (700–1400), भक्तिकाल (1400–1700), रीतिकाल (1700–1850), आधुनिक काल (1850 से अब तक)।"
+          },
+          {
+            head: "5. भारतेन्दु पूर्व युग व खड़ीबोली के प्रथम चार आचार्य",
+            eq: "सदासुखलाल • इंशा अल्ला • लल्लूलाल • सदल मिश्र",
+            note: "प्रारम्भिक ग्रन्थ: सुखसागर (मुंशी सदासुखलाल), रानी केतकी की कहानी (इंशा अल्ला खाँ), प्रेमसागर (लल्लूलाल), नासिकेतोपाख्यान (सदल मिश्र), भाषा योगवाशिष्ठ (रामप्रसाद निरंजनी), चन्द छन्द बरनन की महिमा (कवि गंग), अष्टयाम (नाभादास)।"
+          },
+          {
+            head: "6. भारतेन्दु युग (1868–1900 ई.) — लेखक, नाटक व पत्रिकाएँ",
+            eq: "भारतेन्दु हरिश्चन्द्र (आधुनिक गद्य जनक)",
+            note: "प्रमुख कृतियाँ: भारत-दुर्दशा, अन्धेर नगरी, वैदिकी हिंसा हिंसा न भवति (भारतेन्दु), परीक्षा-गुरु प्रथम उपन्यास (लाला श्रीनिवासदास)। पत्रिकाएँ: कविवचनसुधा/हरिश्चन्द्र मैगजीन (भारतेन्दु), हिन्दी-प्रदीप (बालकृष्ण भट्ट), ब्राह्मण (प्रतापनारायण मिश्र), आनन्द कादम्बिनी (प्रेमघन)।"
+          },
+          {
+            head: "7. द्विवेदी युग (1900–1922) व शुक्ल/शुक्लोत्तर युग (1919–1938+)",
+            eq: "सरस्वती पत्रिका (1903) • शुक्ल युग",
+            note: "द्विवेदी युग: आचार्य महावीरप्रसाद द्विवेदी ने 'सरस्वती' के माध्यम से भाषा परिमार्जन किया। शुक्ल युग (छायावादी युग): पं. रामचन्द्र शुक्ल, जयशंकर प्रसाद, प्रेमचन्द। शुक्लोत्तर युग (1938+): प्रगतिवाद, रेखाचित्र, संस्मरण (महादेवी वर्मा, बेनीपुरी) व आत्मकथाएँ।"
+          },
+          {
+            head: "8. हिन्दी गद्य की प्रमुख विधाएँ (भाग-1: 1 से 7)",
+            eq: "उपन्यास • कहानी • निबन्ध • रेखाचित्र",
+            note: "1. उपन्यास (कथा विस्तार, जैसे- गोदान), 2. कहानी (संक्षिप्त एक घटना), 3. निबन्ध (विचार प्रधान—शुक्ल, हजारीप्रसाद द्विवेदी), 4. रेखाचित्र (सजीव शब्द-चित्र), 5. संस्मरण (पथ के साथी), 6. जीवनी (कलम का सिपाही), 7. आत्मकथा (क्या भूलूँ क्या याद करूँ)।"
+          },
+          {
+            head: "9. हिन्दी गद्य की विधाएँ (भाग-2: 8 से 14) व नाटक-एकांकी अन्तर",
+            eq: "नाटक (अनेक अंक) vs एकांकी (एक अंक)",
+            note: "8. नाटक (कई अंक, विस्तृत कथानक), 9. एकांकी (एक अंक, संक्षिप्त), 10. डायरी (तिथिवार निजी अनुभव), 11. भेंटवार्ता (साक्षात्कार), 12. रिपोर्ताज (आँखों देखा प्रभावपूर्ण वर्णन), 13. यात्रा साहित्य, 14. पत्र साहित्य।"
+          },
+          {
+            head: "10. 12th सामान्य हिन्दी (100 अंक) — गद्य, काव्य, कथा व खण्डकाव्य",
+            eq: "गद्य • काव्य • कथा साहित्य • खण्डकाव्य",
+            note: "गद्य: राष्ट्र का स्वरूप, अशोक के फूल, भाषा और आधुनिकता, निंदा रस। काव्य: पवन दूतिका, कैकेयी का अनुताप, श्रद्धा-मनु, नौका विहार, अभिनव-मनुष्य, हिरोशिमा। कथा: ध्रुवयात्रा, पंचलाइट, लाटी, बहादुर। खण्डकाव्य: मुक्ति यज्ञ, सत्य की जीत, रश्मिरथी, आलोकवृत्त, त्यागपथी, श्रवण कुमार।"
+          }
+        ]
+      },
       derivations_niyam: {
         title: "All Derivations & Important Niyam Book (Full Syllabus + Examples)",
         subtitle: "Syllabus-Filled Animated Cards • Mechanics, Electricity & Calculus",
@@ -1053,7 +1125,7 @@
 
     const defaultSyllabus = [
       { id: "s1", label: "Class 11: Motion & Laws of Motion", done: false },
-      { id: "s2", label: "Class 12: Relations & Functions + Calculus", done: false },
+      { id: "s2", label: "Class 12: Hindi (भोजस्यौदार्यम्, युग, विधाएँ) + Maths/Physics", done: false },
       { id: "s3", label: "Degree (BA / B.Sc): Subject Unit-1 & Unit-2", done: false },
       { id: "s4", label: "Competition: Selected Exam Notes & MCQs", done: false }
     ];
@@ -1088,7 +1160,7 @@
       if (showLog && logBox) {
         logBox.textContent = "Auto-Improve Engine Run (" + new Date().toLocaleTimeString("en-IN") + "):\n" +
           "• Storage & state clean/synced (" + cleanedCount + " issues fixed).\n" +
-          "• Syllabus books & Sunday 100-Q schedule synced.\n" +
+          "• 12th Hindi & Sanskrit complete syllabus + Sunday 100-Q schedule synced.\n" +
           "• UI animations & palette tuned for smooth performance.";
         logBox.classList.add("active");
       }
