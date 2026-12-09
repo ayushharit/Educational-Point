@@ -4,14 +4,59 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0A5C36">
-<title>RankUp - Testbook Style</title>
+<title>RankUp - All In One</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
 body{background:#F2F5F9;padding-bottom:90px}
 .page{display:none}.page.active{display:block}
 .top{background:#0A5C36;color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px}
-.top h1{font-size:24px}.top h1 span{color:#FFD500}
-.top p{font-size:13px;opacity:.85}
+.top h1{font-size:24px}.top h1 span{color:#FFD500}.top p{font-size:13px;opacity:.85}
 .search{margin:-14px 16px 0;background:white;display:flex;align-items:center;padding:13px;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1)}
 .search input{border:none;outline:none;width:100%;margin-left:8px;font-size:14px}
-.banner{margin:
+.banner{margin:16px;background:linear-gradient(135deg,#0A5C36,#00A651);color:white;padding:18px;border-radius:16px}
+.banner span{background:#FFD500;color:#000;font-size:11px;padding:3px 8px;border-radius:20px;font-weight:700}
+.banner h2{margin:10px 0 6px;font-size:19px}.banner p{font-size:13px;opacity:.9}
+.banner button{margin-top:12px;background:white;border:none;padding:10px 18px;border-radius:20px;font-weight:700;color:#0A5C36}
+.section{padding:0 16px;margin-top:16px}.section h3{font-size:16px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:white;padding:15px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}
+.card .icon{font-size:26px}.card b{display:block;margin-top:8px}.card span{font-size:12px;color:#777}
+.card .price{margin-top:8px;font-size:13px;color:#0A5C36;font-weight:700}
+.bar{background:#eee;height:6px;border-radius:10px;margin-top:8px}.bar div{background:#0A5C36;height:6px;border-radius:10px}
+.test-card{background:white;padding:15px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.test-card b{font-size:14px}.test-card span{font-size:12px;color:#777}
+.btn{background:#0A5C36;color:white;border:none;padding:11px 16px;border-radius:20px;font-weight:700;cursor:pointer;width:100%}
+.btn-outline{background:white;color:#0A5C36;border:1.5px solid #0A5C36;padding:10px 16px;border-radius:20px;font-weight:700}
+.q-box{background:white;margin:16px;padding:18px;border-radius:16px}
+.opt{background:#F2F5F9;padding:13px;border-radius:12px;margin-top:10px;cursor:pointer;border:2px solid transparent}
+.opt.sel{border-color:#0A5C36;background:#E8F5EE}
+.result{background:white;margin:16px;padding:22px;border-radius:16px;text-align:center}.result h1{font-size:42px;color:#0A5C36}
+.profile{background:white;margin:16px;padding:20px;border-radius:16px;text-align:center}
+.login{padding:30px 20px;text-align:center}.login h1{font-size:32px;color:#0A5C36}.login h1 span{color:#FFC107}
+.login input{width:100%;padding:14px;margin-top:12px;border:1.5px solid #ddd;border-radius:12px;font-size:15px;outline:none}
+.chap{background:white;margin:0 16px 10px;padding:14px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.chap b{font-size:14px}.chap span{font-size:12px;color:#777}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px 0 14px;border-top:1px solid #eee;z-index:99}
+.bottom div{text-align:center;font-size:11px;color:#888;cursor:pointer}.bottom div.active{color:#0A5C36;font-weight:700}.bottom span{font-size:22px;display:block}
+.tab{display:flex;gap:8px;margin:12px 16px}.tab div{flex:1;text-align:center;padding:10px;background:white;border-radius:20px;font-size:13px;font-weight:700;cursor:pointer}.tab div.active{background:#0A5C36;color:white}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="page active"><div class="login"><h1>Rank<span>Up</span></h1><p style="color:#777;margin-top:6px">BA • BSc • Competition - Sab Ek Jagah</p><div style="font-size:60px;margin:25px 0">🎯</div><input id="userName" placeholder="Apna Naam - jaise Ayush"><input placeholder="Mobile Number" type="number"><button class="btn" style="margin-top:18px;padding:14px" onclick="doLogin()">Login / Continue →</button></div></div>
+
+<!-- HOME -->
+<div id="home" class="page">
+<div class="top"><h1>Hi, <span id="showName">Ayush</span> 👋</h1><p>BA • BSc • Competition - All In One</p></div>
+<div class="search">🔍 <input placeholder="Search - BA Hindi, BSc Physics, SSC..."></div>
+<div class="banner"><span>● LIVE NOW</span><h2>UPSSSC PET Free Mock Test</h2><p>All India Rank • 100 Qs • Live</p><button onclick="startTest()">Start Free Test →</button></div>
+
+<div class="tab"><div class="active" onclick="filterCat(this,'all')">All</div><div onclick="filterCat(this,'ba')">BA</div><div onclick="filterCat(this,'bsc')">BSc</div><div onclick="filterCat(this,'comp')">Competition</div></div>
+
+<div class="section"><h3>📚 Study Material - Sab Subjects</h3><div class="grid">
+<div class="card cat-ba" onclick="openSubject('BA - Hindi','50','20')"><div class="icon">📖</div><b>BA - Hindi</b><span>50 Notes • 20 Tests</span><div class="price">✅ 20/50 Complete</div><div class="bar"><div style="width:40%"></div></div><p style="font-size:11px;color:#555;margin-top:6px">🔥 Aaj 2 Chapter padhna hai</p></div>
+<div class="card cat-ba" onclick="openSubject('BA - History','40','10')"><div class="icon">🏛️</div><b>BA - History</b><span>40 Notes • 15 Tests</span><div class="price">✅ 10/40 Complete</div><div class="bar"><div style="width:25%"></div></div><p style="font-size:11px;color:#555;margin-top:6px">🔥 Aaj 1 Chapter padhna hai</p></div>
+<div class="card cat-ba" onclick="openSubject('BA - Polity','35','5')"><div class="icon">🇮🇳</div><b>BA - Polity</b><span>35 Notes</span><div class="price">✅ 5/35 Complete</div><div class="bar"><div style="width:14%"></div></div></div>
+<div class="card cat-bsc" onclick="openSubject('BSc - Physics','80','8')"><div class="icon">🔬</div><b>BSc - Physics</b><span>80 Notes • 30 Tests</span><div class="price">✅ 8/80 Complete</div><div class="bar"><div style="width:10%"></div></div></div>
+<div class="card cat-bsc" onclick="openSubject('BSc - Chemistry','70','15')"><div class="icon">
